@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>میانگین ارتفاع</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <h1 class="text-3xl font-bold">میانگین ارتفاع درخت تصادفی</h1>
+      <div class="mt-4 max-w-3xl space-y-3 leading-8">
+        <p>
+          اگر کلیدهای یکتا را به ترتیب یک جایگشت تصادفی درج کنیم، هر یک از
+          <span class="tex" data-tex="n!"></span>
+          جایگشت‌ها هم‌احتمال است. چند جایگشت به یک شکل می‌رسند، پس تعداد درخت‌های متمایز خیلی کمتر از <span class="tex" data-tex="n!"></span> است؛ این تعداد برای کلیدهای <span class="tex" data-tex="1,\ldots,n"></span> همان عدد کاتالان است.
+          با این حال میانگین را روی جایگشت‌ها می‌گیریم، نه روی شکل‌ها، چون مدل تصادفیِ درس همین است.
+        </p>
+        <p>اگر <span class="tex" data-tex="h_i"></span> ارتفاع درخت جایگشت <span class="tex" data-tex="i"></span> باشد:</p>
+      </div>
+      <p class="tex" data-tex="\mu = \frac{1}{n!}\sum_{i=1}^{n!} h_i = \mathbb{E}[H]" data-display="true"></p>
+      <p class="tex" data-tex="\mu' = \frac{1}{n!}\sum_{i=1}^{n!} 2^{h_i} = \mathbb{E}[2^{H}]" data-display="true"></p>
+      <p class="max-w-3xl leading-8">
+        اگر <span class="tex" data-tex="\mu'"></span> چندجمله‌ای باشد، <span class="tex" data-tex="\mu"></span> لگاریتمی است. لگاریتم را نمی‌شود بی‌دردسر از امید بیرون کشید، چون <span class="tex" data-tex="\log \mathbb{E}[2^H]"></span> با <span class="tex" data-tex="\mathbb{E}[H]"></span> یکی نیست. تابع <span class="tex" data-tex="f(x)=2^x"></span> محدب است و نابرابری جنسن این فاصله را پر می‌کند.
+      </p>
+      <p class="tex" data-tex="f\!\left(\frac{x_1+x_2}{2}\right) \le \frac{f(x_1)+f(x_2)}{2}" data-display="true"></p>
+      <p class="tex" data-tex="2^{\mu} = 2^{\mathbb{E}[H]} \le \mathbb{E}[2^{H}] = \mu'" data-display="true"></p>
+
+      <form id="check-mu" class="mt-6 rounded-2xl border border-line bg-white p-4">
+        <p class="font-semibold">μ دقیقاً کدام میانگین است؟</p>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> میانگین فقط روی شکل‌های متمایز، هر شکل یک رأی</label>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> میانگین ارتفاع روی هر <span class="tex" data-tex="n!"></span> جایگشت</label>
+        <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
+        <p data-note class="mt-3 text-sm leading-7"></p>
+      </form>
+      <form id="check-jensen" class="mt-4 rounded-2xl border border-line bg-white p-4">
+        <p class="font-semibold">برای <span class="tex" data-tex="f(x)=2^x"></span> کدام درست است؟</p>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> <span class="tex" data-tex="2^{\mathbb{E}[H]} \le \mathbb{E}[2^H]"></span></label>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="c" /> <span class="tex" data-tex="2^{\mathbb{E}[H]} \ge \mathbb{E}[2^H]"></span></label>
+        <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
+        <p data-note class="mt-3 text-sm leading-7"></p>
+      </form>
+
+      <section class="mt-8 max-w-3xl space-y-3 leading-8">
+        <h2 class="text-xl font-bold">ریشه و دو زیردرخت</h2>
+        <p>
+          در جایگشت تصادفی، رتبهٔ ریشه یکنواخت بین ۱ و <span class="tex" data-tex="n"></span> است. اگر ریشه رتبهٔ <span class="tex" data-tex="i"></span> داشته باشد، چپ <span class="tex" data-tex="i-1"></span> گره و راست <span class="tex" data-tex="n-i"></span> گره دارد و این دو زیردرخت خودشان تصادفی‌اند.
+        </p>
+        <p class="tex" data-tex="H = 1 + \max(H_L, H_R)" data-display="true"></p>
+        <p class="tex" data-tex="2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})" data-display="true"></p>
+        <p>
+          با امیدگیری روی رتبهٔ ریشه:
+          <span class="tex" data-tex="\mathbb{E}[2^{H_n}] \le \dfrac{4}{n}\sum_{j=0}^{n-1}\mathbb{E}[2^{H_j}]"></span>.
+          با استقرا می‌توان نشان داد
+          <span class="tex" data-tex="\mathbb{E}[2^{H_n}] \le \dfrac{1}{4}\binom{n+3}{3} = O(n^3)"></span>.
+          اتحاد جمع که این استقرا را می‌بندد از اتحاد چوب‌هاکی می‌آید:
+        </p>
+        <p class="tex" data-tex="\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}" data-display="true"></p>
+        <p class="rounded-xl bg-white p-3 text-sm leading-7">
+          در اسلاید، حد بالای مجموع به‌صورت <span class="tex" data-tex="n-i"></span> نوشته شده و ضریب‌ها با این اتحاد یکی نیست. ایدهٔ جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس و ضریب درست می‌نویسد.
+        </p>
+        <p>پس <span class="tex" data-tex="2^{\mu} \le \mu' = O(n^3)"></span> و بنابراین <span class="tex" data-tex="\mu = O(\log n^3) = O(\log n)"></span>. درخت یک دنبالهٔ تصادفی با احتمال خوب کوتاه است؛ درختِ دادهٔ مرتب این ضمانت را ندارد.</p>
+      </section>
+
+      <form id="check-rank" class="mt-6 rounded-2xl border border-line bg-white p-4">
+        <p class="font-semibold">اگر ریشه رتبهٔ <span class="tex" data-tex="i"></span> باشد، زیردرخت چپ چند گره دارد؟</p>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> <span class="tex" data-tex="i"></span></label>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> <span class="tex" data-tex="i-1"></span></label>
+        <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
+        <p data-note class="mt-3 text-sm leading-7"></p>
+      </form>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold">همهٔ جایگشت‌ها برای n کوچک</h2>
+        <p class="mt-2 text-sm leading-7">ستون آخر کران <span class="tex" data-tex="\frac14\binom{n+3}{3}"></span> است و باید از <span class="tex" data-tex="\mathbb{E}[2^H]"></span> بزرگ‌تر یا مساوی باشد.</p>
+        <button id="enumerate" type="button" class="mt-3 rounded-full bg-[#142033] px-4 py-2 text-sm text-white">محاسبه برای n از ۱ تا ۶</button>
+        <div class="mt-4 overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="border-b border-line text-right">
+                <th class="px-3 py-2"><span class="ltr">n</span></th>
+                <th class="px-3 py-2"><span class="ltr">n!</span></th>
+                <th class="px-3 py-2"><span class="ltr">E[H]</span></th>
+                <th class="px-3 py-2"><span class="ltr">E[2ᴴ]</span></th>
+                <th class="px-3 py-2">کران</th>
+              </tr>
+            </thead>
+            <tbody id="enum-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="mt-8">
+        <h2 class="text-xl font-bold">نمونه برای n = ۳۲</h2>
+        <button id="sample" type="button" class="mt-3 rounded-full border border-line bg-white px-4 py-2 text-sm">۴۰۰ درخت تصادفی</button>
+        <div id="hist" class="mt-4 grid gap-1"></div>
+        <p id="sample-note" class="mt-3 text-sm leading-7"></p>
+      </section>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="../js/average-page.js"></script>
+  </body>
+</html>

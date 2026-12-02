@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حذف از BST</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <h1 class="text-3xl font-bold">حذف</h1>
+      <p class="mt-4 max-w-3xl leading-8">اول گرهٔ <span class="tex" data-tex="v"></span> را با جست‌وجو پیدا می‌کنیم. بعد سه حالت داریم:</p>
+      <ul class="mt-3 max-w-3xl list-disc space-y-2 pr-5 leading-8">
+        <li>بدون فرزند: گره را از پدر جدا می‌کنیم.</li>
+        <li>یک فرزند: همان فرزند جای گره را می‌گیرد.</li>
+        <li>دو فرزند: کمینهٔ زیردرخت راست (یا بیشینهٔ زیردرخت چپ) را برمی‌داریم. کلیدش را در <span class="tex" data-tex="v"></span> می‌نویسیم و خودِ آن گره را حذف می‌کنیم. آن گره فرزند چپ ندارد، پس حذفش به یکی از دو حالت قبل برمی‌گردد و ترتیب درخت حفظ می‌شود.</li>
+      </ul>
+      <div id="task-picker" class="mt-6 flex flex-wrap gap-2"></div>
+      <div id="tree" class="mt-4"></div>
+      <div id="panel"></div>
+      <p id="delete-status" class="mt-3 text-sm leading-7"></p>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="../js/delete-page.js"></script>
+  </body>
+</html>
