@@ -23,12 +23,17 @@
         <p id="inorder-sequence" class="mt-1 font-semibold"></p>
         <p id="inorder-note" class="mt-3 text-sm leading-7"></p>
       </div>
-      <p class="tex" data-tex="\mathrm{inorder}(v)=\mathrm{inorder}(L(v))\cdot \mathrm{key}(v)\cdot \mathrm{inorder}(R(v))" data-display="true"></p>
-      <p class="mt-3 leading-7">
-        با کلیدهای یکتا، درخت BST است اگر و تنها اگر این دنباله اکیداً صعودی باشد.
-        اگر درختی BST باشد، همهٔ چپ پیش از گره می‌آید و از آن کوچک‌تر است.
-        اگر کلیدی در زیردرخت چپ از گره بزرگ‌تر باشد، همان کلید پیش از گره می‌آید و صعود می‌شکند.
-      </p>
+      <aside class="stmt stmt-theorem">
+        <p class="stmt-head"><span class="stmt-kind">قضیه</span> <span class="stmt-no">۱</span> <span class="stmt-name">(میان‌ترتیب)</span></p>
+        <div class="stmt-body">
+          <p class="tex" data-tex="\mathrm{inorder}(v)=\mathrm{inorder}(L(v))\cdot \mathrm{key}(v)\cdot \mathrm{inorder}(R(v))" data-display="true"></p>
+          <p>
+            با کلیدهای یکتا، درخت BST است اگر و تنها اگر این دنباله اکیداً صعودی باشد.
+            اگر درختی BST باشد، همهٔ چپ پیش از گره می‌آید و از آن کوچک‌تر است.
+            اگر کلیدی در زیردرخت چپ از گره بزرگ‌تر باشد، همان کلید پیش از گره می‌آید و صعود می‌شکند.
+          </p>
+        </div>
+      </aside>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/inorder-page.js"></script>
