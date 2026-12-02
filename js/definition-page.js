@@ -39,20 +39,23 @@ const challenges = [
   },
 ];
 
+const only = document.body.dataset.challenge;
+const visible = only ? challenges.filter((item) => item.id === only) : challenges;
 const host = document.querySelector("#challenges");
 const summary = document.querySelector("#def-summary");
 
 function paintSummary() {
-  const bits = challenges.map((item) => {
-    if (!item.result) return `${item.title}: هنوز جواب ندادی`;
-    if (item.result.passed && item.result.mistakes === 0) return `${item.title}: درست`;
-    if (item.result.passed) return `${item.title}: بالاخره درست شد، ولی اول اشتباه بود`;
-    return `${item.title}: نادرست`;
+  const bits = visible.map((item) => {
+    const name = visible.length === 1 ? "این درخت" : item.title;
+    if (!item.result) return `${name}: هنوز قضاوت نکرده‌ای`;
+    if (item.result.passed && item.result.mistakes === 0) return `${name}: درست، صفحه ثبت شد`;
+    if (item.result.passed) return `${name}: بالاخره درست شد، ولی اول اشتباه بود`;
+    return `${name}: نادرست`;
   });
   summary.textContent = bits.join(" · ");
 }
 
-for (const challenge of challenges) {
+for (const challenge of visible) {
   const card = document.createElement("section");
   card.className = "rounded-2xl border border-line bg-white p-4";
   card.innerHTML = `
@@ -98,8 +101,12 @@ function judge(challenge, saysValid, tree, feedback) {
       : "درست است. گرهٔ مشخص‌شده در زیردرخت چپ است ولی از جدش بزرگ‌تر است. چک کردن فقط فرزند مستقیم کافی نیست.";
   } else {
     feedback.className = "feedback mt-3 text-sm leading-7 text-clay";
+    const validHint = {
+      "valid-balanced": "این درخت معتبر است. میان‌ترتیبش صعودی است و هر زیردرخت هم همین ترتیب را دارد.",
+      skew: "این یکی معتبر است. مورب بودن درخت را نامعتبر نمی‌کند؛ فقط جست‌وجو را کند می‌کند.",
+    };
     feedback.textContent = challenge.valid
-      ? "این یکی معتبر است. مورب بودن درخت را نامعتبر نمی‌کند؛ فقط جست‌وجو را کند می‌کند."
+      ? validHint[challenge.id] || "این درخت معتبر است."
       : "این درخت خاصیت BST را ندارد. به گرهٔ قرمز و جای آن نسبت به جدش نگاه کن.";
   }
   challenge.result = { passed: ok, mistakes: ok ? 0 : 1 };
@@ -107,7 +114,8 @@ function judge(challenge, saysValid, tree, feedback) {
   paintSummary();
 }
 
-document.querySelector("#empty-note").textContent = isBST(null)
-  ? "درخت تهی معتبر است."
-  : "";
+const emptyNote = document.querySelector("#empty-note");
+if (emptyNote) {
+  emptyNote.textContent = isBST(null) ? "درخت تهی هم یک BST معتبر است؛ جست‌وجو در آن همان None است." : "";
+}
 paintSummary();

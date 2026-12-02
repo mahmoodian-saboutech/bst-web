@@ -76,28 +76,30 @@ function searchFrames(root, target) {
   return frames;
 }
 
-for (const task of tasks) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "rounded-full border border-line bg-white px-4 py-2 text-sm hover:border-pine";
-  button.textContent = task.label;
-  button.addEventListener("click", () => start(task, button));
-  picker.append(button);
-}
-
-async function start(task, button) {
+async function start(task) {
   if (running) return;
   running = true;
-  for (const item of picker.querySelectorAll("button")) item.disabled = true;
-  button.setAttribute("aria-pressed", "true");
-  stage.classList.remove("hidden");
   const tree = BST.fromKeys(task.keys);
   renderTree(treeHost, tree.root);
   const mistakes = await playFrames(ui, searchFrames(tree.root, task.target));
   recordTask("search", task.id, { passed: true, mistakes });
   status.textContent = mistakes === 0
-    ? `${task.label}: بدون خطا انجام شد.`
-    : `${task.label}: تمام شد، ولی ${mistakes} انتخاب نادرست داشتی. یک بار دیگر بدون خطا حل کن تا مطمئن شوی.`;
+    ? "بدون خطا انجام شد. می‌توانی بروی صفحهٔ بعد."
+    : `تمام شد، ولی ${mistakes} انتخاب نادرست داشتی. یک بار دیگر بدون خطا حل کن تا این صفحه ثبت شود.`;
   running = false;
-  for (const item of picker.querySelectorAll("button")) item.disabled = false;
+}
+
+const only = document.body.dataset.task;
+if (only) {
+  if (picker) picker.hidden = true;
+  start(tasks.find((task) => task.id === only));
+} else if (picker) {
+  for (const task of tasks) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "rounded-full border border-line bg-white px-4 py-2 text-sm hover:border-pine";
+    button.textContent = task.label;
+    button.addEventListener("click", () => start(task));
+    picker.append(button);
+  }
 }
