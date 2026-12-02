@@ -42,7 +42,7 @@ function drawPager() {
   bar.className = "pager";
   bar.setAttribute("aria-label", "حرکت بین صفحه‌ها");
   const inner = document.createElement("div");
-  inner.className = "mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3";
+  inner.className = "glass-bar pointer-events-auto mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-full px-3 py-2";
 
   inner.append(linkButton(depth, prev, prev ? "قبلی" : "قبلی", false));
 
@@ -73,7 +73,6 @@ function drawPager() {
 
   bar.append(inner);
   document.body.append(bar);
-  window.addEventListener("bst-progress", () => mountPager(depth));
 }
 
 function linkButton(depth, stage, label, forward) {

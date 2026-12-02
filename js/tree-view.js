@@ -45,6 +45,8 @@ export function renderTree(host, root, options = {}) {
 
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", `0 0 ${Math.max(width, 80)} ${height + 8}`);
+  svg.setAttribute("width", String(Math.max(width, 80)));
+  svg.setAttribute("height", String(height + 8));
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", `درخت با میان‌ترتیب ${inorder(root).join("، ")}`);
 
@@ -61,7 +63,7 @@ export function renderTree(host, root, options = {}) {
     line.setAttribute("x2", b.x);
     line.setAttribute("y2", b.y);
     const hot = path.has(from.id) && path.has(to.id);
-    line.setAttribute("stroke", hot ? "#0e5c55" : "#b7ad9c");
+    line.setAttribute("stroke", hot ? "#0071e3" : "#c5c9d6");
     line.setAttribute("stroke-width", hot ? "3" : "2");
     svg.append(line);
   };
