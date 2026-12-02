@@ -272,7 +272,9 @@ pre {
   right: 0;
   z-index: 80;
   display: grid;
-  min-width: 12rem;
+  min-width: 15.5rem;
+  max-height: min(70vh, 24rem);
+  overflow: auto;
   gap: 0.15rem;
   border-radius: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.9);

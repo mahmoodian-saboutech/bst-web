@@ -90,9 +90,14 @@ function renderPageTools() {
   const panel = document.createElement("div");
   panel.className = "page-tools-ai-panel";
   const assistants = [
-    ["پرسش از AvalAI", "https://chat.avalai.ir/chat?prompt="],
-    ["پرسش از Claude", "https://claude.ai/new?q="],
+    ["پرسش از (ایرانی) AvalAI", "https://chat.avalai.ir/chat?prompt="],
+    ["پرسش از (ایرانی) GapGPT", "https://gapgpt.app/chat/?prompt="],
     ["پرسش از ChatGPT", "https://chatgpt.com/?q="],
+    ["پرسش از Claude", "https://claude.ai/new?q="],
+    ["پرسش از Gemini", "https://gemini.google.com/app?q="],
+    ["پرسش از Grok", "https://grok.com/?q="],
+    ["پرسش از Copilot", "https://copilot.microsoft.com/?q="],
+    ["پرسش از Perplexity", "https://www.perplexity.ai/search?q="],
   ];
   for (const [label, base] of assistants) {
     const link = document.createElement("a");
