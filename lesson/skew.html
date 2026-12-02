@@ -16,12 +16,16 @@
     <main class="mx-auto max-w-3xl px-4 py-8">
       <h1 class="text-3xl font-bold">مورب هنوز معتبر است</h1>
       <p class="mt-4 leading-8">
-        درخت تهی یک BST است. یک گرهٔ تنها هم هست. این زنجیره تعادل ندارد،
-        ولی هر کلید از پدرش بزرگ‌تر است و سمت راست نشسته. اعتبار درخت به تعادل نیست؛ تعادل فقط سرعت را عوض می‌کند.
+        درخت تهی یک BST معتبر است؛ هیچ گره‌ای نیست که نامساوی را بشکند.
+        یک گرهٔ تنها هم معتبر است، چون هر دو زیردرختش تهی‌اند.
       </p>
-      <p id="empty-note" class="mt-3 text-sm text-pine"></p>
+      <p class="tex" data-tex="\mathrm{BST}(\emptyset) \qquad L(v)=R(v)=\emptyset \Rightarrow \mathrm{BST}(v)" data-display="true"></p>
       <p id="def-summary" class="mt-3 text-sm leading-7"></p>
       <div id="challenges" class="mt-4"></div>
+      <p class="mt-4 leading-8">
+        مورب بودن اعتبار را عوض نمی‌کند. اگر هر کلید از جدهای سمت چپش بزرگ‌تر باشد، زنجیره هنوز BST است و فقط جست‌وجو به درازای زنجیره کشیده می‌شود.
+      </p>
+      <p id="empty-note" class="mt-3 text-sm text-pine"></p>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/definition-page.js"></script>
