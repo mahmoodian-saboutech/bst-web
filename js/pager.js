@@ -1,4 +1,5 @@
 import { STAGES } from "./catalog.js";
+import { icon } from "./icons.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits, stageClear } from "./progress.js";
 
@@ -84,8 +85,10 @@ function linkButton(depth, stage, label, forward) {
   if (stage) node.href = href;
   else node.setAttribute("aria-disabled", "true");
   node.className = forward
-    ? "pager-btn bg-pine text-white"
-    : "pager-btn border border-line bg-white text-ink";
-  node.textContent = label;
+    ? "pager-btn inline-flex items-center gap-1 bg-pine text-white"
+    : "pager-btn inline-flex items-center gap-1 border border-line bg-white text-ink";
+  const mark = icon(forward ? "chevron-left" : "chevron-right");
+  if (forward) node.append(document.createTextNode(label), mark);
+  else node.append(mark, document.createTextNode(label));
   return node;
 }

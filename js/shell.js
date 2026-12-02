@@ -1,5 +1,6 @@
 import { askPrompt, mountCode, pageMarkdown, writeClipboard } from "./code.js";
 import { COURSE, STAGES } from "./catalog.js";
+import { icon, STAGE_ICONS } from "./icons.js";
 import { currentStageIndex, mountPager } from "./pager.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits } from "./progress.js";
@@ -16,6 +17,7 @@ export function mountShell({ depth }) {
   mountBackdrop();
   mountIcon(depth);
   mountCode();
+  decorateTitle();
   window.addEventListener("bst-progress", paintHeader);
 }
 
@@ -43,8 +45,8 @@ function renderHeader(depth) {
 
   const map = document.createElement("a");
   map.href = hrefTo(depth, "index.html");
-  map.className = "shrink-0 rounded-full border border-white/80 bg-white/40 px-3 py-1 text-sm text-ink";
-  map.textContent = "نقشه";
+  map.className = "inline-flex shrink-0 items-center gap-1 rounded-full border border-white/80 bg-white/40 px-3 py-1 text-sm text-ink";
+  map.append(icon("map"), document.createTextNode("نقشه"));
 
   const ratio = learnedRatio();
   const pill = document.createElement("span");
@@ -59,6 +61,15 @@ function renderHeader(depth) {
   inner.append(renderPageTools(), brand, side);
   bar.append(inner);
   return bar;
+}
+
+function decorateTitle() {
+  const h1 = document.querySelector("main h1");
+  if (!h1 || h1.querySelector(".icon")) return;
+  const stage = STAGES[currentStageIndex()];
+  const name = stage ? STAGE_ICONS[stage.id] : "book-open";
+  h1.classList.add("flex", "items-center", "gap-2");
+  h1.prepend(icon(name, "icon icon-title"));
 }
 
 function mountIcon(depth) {
@@ -85,21 +96,21 @@ function renderPageTools() {
 
   const copy = document.createElement("button");
   copy.type = "button";
-  copy.className = "page-tool";
-  copy.textContent = "کپی مارک‌داون";
+  copy.className = "page-tool inline-flex items-center gap-1";
+  copy.append(icon("file-text"), document.createTextNode("کپی مارک‌داون"));
   copy.addEventListener("click", async () => {
     const ok = await writeClipboard(pageMarkdown());
-    copy.textContent = ok ? "کپی شد" : "کپی نشد";
+    copy.replaceChildren(icon("file-text"), document.createTextNode(ok ? "کپی شد" : "کپی نشد"));
     window.setTimeout(() => {
-      copy.textContent = "کپی مارک‌داون";
+      copy.replaceChildren(icon("file-text"), document.createTextNode("کپی مارک‌داون"));
     }, 1400);
   });
 
   const menu = document.createElement("details");
   menu.className = "page-tools-ai";
   const summary = document.createElement("summary");
-  summary.className = "page-tool page-tool-ai";
-  summary.textContent = "پرسش از هوش مصنوعی";
+  summary.className = "page-tool page-tool-ai inline-flex items-center gap-1";
+  summary.append(icon("bot"), document.createTextNode("پرسش از هوش مصنوعی"));
   const panel = document.createElement("div");
   panel.className = "page-tools-ai-panel";
   const assistants = [
