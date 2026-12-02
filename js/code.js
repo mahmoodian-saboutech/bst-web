@@ -1,0 +1,132 @@
+const HLJS_CSS = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/vs2015.min.css";
+const HLJS_JS = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js";
+
+export function mountCode() {
+  if (!document.querySelector("link[data-hljs]")) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = HLJS_CSS;
+    link.dataset.hljs = "1";
+    document.head.append(link);
+  }
+  dressCodeBlocks();
+  if (window.hljs) {
+    paintCode();
+    return;
+  }
+  if (document.querySelector("script[data-hljs]")) return;
+  const script = document.createElement("script");
+  script.src = HLJS_JS;
+  script.dataset.hljs = "1";
+  script.onload = () => paintCode();
+  document.head.append(script);
+}
+
+function dressCodeBlocks() {
+  for (const pre of document.querySelectorAll("pre")) {
+    if (pre.closest(".code-block")) continue;
+    const code = pre.querySelector("code") || pre;
+    code.classList.add("language-python");
+    const block = document.createElement("div");
+    block.className = "code-block";
+    const bar = document.createElement("div");
+    bar.className = "code-toolbar";
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "code-copy";
+    copy.textContent = "کپی";
+    copy.addEventListener("click", async () => {
+      const ok = await writeClipboard(code.innerText.replace(/\n$/, ""));
+      copy.textContent = ok ? "کپی شد" : "کپی نشد";
+      window.setTimeout(() => {
+        copy.textContent = "کپی";
+      }, 1400);
+    });
+    const lang = document.createElement("span");
+    lang.className = "code-lang";
+    lang.textContent = "Python";
+    bar.append(copy, lang);
+    pre.parentNode.insertBefore(block, pre);
+    block.append(bar, pre);
+    const details = block.closest("details");
+    details?.addEventListener("toggle", () => {
+      if (details.open) block.scrollIntoView({ block: "start" });
+    });
+  }
+}
+
+function paintCode() {
+  if (!window.hljs) return;
+  for (const code of document.querySelectorAll(".code-block code")) {
+    window.hljs.highlightElement(code);
+  }
+}
+
+export function pageMarkdown() {
+  const main = document.querySelector("main");
+  const chunks = [];
+  if (main) {
+    for (const child of main.children) collectMarkdown(child, chunks);
+  }
+  if (!chunks.some((line) => line.startsWith("# "))) chunks.unshift(`# ${document.title}`, "");
+  return `${chunks.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`;
+}
+
+function collectMarkdown(el, chunks) {
+  if (!el || el.nodeType !== 1) return;
+  if (el.matches(".page-tools, .pager, footer")) return;
+  if (el.matches("h1")) chunks.push(`# ${plain(el)}`, "");
+  else if (el.matches("h2")) chunks.push(`## ${plain(el)}`, "");
+  else if (el.matches("h3")) chunks.push(`### ${plain(el)}`, "");
+  else if (el.matches("p")) {
+    const text = plain(el);
+    if (text) chunks.push(text, "");
+  } else if (el.matches("li")) {
+    const text = plain(el);
+    if (text) chunks.push(`- ${text}`);
+  } else if (el.matches("pre")) {
+    const code = el.querySelector("code") || el;
+    chunks.push("```python", code.innerText.replace(/\n$/, ""), "```", "");
+  } else if (el.matches("details")) {
+    const summary = el.querySelector("summary");
+    if (summary) chunks.push(`## ${plain(summary)}`, "");
+    for (const pre of el.querySelectorAll("pre")) collectMarkdown(pre, chunks);
+  } else if (el.matches("ul, ol")) {
+    for (const item of el.querySelectorAll(":scope > li")) collectMarkdown(item, chunks);
+    chunks.push("");
+  } else {
+    for (const child of el.children) collectMarkdown(child, chunks);
+  }
+}
+
+function plain(el) {
+  return (el.innerText || "").replace(/\s+/g, " ").trim();
+}
+
+export function askPrompt() {
+  const body = pageMarkdown().slice(0, 1800);
+  return `با استفاده از این صفحهٔ درس درخت جست‌وجوی دودویی (داده‌ساختارها و الگوریتم، دانشگاه صنعتی امیرکبیر) مطلب را توضیح بده و به سؤالم جواب بده.\n\n${body}`;
+}
+
+export async function writeClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+}

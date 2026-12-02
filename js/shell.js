@@ -1,3 +1,4 @@
+import { askPrompt, mountCode, pageMarkdown, writeClipboard } from "./code.js";
 import { COURSE, STAGES } from "./catalog.js";
 import { currentStageIndex, mountPager } from "./pager.js";
 import { hrefTo } from "./paths.js";
@@ -12,6 +13,8 @@ export function mountShell({ depth }) {
   paintHeader();
   if (footer) footer.replaceChildren(renderFooter());
   mountPager(depth);
+  mountPageTools();
+  mountCode();
   window.addEventListener("bst-progress", paintHeader);
 }
 
@@ -55,6 +58,56 @@ function renderHeader(depth) {
   inner.append(brand, side);
   bar.append(inner);
   return bar;
+}
+
+function mountPageTools() {
+  const main = document.querySelector("main");
+  if (!main || main.querySelector(".page-tools")) return;
+  main.prepend(renderPageTools());
+}
+
+function renderPageTools() {
+  const tools = document.createElement("div");
+  tools.className = "page-tools";
+
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "page-tool";
+  copy.textContent = "کپی مارک‌داون";
+  copy.addEventListener("click", async () => {
+    const ok = await writeClipboard(pageMarkdown());
+    copy.textContent = ok ? "کپی شد" : "کپی نشد";
+    window.setTimeout(() => {
+      copy.textContent = "کپی مارک‌داون";
+    }, 1400);
+  });
+
+  const menu = document.createElement("details");
+  menu.className = "page-tools-ai";
+  const summary = document.createElement("summary");
+  summary.className = "page-tool";
+  summary.textContent = "پرسش از هوش مصنوعی";
+  const panel = document.createElement("div");
+  panel.className = "page-tools-ai-panel";
+  const assistants = [
+    ["پرسش از AvalAI", "https://chat.avalai.ir/chat?prompt="],
+    ["پرسش از Claude", "https://claude.ai/new?q="],
+    ["پرسش از ChatGPT", "https://chatgpt.com/?q="],
+  ];
+  for (const [label, base] of assistants) {
+    const link = document.createElement("a");
+    link.href = base;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    link.addEventListener("click", () => {
+      link.href = base + encodeURIComponent(askPrompt());
+    });
+    panel.append(link);
+  }
+  menu.append(summary, panel);
+  tools.append(copy, menu);
+  return tools;
 }
 
 function renderFooter() {
