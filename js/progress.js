@@ -1,6 +1,9 @@
 import { TOPICS } from "./catalog.js";
 
 const TASK_LABELS = {
+  "why-step": "اولین مقایسه",
+  inorder: "میان‌ترتیب",
+  sample: "نمونهٔ تصادفی",
   "valid-balanced": "درخت معتبر",
   grandchild: "نوه در جای غلط",
   skew: "درخت مورب",
@@ -105,6 +108,16 @@ export function quizReport() {
     }
   }
   return { quiz, byTopic, answered: Object.keys(quiz).length };
+}
+
+export function stageClear(stage) {
+  const ids = stage.tasks || (stage.task ? [stage.task] : null);
+  if (!ids) return true;
+  const saved = loadProgress().lessons[stage.topic]?.tasks || {};
+  return ids.every((id) => {
+    const row = saved[id];
+    return Boolean(row && row.passed && row.mistakes === 0 && !row.revealed);
+  });
 }
 
 export function topicStatus(topic) {

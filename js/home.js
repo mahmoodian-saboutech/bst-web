@@ -1,46 +1,51 @@
-import { COURSE, TOPICS } from "./catalog.js";
-import { taskLabel } from "./progress.js";
+import { COURSE, STAGES } from "./catalog.js";
 import { hrefTo } from "./paths.js";
-import { lessonReport, quizReport, resetProgress, topicStatus } from "./progress.js";
+import { resetProgress, stageClear } from "./progress.js";
+import { resumeStage } from "./pager.js";
 import { mountShell } from "./shell.js";
-import { mountTex } from "./tex.js";
 
-mountShell({ depth: 0, active: "home" });
-mountTex();
+mountShell({ depth: 0 });
 
-const board = document.querySelector("#board");
+const path = document.querySelector("#path");
+const start = document.querySelector("#continue");
 const reset = document.querySelector("#reset-progress");
+const meter = document.querySelector("#meter");
 
 function paint() {
-  const quiz = quizReport();
-  board.replaceChildren();
-  for (const topic of TOPICS) {
-    const status = topicStatus(topic.id);
-    const lesson = lessonReport(topic.id);
-    const q = quiz.byTopic[topic.id] || { correct: 0, wrong: 0 };
+  const required = STAGES.filter((stage) => stage.topic);
+  const done = required.filter((stage) => stageClear(stage)).length;
+  meter.textContent = `${done} صفحه از ${required.length} صفحهٔ تمرینی بدون خطا بسته شده است.`;
+  const resume = resumeStage();
+  start.href = hrefTo(0, resume.href);
+  start.textContent = done === 0 ? "شروع درس" : done === required.length ? "برو به جمع‌بندی" : `ادامه: ${resume.title}`;
+
+  path.replaceChildren();
+  let chapter = "";
+  STAGES.forEach((stage, index) => {
+    if (stage.chapter !== chapter) {
+      chapter = stage.chapter;
+      const heading = document.createElement("h3");
+      heading.className = "mt-6 text-sm font-semibold text-pine";
+      heading.textContent = chapter;
+      path.append(heading);
+    }
+    const clear = stage.topic ? stageClear(stage) : false;
     const card = document.createElement("a");
-    card.href = hrefTo(0, topic.href);
-    card.className = "block rounded-2xl border border-line bg-white p-4 hover:border-pine";
-    const weak = lesson.weak.map((row) => taskLabel(row.id));
+    card.href = hrefTo(0, stage.href);
+    card.className = "flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3 hover:border-pine";
+    const badge = !stage.topic ? "آزاد" : clear ? "یاد گرفته" : "باز";
+    const badgeClass = !stage.topic ? "status-new" : clear ? "status-ok" : "status-mid";
     card.innerHTML = `
-      <div class="flex items-start justify-between gap-3">
-        <h2 class="text-base font-semibold">${topic.title}</h2>
-        <span class="status-${status.key} shrink-0 rounded-full px-2 py-1 text-xs">${status.label}</span>
-      </div>
-      <p class="mt-2 text-sm leading-7 text-ink/75">${topic.summary}</p>
-      <p class="mt-3 text-xs leading-6 text-ink/60">تمرین درست: ${lesson.passed} · آزمون: ${q.correct} درست${q.wrong ? `، ${q.wrong} نادرست` : ""}</p>
-      ${
-        weak.length
-          ? `<p class="mt-1 text-xs leading-6 text-clay">هنوز ناپایدار: ${weak.join("، ")}</p>`
-          : ""
-      }`;
-    board.append(card);
-  }
-  const quizLink = document.createElement("a");
-  quizLink.href = "quiz.html";
-  quizLink.className = "block rounded-2xl border border-line bg-[#142033] p-4 text-white hover:bg-[#1d314c]";
-  quizLink.innerHTML = `<h2 class="text-base font-semibold">آزمون جمع‌بندی</h2><p class="mt-2 text-sm leading-7 text-white/75">${quiz.answered} سؤال پاسخ داده شده. نتیجه به تفکیک موضوع همین‌جا می‌ماند.</p>`;
-  board.append(quizLink);
+      <span class="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">${index + 1}</span>
+      <span class="min-w-0 flex-1">
+        <span class="flex items-center justify-between gap-3">
+          <span class="font-semibold">${stage.title}</span>
+          <span class="${badgeClass} shrink-0 rounded-full px-2 py-1 text-xs">${badge}</span>
+        </span>
+        <span class="mt-1 block text-sm leading-7 text-ink/70">${stage.blurb}</span>
+      </span>`;
+    path.append(card);
+  });
 }
 
 paint();
