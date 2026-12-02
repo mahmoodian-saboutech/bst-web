@@ -1,42 +1,10 @@
 name: materialize-jpg
 
 on:
-  push:
-    paths:
-      - ".github/workflows/materialize-jpg.yml"
-      - "img/readme/*.jpg.b64"
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   jpg:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Write JPEG screenshots
-        run: |
-          set -euo pipefail
-          cd img/readme
-          for encoded in *.jpg.b64; do
-            base64 -d "$encoded" > "${encoded%.b64}"
-            rm "$encoded"
-          done
-          rm -f home.svg search.svg rule.svg practice.svg
-          cd ../..
-          python3 - << 'PY'
-          from pathlib import Path
-          path = Path("README.md")
-          text = path.read_text()
-          for name in ("home", "search", "rule", "practice"):
-              text = text.replace(f"img/readme/{name}.svg", f"img/readme/{name}.jpg")
-              text = text.replace(f"img/readme/{name}.png", f"img/readme/{name}.jpg")
-          path.write_text(text)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A img/readme README.md .github/workflows/materialize-jpg.yml
-          git rm -f .github/workflows/materialize-jpg.yml
-          git commit -m "Replace SVG screenshots with JPEG files."
-          git push
+      - run: echo "screenshots removed"
