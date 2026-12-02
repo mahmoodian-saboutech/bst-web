@@ -124,7 +124,7 @@ export function renderTree(host, root, options = {}) {
     text.setAttribute("y", point.y + 5);
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("font-size", "15");
-    text.setAttribute("font-family", "Vazirmatn, Tahoma, sans-serif");
+    text.setAttribute("font-family", "Sahel, Tahoma, sans-serif");
     text.setAttribute("fill", "#1b2430");
     text.textContent = String(node.key);
     group.append(circle, text);

@@ -2,7 +2,7 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Vazirmatn", "Tahoma", "sans-serif"],
+        sans: ["Sahel", "Tahoma", "sans-serif"],
       },
       colors: {
         paper: "#e8eef8",

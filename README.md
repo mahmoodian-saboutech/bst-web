@@ -46,7 +46,7 @@ python3 -m http.server 8765
 
 **آیکون‌ها.** عنوان صفحه‌ها، نقشه، دکمه‌های قبلی و بعدی و ابزارهای نوار بالا آیکون موضوع خود را دارند. شکل‌ها از بستهٔ [Lucide](https://lucide.dev) است، با پروانهٔ ISC.
 
-**ظاهر.** صفحه راست‌به‌چپ است و با قلم Vazirmatn خوانده می‌شود. ظاهر از [Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/liquid-glass) گرفته شده: پس‌زمینهٔ متحرک لبه تا لبه می‌ماند و نوار بالا، دکمه‌ها و کارت‌ها شیشهٔ شناورند تا خود درخت جلوتر از قاب دیده شود. نشان دانشگاه، گوی پیشرفت و درخت کمی عمق دارند. اگر سیستم کاهش حرکت را خواسته باشد، این حرکت‌ها خاموش می‌شوند.
+**ظاهر.** صفحه راست‌به‌چپ است و با قلم ساحل خوانده می‌شود. ظاهر از [Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/liquid-glass) گرفته شده: پس‌زمینهٔ متحرک لبه تا لبه می‌ماند و نوار بالا، دکمه‌ها و کارت‌ها شیشهٔ شناورند تا خود درخت جلوتر از قاب دیده شود. نشان دانشگاه، گوی پیشرفت و درخت کمی عمق دارند. اگر سیستم کاهش حرکت را خواسته باشد، این حرکت‌ها خاموش می‌شوند.
 
 نشان دانشگاه در `img/aut-logo.svg` از [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AKUT.svg) است، اثر MrInfo2012، با پروانهٔ [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
