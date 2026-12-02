@@ -303,6 +303,46 @@ pre {
   margin: 0;
 }
 
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+
+.icon-title {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--blue);
+}
+
+.page-tool-ai .icon,
+.pager-btn.bg-pine .icon,
+a.bg-pine .icon {
+  color: #fff;
+}
+
+.icon-list {
+  list-style: none;
+  padding: 0;
+}
+
+.icon-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.icon-line .icon {
+  margin-top: 0.35rem;
+  color: var(--blue);
+}
+
+.stage-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .page-tool-ai {
   background: linear-gradient(180deg, #4aa3ff 0%, #0071e3 100%) !important;
   color: #fff !important;
