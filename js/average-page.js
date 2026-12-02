@@ -29,6 +29,7 @@ const checks = [
 
 for (const check of checks) {
   const form = document.querySelector(`#check-${check.id}`);
+  if (!form) continue;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const picked = new FormData(form).get("answer");
@@ -40,7 +41,7 @@ for (const check of checks) {
   });
 }
 
-document.querySelector("#enumerate").addEventListener("click", () => {
+document.querySelector("#enumerate")?.addEventListener("click", () => {
   const body = document.querySelector("#enum-body");
   body.replaceChildren();
   for (let n = 1; n <= 6; n += 1) {
@@ -51,8 +52,9 @@ document.querySelector("#enumerate").addEventListener("click", () => {
   }
 });
 
-document.querySelector("#sample").addEventListener("click", () => {
+document.querySelector("#sample")?.addEventListener("click", () => {
   const result = sampleHeights(32, 400);
+  recordTask("average", "sample", { passed: true, mistakes: 0 });
   const host = document.querySelector("#hist");
   host.replaceChildren();
   const heights = Object.keys(result.histogram).map(Number).sort((a, b) => a - b);

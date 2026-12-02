@@ -70,20 +70,28 @@ for (const task of tasks) {
   button.type = "button";
   button.className = "rounded-full border border-line bg-white px-4 py-2 text-sm hover:border-pine";
   button.textContent = task.label;
-  button.addEventListener("click", async () => {
-    if (running) return;
-    running = true;
-    const mistakes = await playFrames(ui, framesFor(task.key));
-    const after = BST.fromKeys(keys);
-    after.delete(task.key);
-    renderTree(treeHost, after.root);
-    recordTask("delete", task.id, { passed: true, mistakes });
-    status.textContent = mistakes
-      ? `${task.label} انجام شد؛ ${mistakes} تشخیص نادرست داشتی.`
-      : `${task.label} را درست تشخیص دادی. درختِ بعد از حذف این‌جاست.`;
-    running = false;
-  });
+  button.addEventListener("click", () => run(task));
   picker.append(button);
 }
 
-renderTree(treeHost, BST.fromKeys(keys).root);
+async function run(task) {
+  if (running) return;
+  running = true;
+  const mistakes = await playFrames(ui, framesFor(task.key));
+  const after = BST.fromKeys(keys);
+  after.delete(task.key);
+  renderTree(treeHost, after.root);
+  recordTask("delete", task.id, { passed: true, mistakes });
+  status.textContent = mistakes
+    ? `${mistakes} تشخیص نادرست داشتی. یک بار دیگر بدون خطا حل کن.`
+    : "درست تشخیص دادی. درختِ بعد از حذف این‌جاست و می‌توانی بروی صفحهٔ بعد.";
+  running = false;
+}
+
+const only = document.body.dataset.task;
+if (only) {
+  if (picker) picker.hidden = true;
+  run(tasks.find((task) => task.id === only));
+} else {
+  renderTree(treeHost, BST.fromKeys(keys).root);
+}

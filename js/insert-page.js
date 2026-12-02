@@ -69,21 +69,29 @@ for (const task of tasks) {
   button.type = "button";
   button.className = "rounded-full border border-line bg-white px-4 py-2 text-sm hover:border-pine";
   button.textContent = task.label;
-  button.addEventListener("click", async () => {
-    if (running) return;
-    running = true;
-    const { frames } = framesFor(base, task.key);
-    const mistakes = await playFrames(ui, frames);
-    const after = BST.fromKeys(base);
-    after.insert(task.key);
-    renderTree(treeHost, after.root, { foundId: after.search(task.key)?.id || null });
-    recordTask("insert", task.id, { passed: true, mistakes });
-    status.textContent = mistakes
-      ? `${task.label} تمام شد با ${mistakes} خطای میانی.`
-      : `${task.label} بدون خطا انجام شد.`;
-    running = false;
-  });
+  button.addEventListener("click", () => run(task));
   picker.append(button);
 }
 
-renderTree(treeHost, BST.fromKeys(base).root);
+async function run(task) {
+  if (running) return;
+  running = true;
+  const { frames } = framesFor(base, task.key);
+  const mistakes = await playFrames(ui, frames);
+  const after = BST.fromKeys(base);
+  after.insert(task.key);
+  renderTree(treeHost, after.root, { foundId: after.search(task.key)?.id || null });
+  recordTask("insert", task.id, { passed: true, mistakes });
+  status.textContent = mistakes
+    ? `تمام شد با ${mistakes} خطای میانی. یک بار بدون خطا تکرار کن تا صفحه ثبت شود.`
+    : "بدون خطا انجام شد. می‌توانی بروی صفحهٔ بعد.";
+  running = false;
+}
+
+const only = document.body.dataset.task;
+if (only) {
+  if (picker) picker.hidden = true;
+  run(tasks.find((task) => task.id === only));
+} else {
+  renderTree(treeHost, BST.fromKeys(base).root);
+}

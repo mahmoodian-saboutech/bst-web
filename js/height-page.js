@@ -12,20 +12,22 @@ const shortHost = document.querySelector("#short-tree");
 const sortedMeta = document.querySelector("#sorted-meta");
 const shortMeta = document.querySelector("#short-meta");
 const n = 7;
-const sorted = BST.fromKeys([1, 2, 3, 4, 5, 6, 7]);
-const short = BST.fromKeys([4, 2, 6, 1, 3, 5, 7]);
-renderTree(sortedHost, sorted.root);
-renderTree(shortHost, short.root);
 const lower = Math.floor(Math.log2(n));
-sortedMeta.textContent = `درج ۱ تا ۷. ارتفاع = ${sorted.height()} و کران بالا n−1 = ${n - 1}.`;
-shortMeta.textContent = `درج ۴،۲،۶،۱،۳،۵،۷. ارتفاع = ${short.height()} و کران پایین ⌊lg ${n}⌋ = ${lower}.`;
+if (sortedHost && shortHost) {
+  const sorted = BST.fromKeys([1, 2, 3, 4, 5, 6, 7]);
+  const short = BST.fromKeys([4, 2, 6, 1, 3, 5, 7]);
+  renderTree(sortedHost, sorted.root);
+  renderTree(shortHost, short.root);
+  sortedMeta.textContent = `درج ۱ تا ۷. ارتفاع = ${sorted.height()} و کران بالا n−1 = ${n - 1}.`;
+  shortMeta.textContent = `درج ۴،۲،۶،۱،۳،۵،۷. ارتفاع = ${short.height()} و کران پایین ⌊lg ${n}⌋ = ${lower}.`;
+}
 
 const form = document.querySelector("#perm-form");
 const permInput = document.querySelector("#perm");
 const permNote = document.querySelector("#perm-note");
 const permTree = document.querySelector("#perm-tree");
 
-form.addEventListener("submit", (event) => {
+form?.addEventListener("submit", (event) => {
   event.preventDefault();
   const parts = permInput.value
     .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
@@ -53,7 +55,7 @@ form.addEventListener("submit", (event) => {
 });
 
 const tableForm = document.querySelector("#table-form");
-tableForm.addEventListener("submit", (event) => {
+tableForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(tableForm);
   const answers = ["insert", "find", "delete"].map((name) => data.get(name));
@@ -66,7 +68,7 @@ tableForm.addEventListener("submit", (event) => {
   recordTask("height", "table", { passed, mistakes: passed ? 0 : 1 });
 });
 
-document.querySelector("#count-form").addEventListener("submit", (event) => {
+document.querySelector("#count-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   const value = document.querySelector("#count-input").value
     .trim()
