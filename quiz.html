@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>آزمون درخت جست‌وجو</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-3xl px-4 py-8">
+      <h1 class="text-3xl font-bold">آزمون</h1>
+      <p class="mt-3 leading-8">هر پاسخ بلافاصله توضیح دارد. در پایان، موضوع‌هایی که اشتباه داشته‌اند جدا می‌شوند و به همان بخش درس پیوند می‌خورند.</p>
+      <section id="quiz-card" class="mt-6 rounded-2xl border border-line bg-white p-5"></section>
+      <section id="quiz-report" class="mt-6 hidden">
+        <h2 class="text-xl font-bold">نتیجه به تفکیک موضوع</h2>
+        <ul id="topic-results" class="mt-4 grid gap-3"></ul>
+        <button id="retry" type="button" class="mt-4 rounded-full border border-line bg-white px-4 py-2 text-sm">آزمون را از نو شروع کن</button>
+      </section>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="js/quiz-page.js"></script>
+  </body>
+</html>

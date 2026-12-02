@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.tex,
+.katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tex {
+  display: inline-block;
+}
+
+.tex[data-display="true"] {
+  display: block;
+  margin: 1rem auto;
+  overflow-x: auto;
+}
+
+pre,
+code,
+.ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #142033;
+  color: #f8f1e3;
+  padding: 1rem 1.1rem;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.tree-scroll {
+  overflow-x: auto;
+}
+
+.tree-scroll svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.node-hit {
+  cursor: pointer;
+}
+
+.node-hit:focus {
+  outline: none;
+}
+
+.node-hit:focus .node-ring {
+  stroke: #0e5c55;
+  stroke-width: 4;
+}
+
+.bar-track {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.choice[aria-pressed="true"] {
+  outline: 2px solid #0e5c55;
+}
+
+.status-ok {
+  background: #e4f2ef;
+  color: #0e5c55;
+}
+
+.status-review {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.status-new {
+  background: #efeae0;
+  color: #5c5346;
+}
+
+.status-mid {
+  background: #e0e7ff;
+  color: #312e81;
+}

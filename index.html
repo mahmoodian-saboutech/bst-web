@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>درخت جست‌وجوی دودویی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <p class="text-sm font-medium text-pine">داده‌ساختارها و الگوریتم</p>
+      <h1 class="mt-2 max-w-3xl text-3xl font-bold leading-snug">درخت جست‌وجوی دودویی، با تمرینِ قابل سنجش</h1>
+      <p class="mt-4 max-w-3xl text-base leading-8">
+        هر عملِ مهم این درخت — جست‌وجو، کمینه و بیشینه، درج و حذف — را خودت قدم‌به‌قدم تصمیم می‌گیری.
+        صفحه فقط وقتی آن بخش را «یاد گرفته» حساب می‌کند که پیش‌بینی‌ات با قاعدهٔ درخت جور باشد.
+        اشتباه‌ها پاک نمی‌شوند تا ببینی کدام مقایسه یا کدام حالت حذف هنوز جا نیفتاده است.
+      </p>
+      <dl class="mt-6 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-white p-4">
+          <dt class="text-xs text-ink/60">سازندگان</dt>
+          <dd id="makers" class="mt-1 font-semibold"></dd>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-4">
+          <dt class="text-xs text-ink/60">استاد</dt>
+          <dd id="professor" class="mt-1 font-semibold"></dd>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-4">
+          <dt class="text-xs text-ink/60">درس</dt>
+          <dd id="course" class="mt-1 font-semibold"></dd>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-4">
+          <dt class="text-xs text-ink/60">دانشکده</dt>
+          <dd id="school" class="mt-1 font-semibold"></dd>
+        </div>
+      </dl>
+      <section class="mt-8">
+        <div class="flex items-end justify-between gap-3">
+          <h2 class="text-xl font-bold">وضعیت یادگیری</h2>
+          <button id="reset-progress" type="button" class="text-sm text-ink/60 underline">پاک کردن پیشرفت</button>
+        </div>
+        <div id="board" class="mt-4 grid gap-3 md:grid-cols-2"></div>
+      </section>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>
