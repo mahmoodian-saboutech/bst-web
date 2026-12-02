@@ -13,21 +13,16 @@
   </head>
   <body class="bg-paper font-sans text-ink antialiased" data-challenge="grandchild">
     <div id="app-header"></div>
-    <main class="mx-auto max-w-3xl px-4 py-8">
+    <main class="mx-auto max-w-3xl px-4 py-4">
       <h1 class="text-3xl font-bold">فرزند مستقیم کافی نیست</h1>
-      <p class="mt-4 leading-8">
-        نامساوی BST برای هر کلید زیردرخت است، از جمله نوه‌ها.
+      <p class="mt-3 leading-7">نامساوی برای همهٔ زیردرخت است، از جمله نوه‌ها. این درخت را قضاوت کن. اگر نامعتبر است، گرهٔ متخلف مشخص می‌شود.</p>
+      <p id="def-summary" class="mt-2 text-sm leading-7"></p>
+      <div id="challenges" class="mt-3"></div>
+      <p class="mt-4 leading-7">
         فرزند مستقیم می‌تواند نسبت به پدر درست بنشیند و با این حال یک نوه قاعده را نسبت به یک جد بشکند.
+        اگر مسیر از جد تا نوه با یال چپ جدا شود، نوه باید کوچک‌تر باشد؛ اگر با یال راست جدا شود، باید بزرگ‌تر باشد.
       </p>
       <p class="tex" data-tex="u \in L(v) \Rightarrow \mathrm{key}(u) < \mathrm{key}(v) \qquad w \in R(v) \Rightarrow \mathrm{key}(w) > \mathrm{key}(v)" data-display="true"></p>
-      <p class="mt-3 leading-8">
-        اگر مسیر از جد تا نوه با یال چپ جدا شود، نوه باید از آن جد کوچک‌تر باشد؛
-        اگر با یال راست جدا شود، باید بزرگ‌تر باشد.
-        نوه هنوز عضو همان زیردرخت است.
-      </p>
-      <p class="mt-3 leading-8">این درخت را قضاوت کن. اگر نامعتبر است، گرهٔ متخلف مشخص می‌شود.</p>
-      <p id="def-summary" class="mt-3 text-sm leading-7"></p>
-      <div id="challenges" class="mt-4"></div>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/definition-page.js"></script>
