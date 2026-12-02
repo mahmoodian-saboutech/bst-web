@@ -2,7 +2,7 @@ import { BST, heightOf } from "./bst.js";
 import { recordTask } from "./progress.js";
 import { mountShell } from "./shell.js";
 import { renderTree } from "./tree-view.js";
-import { mountTex } from "./tex.js";
+import { mountTex, setMath } from "./tex.js";
 
 mountShell({ depth: 1, active: "height" });
 mountTex();
@@ -18,8 +18,14 @@ if (sortedHost && shortHost) {
   const short = BST.fromKeys([4, 2, 6, 1, 3, 5, 7]);
   renderTree(sortedHost, sorted.root, { dy: 20, dx: 36, radius: 9, pad: 12 });
   renderTree(shortHost, short.root, { compact: true });
-  sortedMeta.textContent = `درج ۱ تا ۷. ارتفاع = ${sorted.height()} و کران بالا n−1 = ${n - 1}.`;
-  shortMeta.textContent = `درج ۴،۲،۶،۱،۳،۵،۷. ارتفاع = ${short.height()} و کران پایین ⌊lg ${n}⌋ = ${lower}.`;
+  setMath(sortedMeta, `درج ۱ تا ۷. ارتفاع = ${sorted.height()} و کران بالا $n-1 = ${n - 1}$.`.replace(
+    String(sorted.height()),
+    `$${sorted.height()}$`,
+  ));
+  setMath(shortMeta, `درج ۴، ۲، ۶، ۱، ۳، ۵، ۷. ارتفاع = ${short.height()} و کران پایین $\\lfloor \\lg ${n} \\rfloor = ${lower}$.`.replace(
+    String(short.height()),
+    `$${short.height()}$`,
+  ));
 }
 
 const form = document.querySelector("#perm-form");
@@ -48,9 +54,12 @@ form?.addEventListener("submit", (event) => {
   const height = heightOf(tree.root);
   const passed = height === lower;
   permNote.className = `mt-3 text-sm leading-7 ${passed ? "text-pine" : "text-clay"}`;
-  permNote.textContent = passed
-    ? `ارتفاع ${height} است و به کران پایین رسیده. عنصر میانیِ بازه باید زودتر در ریشه بنشیند.`
-    : `ارتفاع ${height} است، ولی ⌊lg 7⌋ = ${lower}. ریشه را نزدیک میانه بگیر و برای هر زیردرخت هم همین کار را بکن.`;
+  setMath(
+    permNote,
+    passed
+      ? `ارتفاع $${height}$ است و به کران پایین رسیده. عنصر میانیِ بازه باید زودتر در ریشه بنشیند.`.replace("$$", "$")
+      : `ارتفاع $${height}$ است، ولی $\\lfloor \\lg 7 \\rfloor = ${lower}$. ریشه را نزدیک میانه بگیر و برای هر زیردرخت هم همین کار را بکن.`.replace("$$", "$"),
+  );
   recordTask("height", "short-perm", { passed, mistakes: passed ? 0 : 1 });
 });
 
@@ -62,9 +71,12 @@ tableForm?.addEventListener("submit", (event) => {
   const passed = answers.every((value) => value === "h");
   const note = document.querySelector("#table-note");
   note.className = `mt-3 text-sm leading-7 ${passed ? "text-pine" : "text-clay"}`;
-  note.textContent = passed
-    ? "درست است. هر سه عمل در BST از مرتبهٔ ارتفاع‌اند، نه لزوماً لگاریتم."
-    : "ستون BST برای درج، جست‌وجو و حذف O(h) است. O(log n) فقط وقتی درست است که خود ارتفاع لگاریتمی باشد.";
+  setMath(
+    note,
+    passed
+      ? "درست است. هر سه عمل در BST از مرتبهٔ ارتفاع‌اند، نه لزوماً لگاریتم."
+      : "ستون BST برای درج، جست‌وجو و حذف $O(h)$ است. $O(\\log n)$ فقط وقتی درست است که خود ارتفاع لگاریتمی باشد.",
+  );
   recordTask("height", "table", { passed, mistakes: passed ? 0 : 1 });
 });
 
@@ -76,8 +88,11 @@ document.querySelector("#count-form")?.addEventListener("submit", (event) => {
   const passed = value === "4";
   const note = document.querySelector("#count-note");
   note.className = `mt-3 text-sm leading-7 ${passed ? "text-pine" : "text-clay"}`;
-  note.textContent = passed
-    ? "درست است: برای n = ۳، دو یال داریم و هر کدام چپ یا راست است؛ ۴ = ۲^(۳−۱)."
-    : "برای n = ۳ درخت باید یک مسیر سه‌گرهی باشد. یال اول دو حالت و یال دوم هم دو حالت دارد.";
+  setMath(
+    note,
+    passed
+      ? "درست است: برای $n = 3$، دو یال داریم و هر کدام چپ یا راست است؛ $4 = 2^{3-1}$."
+      : "برای $n = 3$ درخت باید یک مسیر سه‌گرهی باشد. یال اول دو حالت و یال دوم هم دو حالت دارد.",
+  );
   recordTask("height", "count-n3", { passed, mistakes: passed ? 0 : 1 });
 });

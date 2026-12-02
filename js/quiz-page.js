@@ -45,6 +45,7 @@ function renderQuestion() {
     if (index >= QUESTIONS.length) renderReport();
     else renderQuestion();
   });
+  mountTex(card);
 }
 
 function answer(question, choiceId, button) {
@@ -59,6 +60,7 @@ function answer(question, choiceId, button) {
   why.classList.remove("hidden");
   why.className = `mt-4 text-sm leading-7 ${correct ? "text-pine" : "text-clay"}`;
   why.textContent = `${correct ? "درست." : "نادرست."} ${question.why}`;
+  mountTex(why);
   const next = card.querySelector("#next");
   next.classList.remove("hidden");
   next.textContent = index === QUESTIONS.length - 1 ? "نتیجه" : "بعدی";
@@ -95,6 +97,7 @@ function renderReport() {
       }`;
     list.append(item);
   }
+  mountTex(list);
 }
 
 document.querySelector("#retry").addEventListener("click", () => {
