@@ -1,0 +1,69 @@
+import { enumerateHeights, sampleHeights } from "./average-math.js";
+import { recordTask } from "./progress.js";
+import { mountShell } from "./shell.js";
+import { mountTex } from "./tex.js";
+
+mountShell({ depth: 1, active: "average" });
+mountTex();
+
+const checks = [
+  {
+    id: "mu",
+    answer: "b",
+    ok: "μ همان امید ارتفاع روی همهٔ جایگشت‌های هم‌احتمال است.",
+    bad: "n! مخرج است چون هر جایگشت یک درخت می‌سازد، حتی اگر شکل بعضی درخت‌ها یکی باشد.",
+  },
+  {
+    id: "jensen",
+    answer: "a",
+    ok: "چون ۲^x محدب است، تابعِ امید از امیدِ تابع بزرگ‌تر نمی‌شود.",
+    bad: "جهت نابرابری برای تابع محدب این است: f(E[X]) ≤ E[f(X]).",
+  },
+  {
+    id: "rank",
+    answer: "b",
+    ok: "رتبهٔ i یعنی i−1 کلید کوچک‌تر وجود دارد و همه در چپ می‌نشینند.",
+    bad: "خود ریشه جزو زیردرخت چپ نیست.",
+  },
+];
+
+for (const check of checks) {
+  const form = document.querySelector(`#check-${check.id}`);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const picked = new FormData(form).get("answer");
+    const passed = picked === check.answer;
+    const note = form.querySelector("[data-note]");
+    note.className = `mt-3 text-sm leading-7 ${passed ? "text-pine" : "text-clay"}`;
+    note.textContent = passed ? check.ok : check.bad;
+    recordTask("average", check.id, { passed, mistakes: passed ? 0 : 1 });
+  });
+}
+
+document.querySelector("#enumerate").addEventListener("click", () => {
+  const body = document.querySelector("#enum-body");
+  body.replaceChildren();
+  for (let n = 1; n <= 6; n += 1) {
+    const row = enumerateHeights(n);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="px-3 py-2">${n}</td><td class="px-3 py-2">${row.count}</td><td class="px-3 py-2">${row.meanHeight.toFixed(3)}</td><td class="px-3 py-2">${row.meanExp.toFixed(3)}</td><td class="px-3 py-2">${row.bound.toFixed(3)}</td>`;
+    body.append(tr);
+  }
+});
+
+document.querySelector("#sample").addEventListener("click", () => {
+  const result = sampleHeights(32, 400);
+  const host = document.querySelector("#hist");
+  host.replaceChildren();
+  const heights = Object.keys(result.histogram).map(Number).sort((a, b) => a - b);
+  const max = Math.max(...Object.values(result.histogram));
+  for (const height of heights) {
+    const count = result.histogram[height];
+    const row = document.createElement("div");
+    row.className = "grid grid-cols-[2rem_1fr_2.5rem] items-center gap-2 text-xs";
+    row.innerHTML = `<span>${height}</span><span class="h-3 rounded bg-pine" style="width:${Math.max(6, (count / max) * 100)}%"></span><span>${count}</span>`;
+    host.append(row);
+  }
+  document.querySelector("#sample-note").textContent =
+    `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. ⌊lg 32⌋ = ${result.floorLog} و بدترین حالت ۳۱ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک n.`;
+});
