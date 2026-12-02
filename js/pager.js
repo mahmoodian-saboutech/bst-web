@@ -2,6 +2,7 @@ import { STAGES } from "./catalog.js";
 import { icon } from "./icons.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits, stageClear } from "./progress.js";
+import { mountTex } from "./tex.js";
 
 function fileName() {
   const name = location.pathname.split("/").pop() || "index.html";
@@ -58,6 +59,7 @@ function drawPager() {
   const title = document.createElement("p");
   title.className = "truncate text-xs text-ink/70";
   title.textContent = here ? here.title : "شروع مسیر";
+  mountTex(title);
   const state = document.createElement("p");
   state.className = "text-xs";
   if (!here || !here.topic) {

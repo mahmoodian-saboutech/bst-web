@@ -212,6 +212,12 @@ textarea {
   display: inline-block;
 }
 
+.brand-step .katex,
+.pager .katex,
+.stage-title .katex {
+  font-size: 1em;
+}
+
 .tex[data-display="true"] {
   display: block;
   margin: 0.4rem auto;

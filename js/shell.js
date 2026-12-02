@@ -4,6 +4,7 @@ import { icon, STAGE_ICONS } from "./icons.js";
 import { currentStageIndex, mountPager } from "./pager.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits } from "./progress.js";
+import { mountTex } from "./tex.js";
 
 export function mountShell({ depth }) {
   const header = document.querySelector("#app-header");
@@ -39,7 +40,12 @@ function renderHeader(depth) {
   logo.className = "logo-mark";
   const label = document.createElement("span");
   label.className = "min-w-0";
-  label.innerHTML = `${COURSE.topic}<span class="brand-step mt-0.5 block truncate text-xs font-normal text-ink/60">${step}</span>`;
+  label.append(document.createTextNode(COURSE.topic));
+  const stepEl = document.createElement("span");
+  stepEl.className = "brand-step mt-0.5 block truncate text-xs font-normal text-ink/60";
+  stepEl.textContent = step;
+  label.append(stepEl);
+  mountTex(stepEl);
   brand.className = "flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold leading-5 text-ink";
   brand.append(logo, label);
 
