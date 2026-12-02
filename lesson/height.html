@@ -13,25 +13,15 @@
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <div id="app-header"></div>
-    <main class="mx-auto max-w-6xl px-4 py-8">
+    <main class="mx-auto max-w-6xl px-4 py-4">
       <h1 class="text-3xl font-bold">همان کلیدها، دو ارتفاع</h1>
       <p class="mt-4 max-w-3xl leading-8">
         ارتفاع را تعداد یال‌های بلندترین مسیر از ریشه تا برگ می‌گیریم. برای درختی با
         <span class="tex" data-tex="n \ge 1"></span>
         گره:
       </p>
-      <p class="tex mt-3" data-tex="\lfloor \lg n \rfloor \le h \le n-1" data-display="true"></p>
-      <p class="max-w-3xl leading-8">
-        کران بالا درختِ مسیر است. کران پایین درختِ تا حد ممکن پر است، چون تا ارتفاع
-        <span class="tex" data-tex="h"></span>
-        حداکثر <span class="tex" data-tex="2^{h+1}-1"></span> گره جا می‌شود.
-        جست‌وجو، درج و حذف همگی <span class="tex" data-tex="O(h)"></span> هستند. اگر کلیدها را مرتب وارد کنیم،
-        <span class="tex" data-tex="h = n-1"></span>
-        و درخت مثل لیست پیوندی کند می‌شود. درخت‌های خودمتعادل، مثل AVL و B+، ارتفاع را
-        <span class="tex" data-tex="\Theta(\ln n)"></span>
-        نگه می‌دارند.
-      </p>
-      <form id="perm-form" class="mt-6 rounded-2xl border border-line bg-white p-4">
+      <p class="tex" data-tex="\lfloor \lg n \rfloor \le h \le n-1" data-display="true"></p>
+      <form id="perm-form" class="mt-3 rounded-2xl border border-line bg-white p-4">
         <h2 class="font-semibold">خودت یک درخت کوتاه بساز</h2>
         <p class="mt-2 text-sm leading-7">جایگشتی از ۱ تا ۷ بنویس که ارتفاع درختِ حاصل برابر <span class="tex" data-tex="\lfloor \lg 7 \rfloor = 2"></span> شود. بعد از ثبت، دو مثال پایین را با درخت خودت مقایسه کن.</p>
         <input id="perm" class="mt-3 w-full rounded-xl border border-line px-3 py-2" placeholder="مثلاً 4 2 6 1 3 5 7" />
@@ -39,18 +29,25 @@
         <div id="perm-tree" class="mt-4"></div>
         <p id="perm-note" class="mt-3 text-sm leading-7"></p>
       </form>
-      <div class="mt-8 grid gap-4 lg:grid-cols-2">
-        <section class="rounded-2xl border border-line bg-white p-4">
+      <div class="mt-3 grid gap-3 lg:grid-cols-2">
+        <section class="rounded-2xl border border-line bg-white p-3">
           <h2 class="font-semibold">ارتفاع نزدیک <span class="tex" data-tex="n"></span></h2>
           <div id="sorted-tree" class="mt-2"></div>
           <p id="sorted-meta" class="mt-2 text-sm leading-7"></p>
         </section>
-        <section class="rounded-2xl border border-line bg-white p-4">
+        <section class="rounded-2xl border border-line bg-white p-3">
           <h2 class="font-semibold">ارتفاع نزدیک <span class="tex" data-tex="\lg n"></span></h2>
           <div id="short-tree" class="mt-2"></div>
           <p id="short-meta" class="mt-2 text-sm leading-7"></p>
         </section>
       </div>
+      <p class="mt-4 max-w-3xl leading-7">
+        کران بالا درختِ مسیر است و کران پایین درختِ تا حد ممکن پر است، چون تا ارتفاع
+        <span class="tex" data-tex="h"></span>
+        حداکثر <span class="tex" data-tex="2^{h+1}-1"></span> گره جا می‌شود.
+        جست‌وجو، درج و حذف همگی <span class="tex" data-tex="O(h)"></span> هستند.
+        درخت‌های خودمتعادل، مثل AVL و B+، ارتفاع را <span class="tex" data-tex="\Theta(\ln n)"></span> نگه می‌دارند.
+      </p>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/height-page.js"></script>
