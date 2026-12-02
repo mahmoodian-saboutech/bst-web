@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>تعریف درخت جست‌وجو</title>
+    <title>قاعدهٔ درخت جست‌وجو</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
@@ -11,32 +11,18 @@
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <link rel="stylesheet" href="../css/app.css" />
   </head>
-  <body class="bg-paper font-sans text-ink antialiased">
+  <body class="bg-paper font-sans text-ink antialiased" data-challenge="valid-balanced">
     <div id="app-header"></div>
-    <main class="mx-auto max-w-6xl px-4 py-8">
-      <h1 class="text-3xl font-bold">تعریف و خاصیت‌ها</h1>
-      <div class="mt-4 max-w-3xl space-y-3 text-base leading-8">
-        <p>
-          درخت جست‌وجوی دودویی درختی ریشه‌دار است که هر گره حداکثر دو فرزند دارد، با نام‌های چپ و راست.
-          برای هر گرهٔ <span class="tex" data-tex="v"></span>، همهٔ کلیدهای زیردرخت چپ از <span class="tex" data-tex="v"></span> کوچک‌تر و همهٔ کلیدهای زیردرخت راست از آن بزرگ‌ترند.
-          این شرط باید برای هر گره برقرار باشد، نه فقط برای ریشه و نه فقط برای فرزند مستقیم.
-        </p>
-        <p>درخت تهی یک BST معتبر است. اگر تهی نباشد:</p>
-        <ol class="list-decimal space-y-2 pr-5">
-          <li>کلیدها یکتا هستند. در این درس مقدار تکراری ذخیره نمی‌شود.</li>
-          <li>زیردرخت چپ و راست خودشان BST هستند. این همان شرط سراسریِ بالا است، به‌صورت بازگشتی.</li>
-          <li>پیمایش میان‌ترتیب، کلیدها را به ترتیب صعودی می‌دهد. برعکسش هم درست است: اگر میان‌ترتیب یک درخت دودویی با کلید یکتا مرتب باشد، آن درخت BST است.</li>
-        </ol>
-        <p id="empty-note" class="text-sm text-pine"></p>
-      </div>
-      <section class="mt-8">
-        <h2 class="text-xl font-bold">این چهار درخت BST هستند؟</h2>
-        <p class="mt-2 max-w-3xl text-sm leading-7 text-ink/70">
-          مورب بودن را با نامعتبر بودن اشتباه نگیر. گرهٔ قرمز بعد از پاسخ غلط، جایی است که ترتیب جدها می‌شکند.
-        </p>
-        <p id="def-summary" class="mt-3 text-sm leading-7"></p>
-        <div id="challenges" class="mt-4 grid gap-4 lg:grid-cols-2"></div>
-      </section>
+    <main class="mx-auto max-w-3xl px-4 py-8">
+      <h1 class="text-3xl font-bold">قاعده، برای هر گره</h1>
+      <p class="mt-4 leading-8">
+        درخت جست‌وجوی دودویی درختی ریشه‌دار است که هر گره حداکثر دو فرزند دارد.
+        برای هر گره، همهٔ کلیدهای زیردرخت چپ از آن کوچک‌ترند و همهٔ کلیدهای زیردرخت راست از آن بزرگ‌تر.
+        این شرط بازگشتی است: چپ و راست خودشان هم درخت جست‌وجو هستند.
+      </p>
+      <p class="mt-3 leading-8">این درخت را قضاوت کن.</p>
+      <p id="def-summary" class="mt-3 text-sm leading-7"></p>
+      <div id="challenges" class="mt-4"></div>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/definition-page.js"></script>

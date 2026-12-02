@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>یک مقایسه، یک طرف</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-3xl px-4 py-8">
+      <h1 class="text-3xl font-bold">لازم نیست همه را ببینی</h1>
+      <p class="mt-4 leading-8">
+        در یک فهرست نامرتب، برای پیدا کردن یک کلید ممکن است همهٔ خانه‌ها را نگاه کنی.
+        درخت جست‌وجو این قرار را دارد که هر مقایسه یک زیردرخت را کاملاً کنار بگذارد.
+      </p>
+      <div id="tree" class="mt-6"></div>
+      <div class="sticky bottom-24 z-20 mt-4 rounded-2xl border border-line bg-white p-4 shadow-sm">
+        <p id="why-prompt" class="font-semibold leading-8"></p>
+        <div id="why-actions" class="mt-3 flex flex-wrap gap-2"></div>
+        <p id="why-note" class="mt-3 text-sm leading-7"></p>
+      </div>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="../js/why-page.js"></script>
+  </body>
+</html>

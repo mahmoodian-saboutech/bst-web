@@ -1,6 +1,6 @@
 export function choiceBox(host) {
   const box = document.createElement("div");
-  box.className = "sticky bottom-3 z-10 mt-4 rounded-2xl border border-line bg-white p-4 shadow-sm";
+  box.className = "sticky bottom-24 z-20 mt-4 rounded-2xl border border-line bg-white p-4 shadow-sm";
   const prompt = document.createElement("p");
   prompt.className = "text-sm font-semibold leading-7";
   const actions = document.createElement("div");
