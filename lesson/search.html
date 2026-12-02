@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>جست‌وجو در BST</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <article>
+        <h1 class="text-3xl font-bold">جست‌وجو</h1>
+        <ol class="mt-4 list-decimal space-y-2 pr-5 leading-8">
+          <li>از ریشه شروع کن.</li>
+          <li>کلید هدف را با کلید گرهٔ جاری مقایسه کن.</li>
+          <li>اگر برابر بودند، گره پیدا شده است. اگر گرهِ برگ باشد و برابر نباشد، جست‌وجو ناموفق است.</li>
+          <li>اگر هدف کوچک‌تر باشد فقط زیردرخت چپ را ادامه بده.</li>
+          <li>اگر هدف بزرگ‌تر باشد فقط زیردرخت راست را ادامه بده.</li>
+          <li>همان مقایسه را روی ریشهٔ زیردرخت انتخاب‌شده تکرار کن.</li>
+        </ol>
+        <p class="mt-4 leading-8">
+          در هر گام یک سطح پایین می‌آییم، پس زمان
+          <span class="tex" data-tex="O(h)"></span>
+          است. اگر مسیر به تهی برسد، تابع <span class="ltr inline-block">None</span> برمی‌گرداند.
+        </p>
+        <div id="stage" class="mt-6">
+          <div id="task-picker" class="flex flex-wrap gap-2"></div>
+          <div id="tree" class="mt-4"></div>
+          <div id="panel"></div>
+          <p id="search-status" class="mt-3 text-sm leading-7"></p>
+        </div>
+        <pre class="mt-6"><code>def search(node, label):
+    if node is None or node.label == label:
+        return node
+    elif node.label &gt; label:
+        return search(node.leftChild, label)
+    else:
+        return search(node.rightChild, label)</code></pre>
+      </article>
+      <aside class="h-fit rounded-2xl border border-line bg-white p-4 text-sm leading-7 lg:sticky lg:top-4">
+        <h2 class="font-semibold">درخت حروف جلسه</h2>
+        <p class="mt-2 text-ink/75">ریشه E است. چپِ آن C و راستِ آن H است. G در زیردرخت راست، سمت چپِ H، و سمت راستِ F نشسته است.</p>
+        <p class="mt-2 text-ink/75">سه جست‌وجو را بدون انتخاب غلط تمام کن تا این بخش در صفحهٔ اصلی «تمرین درست» بماند.</p>
+      </aside>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="../js/search-page.js"></script>
+  </body>
+</html>

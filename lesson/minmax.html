@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>کمینه و بیشینه</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <h1 class="text-3xl font-bold">کمینه و بیشینه</h1>
+      <p class="mt-4 max-w-3xl leading-8">
+        کوچک‌ترین کلید، چپ‌ترین گره است: از ریشه آن‌قدر به چپ برو که فرزند چپ تهی شود.
+        بزرگ‌ترین کلید، راست‌ترین گره است. طول هر دو مسیر حداکثر ارتفاع است، پس هر دو
+        <span class="tex" data-tex="O(h)"></span>
+        اند. این درخت همان مثال جلسه است که کمینه‌اش ۱۷ و بیشینه‌اش ۷۰ است؛ اول خودت پیدا کن.
+      </p>
+      <div id="tree" class="mt-6"></div>
+      <p id="minmax-note" class="mt-3 text-sm leading-7"></p>
+      <button id="watch" type="button" disabled class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white disabled:opacity-40">مسیر را نشان بده</button>
+      <pre class="mt-6"><code>def findMin(node):
+    if node.leftChild is None:
+        return node
+    else:
+        return findMin(node.leftChild)
+
+def findMax(node):
+    if node.rightChild is None:
+        return node
+    else:
+        return findMax(node.rightChild)</code></pre>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="../js/minmax-page.js"></script>
+  </body>
+</html>
