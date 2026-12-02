@@ -16,11 +16,16 @@
     <div id="app-header"></div>
     <main class="mx-auto max-w-6xl px-4 py-4">
       <h1 class="text-3xl font-bold">$O(h)$، نه همیشه $O(\log n)$</h1>
-      <p class="mt-4 max-w-3xl leading-8">
-        هر سه عمل فقط یک مسیر از ریشه را طی می‌کنند، پس زمانشان $O(h)$ است.
-        اگر درخت پر باشد $h$ نزدیک $\lg n$ است. اگر داده را مرتب وارد کرده باشیم $h$ برابر $n-1$ است و درخت از یک لیست سریع‌تر نیست.
-        AVL و B+ ارتفاع را $\Theta(\ln n)$ نگه می‌دارند؛ BST معمولی این ضمانت را ندارد.
-      </p>
+      <aside class="stmt stmt-corollary">
+        <p class="stmt-head"><span class="stmt-kind">نتیجه</span> <span class="stmt-no">۱</span> <span class="stmt-name">(زمان اجرا)</span></p>
+        <div class="stmt-body">
+          <p>
+            هر سه عمل فقط یک مسیر از ریشه را طی می‌کنند، پس زمانشان $O(h)$ است.
+            اگر درخت پر باشد $h$ نزدیک $\lg n$ است. اگر داده را مرتب وارد کرده باشیم $h$ برابر $n-1$ است و درخت از یک لیست سریع‌تر نیست.
+            AVL و B+ ارتفاع را $\Theta(\ln n)$ نگه می‌دارند؛ BST معمولی این ضمانت را ندارد.
+          </p>
+        </div>
+      </aside>
       <section class="mt-4">
         <h2 class="text-xl font-bold">ستون BST را پر کن</h2>
         <p class="mt-2 max-w-3xl text-sm leading-7">
