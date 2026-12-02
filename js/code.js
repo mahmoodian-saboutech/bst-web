@@ -2,6 +2,13 @@ const HLJS_CSS = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/st
 const HLJS_JS = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js";
 
 export function mountCode() {
+  if (!document.querySelector("link[data-code-font]")) {
+    const font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap";
+    font.dataset.codeFont = "1";
+    document.head.append(font);
+  }
   if (!document.querySelector("link[data-hljs]")) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -121,7 +128,7 @@ export function pageUrl() {
 export function askPrompt() {
   const url = pageUrl();
   const here = document.title && document.title !== "درخت جست‌وجوی دودویی" ? `«${document.title}»` : "درخت جست‌وجوی دودویی";
-  return `تو دستیار آموزشی درس داده‌ساختارها و الگوریتم در دانشکدهٔ مهندسی کامپیوتر دانشگاه صنعتی امیرکبیر هستی. با استفاده از این صفحهٔ درس ${here}، مفهوم را توضیح بده و به دانشجو در فهم مطلب و حل تمرین کمک کن: ${url}`;
+  return `تو دستیار آموزشی درس داده‌ساختارها و الگوریتم در دانشکدهٔ مهندسی کامپیوتر دانشگاه صنعتی امیرکبیر هستی. با استفاده از این صفحهٔ درس ${here}، مفهوم را توضیح بده و به دانشجو در فهم مطلب و حل تمرین کمک کن: ${url} اگر به محتوای این صفحه دسترسی پیدا نکردی، از دانشجو بخواه در همان صفحه روی «کپی مارک‌داون» کلیک کند و متن مارک‌داون صفحه را برایت بفرستد.`;
 }
 
 export async function writeClipboard(text) {

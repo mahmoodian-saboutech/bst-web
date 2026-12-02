@@ -11,7 +11,7 @@
 
 body {
   min-height: 100vh;
-  padding-top: 5rem;
+  padding-top: 7.5rem;
   padding-bottom: 9rem;
   color: var(--ink);
 }
@@ -231,6 +231,17 @@ code,
   text-align: left;
 }
 
+pre,
+code,
+.code-lang,
+.code-block .hljs {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+main h1 {
+  scroll-margin-top: 7.5rem;
+}
+
 pre {
   overflow-x: auto;
   border-radius: 1.1rem;
@@ -245,7 +256,7 @@ pre {
 
 .code-block {
   margin-top: 0.75rem;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 7.5rem;
   scroll-margin-bottom: 8rem;
   overflow: hidden;
   border-radius: 1.1rem;
@@ -284,7 +295,6 @@ pre {
 }
 
 .code-lang {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: #9cdcfe;
 }
 
