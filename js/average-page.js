@@ -57,8 +57,13 @@ document.querySelector("#enumerate")?.addEventListener("click", fillTable);
 fillTable();
 
 document.querySelector("#sample")?.addEventListener("click", () => {
-  const result = sampleHeights(32, 400);
+  drawSample();
   recordTask("average", "sample", { passed: true, mistakes: 0 });
+});
+drawSample();
+
+function drawSample() {
+  const result = sampleHeights(32, 400);
   const host = document.querySelector("#hist");
   host.replaceChildren();
   const heights = Object.keys(result.histogram).map(Number).sort((a, b) => a - b);
@@ -72,4 +77,4 @@ document.querySelector("#sample")?.addEventListener("click", () => {
   }
   document.querySelector("#sample-note").textContent =
     `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. ⌊lg 32⌋ = ${result.floorLog} و بدترین حالت ۳۱ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک n.`;
-});
+}

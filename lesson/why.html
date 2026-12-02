@@ -13,25 +13,23 @@
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <div id="app-header"></div>
-    <main class="mx-auto max-w-3xl px-4 py-8">
+    <main class="mx-auto max-w-3xl px-4 py-4">
       <h1 class="text-3xl font-bold">لازم نیست همه را ببینی</h1>
-      <p class="mt-4 leading-8">
-        در یک فهرست نامرتب، برای پیدا کردن یک کلید ممکن است همهٔ خانه‌ها را نگاه کنی.
-        مهم‌ترین کاربرد درخت جست‌وجو همین جست‌وجوی داده است: هر مقایسه یک زیردرخت را کاملاً کنار می‌گذارد.
+      <p class="mt-3 leading-7">
+        در فهرست نامرتب ممکن است همهٔ خانه‌ها را ببینی. در درخت جست‌وجو هر مقایسه یک زیردرخت را کاملاً کنار می‌گذارد.
       </p>
-      <p class="mt-3 leading-8">
-        روی گرهٔ <span class="tex" data-tex="v"></span>، اگر هدف
-        <span class="tex" data-tex="k"></span> کوچک‌تر از کلید گره باشد فقط زیردرخت چپ باز می‌شود،
-        اگر بزرگ‌تر باشد فقط زیردرخت راست، و اگر برابر باشد خود همان گره جواب است.
-        طرفِ دیگر اصلاً دیده نمی‌شود.
-      </p>
-      <p class="tex" data-tex="k < \mathrm{key}(v) \Rightarrow L(v) \qquad k > \mathrm{key}(v) \Rightarrow R(v) \qquad k = \mathrm{key}(v) \Rightarrow v" data-display="true"></p>
-      <div id="tree" class="mt-6"></div>
       <div class="relative z-20 mt-4 rounded-2xl border border-line bg-white p-4">
-        <p id="why-prompt" class="font-semibold leading-8"></p>
+        <p id="why-prompt" class="font-semibold leading-7"></p>
         <div id="why-actions" class="mt-3 flex flex-wrap gap-2"></div>
         <p id="why-note" class="mt-3 text-sm leading-7"></p>
       </div>
+      <div id="tree" class="mt-3"></div>
+      <p class="mt-3 leading-7">
+        روی گرهٔ <span class="tex" data-tex="v"></span>، اگر هدف
+        <span class="tex" data-tex="k"></span> کوچک‌تر از کلید گره باشد فقط زیردرخت چپ باز می‌شود،
+        اگر بزرگ‌تر باشد فقط زیردرخت راست، و اگر برابر باشد خود همان گره جواب است.
+      </p>
+      <p class="tex" data-tex="k < \mathrm{key}(v) \Rightarrow L(v) \qquad k > \mathrm{key}(v) \Rightarrow R(v) \qquad k = \mathrm{key}(v) \Rightarrow v" data-display="true"></p>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/why-page.js"></script>

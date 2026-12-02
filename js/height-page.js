@@ -16,8 +16,8 @@ const lower = Math.floor(Math.log2(n));
 if (sortedHost && shortHost) {
   const sorted = BST.fromKeys([1, 2, 3, 4, 5, 6, 7]);
   const short = BST.fromKeys([4, 2, 6, 1, 3, 5, 7]);
-  renderTree(sortedHost, sorted.root);
-  renderTree(shortHost, short.root);
+  renderTree(sortedHost, sorted.root, { dy: 20, dx: 36, radius: 9, pad: 12 });
+  renderTree(shortHost, short.root, { compact: true });
   sortedMeta.textContent = `درج ۱ تا ۷. ارتفاع = ${sorted.height()} و کران بالا n−1 = ${n - 1}.`;
   shortMeta.textContent = `درج ۴،۲،۶،۱،۳،۵،۷. ارتفاع = ${short.height()} و کران پایین ⌊lg ${n}⌋ = ${lower}.`;
 }
