@@ -1,4 +1,4 @@
-import { TOPICS } from "./catalog.js";
+import { STAGES, TOPICS } from "./catalog.js";
 
 const TASK_LABELS = {
   "why-step": "اولین مقایسه",
@@ -108,6 +108,17 @@ export function quizReport() {
     }
   }
   return { quiz, byTopic, answered: Object.keys(quiz).length };
+}
+
+export function persianDigits(value) {
+  return String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+}
+
+export function learnedRatio() {
+  const required = STAGES.filter((stage) => stage.topic);
+  const done = required.filter((stage) => stageClear(stage)).length;
+  const percent = required.length ? Math.round((100 * done) / required.length) : 0;
+  return { done, total: required.length, percent };
 }
 
 export function stageClear(stage) {

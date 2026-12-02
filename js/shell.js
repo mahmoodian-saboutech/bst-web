@@ -1,13 +1,18 @@
 import { COURSE, STAGES } from "./catalog.js";
 import { currentStageIndex, mountPager } from "./pager.js";
 import { hrefTo } from "./paths.js";
+import { learnedRatio, persianDigits } from "./progress.js";
 
 export function mountShell({ depth }) {
   const header = document.querySelector("#app-header");
   const footer = document.querySelector("#app-footer");
-  if (header) header.replaceChildren(renderHeader(depth));
+  const paintHeader = () => {
+    if (header) header.replaceChildren(renderHeader(depth));
+  };
+  paintHeader();
   if (footer) footer.replaceChildren(renderFooter());
   mountPager(depth);
+  window.addEventListener("bst-progress", paintHeader);
 }
 
 function renderHeader(depth) {
@@ -20,16 +25,34 @@ function renderHeader(depth) {
 
   const brand = document.createElement("a");
   brand.href = hrefTo(depth, "index.html");
-  brand.className = "min-w-0 text-sm font-semibold leading-5 text-ink";
   const step = here ? `${index + 1}/${STAGES.length} ${here.title}` : "نقشهٔ درس";
-  brand.innerHTML = `${COURSE.topic}<span class="mt-0.5 block truncate text-xs font-normal text-ink/60">${step}</span>`;
+
+  const logo = document.createElement("img");
+  logo.src = hrefTo(depth, "img/aut-logo.svg");
+  logo.alt = "نشان دانشگاه صنعتی امیرکبیر";
+  logo.className = "logo-mark";
+  const label = document.createElement("span");
+  label.className = "min-w-0";
+  label.innerHTML = `${COURSE.topic}<span class="mt-0.5 block truncate text-xs font-normal text-ink/60">${step}</span>`;
+  brand.className = "flex min-w-0 items-center gap-2 text-sm font-semibold leading-5 text-ink";
+  brand.append(logo, label);
 
   const map = document.createElement("a");
   map.href = hrefTo(depth, "index.html");
   map.className = "shrink-0 rounded-full border border-white/80 bg-white/40 px-3 py-1 text-sm text-ink";
   map.textContent = "نقشه";
 
-  inner.append(brand, map);
+  const ratio = learnedRatio();
+  const pill = document.createElement("span");
+  pill.className = "progress-pill";
+  pill.textContent = `${persianDigits(ratio.percent)}٪`;
+  pill.title = "درصد صفحه‌هایی که بدون خطا یاد گرفته‌ای";
+
+  const side = document.createElement("div");
+  side.className = "flex shrink-0 items-center gap-2";
+  side.append(pill, map);
+
+  inner.append(brand, side);
   bar.append(inner);
   return bar;
 }

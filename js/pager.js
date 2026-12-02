@@ -1,6 +1,6 @@
 import { STAGES } from "./catalog.js";
 import { hrefTo } from "./paths.js";
-import { stageClear } from "./progress.js";
+import { learnedRatio, persianDigits, stageClear } from "./progress.js";
 
 function fileName() {
   const name = location.pathname.split("/").pop() || "index.html";
@@ -50,7 +50,10 @@ function drawPager() {
   mid.className = "min-w-0 text-center";
   const count = document.createElement("p");
   count.className = "text-sm font-semibold";
-  count.textContent = here ? `${index + 1} از ${STAGES.length}` : "صفحهٔ اصلی";
+  const ratio = learnedRatio();
+  count.textContent = here
+    ? `${persianDigits(index + 1)} از ${persianDigits(STAGES.length)} · ${persianDigits(ratio.percent)}٪`
+    : `${persianDigits(ratio.percent)}٪ یاد گرفته`;
   const title = document.createElement("p");
   title.className = "truncate text-xs text-ink/70";
   title.textContent = here ? here.title : "شروع مسیر";
