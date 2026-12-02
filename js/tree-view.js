@@ -29,10 +29,11 @@ export function renderTree(host, root, options = {}) {
   };
   walk(root, 0);
 
-  const dx = 62;
-  const dy = 78;
-  const radius = 22;
-  const pad = 32;
+  const compact = options.compact === true;
+  const dx = compact ? 52 : 62;
+  const dy = compact ? 52 : 78;
+  const radius = compact ? 18 : 22;
+  const pad = compact ? 24 : 32;
   const maxDepth = Math.max(...placed.map((item) => item.depth));
   const width = pad * 2 + Math.max(cursor - 1, 0) * dx;
   const height = pad * 2 + maxDepth * dy;
