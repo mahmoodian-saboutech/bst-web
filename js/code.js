@@ -74,7 +74,7 @@ export function pageMarkdown() {
 
 function collectMarkdown(el, chunks) {
   if (!el || el.nodeType !== 1) return;
-  if (el.matches(".page-tools, .pager, footer")) return;
+  if (el.matches(".page-tools, .pager, footer, .guide")) return;
   if (el.matches("h1")) chunks.push(`# ${plain(el)}`, "");
   else if (el.matches("h2")) chunks.push(`## ${plain(el)}`, "");
   else if (el.matches("h3")) chunks.push(`### ${plain(el)}`, "");

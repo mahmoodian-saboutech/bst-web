@@ -1,5 +1,6 @@
 import { askPrompt, mountCode, pageMarkdown, writeClipboard } from "./code.js";
 import { COURSE, STAGES } from "./catalog.js";
+import { mountGuide } from "./guide.js";
 import { currentStageIndex, mountPager } from "./pager.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits } from "./progress.js";
@@ -13,8 +14,9 @@ export function mountShell({ depth }) {
   paintHeader();
   if (footer) footer.replaceChildren(renderFooter());
   mountPager(depth);
-  mountPageTools();
+  mountBackdrop();
   mountCode();
+  mountGuide();
   window.addEventListener("bst-progress", paintHeader);
 }
 
@@ -24,7 +26,7 @@ function renderHeader(depth) {
   const bar = document.createElement("header");
   bar.className = "pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3";
   const inner = document.createElement("div");
-  inner.className = "glass-bar pointer-events-auto mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-full px-4 py-2.5";
+  inner.className = "glass-bar pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5";
 
   const brand = document.createElement("a");
   brand.href = hrefTo(depth, "index.html");
@@ -36,8 +38,8 @@ function renderHeader(depth) {
   logo.className = "logo-mark";
   const label = document.createElement("span");
   label.className = "min-w-0";
-  label.innerHTML = `${COURSE.topic}<span class="mt-0.5 block truncate text-xs font-normal text-ink/60">${step}</span>`;
-  brand.className = "flex min-w-0 items-center gap-2 text-sm font-semibold leading-5 text-ink";
+  label.innerHTML = `${COURSE.topic}<span class="brand-step mt-0.5 block truncate text-xs font-normal text-ink/60">${step}</span>`;
+  brand.className = "flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold leading-5 text-ink";
   brand.append(logo, label);
 
   const map = document.createElement("a");
@@ -55,15 +57,18 @@ function renderHeader(depth) {
   side.className = "flex shrink-0 items-center gap-2";
   side.append(pill, map);
 
-  inner.append(brand, side);
+  inner.append(renderPageTools(), brand, side);
   bar.append(inner);
   return bar;
 }
 
-function mountPageTools() {
-  const main = document.querySelector("main");
-  if (!main || main.querySelector(".page-tools")) return;
-  main.prepend(renderPageTools());
+function mountBackdrop() {
+  if (document.querySelector(".bg-float")) return;
+  const layer = document.createElement("div");
+  layer.className = "bg-float";
+  layer.setAttribute("aria-hidden", "true");
+  layer.innerHTML = `<span class="float-orb float-orb-a"></span><span class="float-orb float-orb-b"></span><span class="float-orb float-orb-c"></span>`;
+  document.body.prepend(layer);
 }
 
 function renderPageTools() {
@@ -85,7 +90,7 @@ function renderPageTools() {
   const menu = document.createElement("details");
   menu.className = "page-tools-ai";
   const summary = document.createElement("summary");
-  summary.className = "page-tool";
+  summary.className = "page-tool page-tool-ai";
   summary.textContent = "پرسش از هوش مصنوعی";
   const panel = document.createElement("div");
   panel.className = "page-tools-ai-panel";
@@ -111,7 +116,7 @@ function renderPageTools() {
     panel.append(link);
   }
   menu.append(summary, panel);
-  tools.append(copy, menu);
+  tools.append(menu, copy);
   return tools;
 }
 
