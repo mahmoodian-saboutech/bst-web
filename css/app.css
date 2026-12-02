@@ -4,6 +4,33 @@
 
 body {
   min-height: 100vh;
+  padding-bottom: 6.5rem;
+}
+
+.pager {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 0;
+  bottom: 0;
+  border-top: 1px solid #e3dac8;
+  background: rgba(255, 252, 247, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.pager-btn {
+  display: inline-flex;
+  min-width: 6.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pager-btn[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.35;
 }
 
 .tex,

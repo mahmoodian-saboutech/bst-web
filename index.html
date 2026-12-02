@@ -4,48 +4,69 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>درخت جست‌وجوی دودویی</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <link rel="stylesheet" href="css/app.css" />
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <div id="app-header"></div>
-    <main class="mx-auto max-w-6xl px-4 py-8">
-      <p class="text-sm font-medium text-pine">داده‌ساختارها و الگوریتم</p>
-      <h1 class="mt-2 max-w-3xl text-3xl font-bold leading-snug">درخت جست‌وجوی دودویی، با تمرینِ قابل سنجش</h1>
-      <p class="mt-4 max-w-3xl text-base leading-8">
-        هر عملِ مهم این درخت — جست‌وجو، کمینه و بیشینه، درج و حذف — را خودت قدم‌به‌قدم تصمیم می‌گیری.
-        صفحه فقط وقتی آن بخش را «یاد گرفته» حساب می‌کند که پیش‌بینی‌ات با قاعدهٔ درخت جور باشد.
-        اشتباه‌ها پاک نمی‌شوند تا ببینی کدام مقایسه یا کدام حالت حذف هنوز جا نیفتاده است.
+    <main class="mx-auto max-w-3xl px-4 py-8">
+      <p class="text-sm font-medium text-pine">دانشکده مهندسی کامپیوتر، دانشگاه صنعتی امیرکبیر</p>
+      <h1 class="mt-2 text-3xl font-bold leading-snug">درخت جست‌وجوی دودویی</h1>
+      <p class="mt-2 text-lg">درس داده‌ساختارها و الگوریتم</p>
+      <p class="mt-4 leading-8">
+        این یک پوستر نیست. هر صفحه یک تصمیم است: یک درخت را می‌بینی، قدم بعدی را خودت انتخاب می‌کنی،
+        و همان‌جا می‌فهمی آن قدم درست بوده یا نه. بعد با دکمهٔ بعدی می‌روی سراغ ایدهٔ بعد.
+        ترتیب صفحه‌ها مسیر یادگیری است، نه شمارهٔ اسلایدهای کلاس.
       </p>
-      <dl class="mt-6 grid gap-3 sm:grid-cols-2">
-        <div class="rounded-2xl border border-line bg-white p-4">
-          <dt class="text-xs text-ink/60">سازندگان</dt>
-          <dd id="makers" class="mt-1 font-semibold"></dd>
+
+      <dl class="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
+          <dt class="text-sm text-ink/60">سازندگان</dt>
+          <dd id="makers" class="font-semibold">محمدحسن محمودیان، محمدمهدی خلیلی</dd>
         </div>
-        <div class="rounded-2xl border border-line bg-white p-4">
-          <dt class="text-xs text-ink/60">استاد</dt>
-          <dd id="professor" class="mt-1 font-semibold"></dd>
+        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
+          <dt class="text-sm text-ink/60">استاد</dt>
+          <dd id="professor" class="font-semibold">سرکار خانم دکتر عامری</dd>
         </div>
-        <div class="rounded-2xl border border-line bg-white p-4">
-          <dt class="text-xs text-ink/60">درس</dt>
-          <dd id="course" class="mt-1 font-semibold"></dd>
+        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
+          <dt class="text-sm text-ink/60">درس</dt>
+          <dd id="course" class="font-semibold">داده‌ساختارها و الگوریتم</dd>
         </div>
-        <div class="rounded-2xl border border-line bg-white p-4">
-          <dt class="text-xs text-ink/60">دانشکده</dt>
-          <dd id="school" class="mt-1 font-semibold"></dd>
+        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
+          <dt class="text-sm text-ink/60">دانشکده</dt>
+          <dd id="school" class="font-semibold">دانشکده مهندسی کامپیوتر، دانشگاه صنعتی امیرکبیر</dd>
         </div>
       </dl>
+
       <section class="mt-8">
-        <div class="flex items-end justify-between gap-3">
-          <h2 class="text-xl font-bold">وضعیت یادگیری</h2>
-          <button id="reset-progress" type="button" class="text-sm text-ink/60 underline">پاک کردن پیشرفت</button>
-        </div>
-        <div id="board" class="mt-4 grid gap-3 md:grid-cols-2"></div>
+        <h2 class="text-xl font-bold">چه چیزهایی را خودت انجام می‌دهی</h2>
+        <ul class="mt-3 list-disc space-y-2 pr-5 leading-8">
+          <li>تشخیص می‌دهی یک درخت، درخت جست‌وجو هست یا نه؛ حتی وقتی فقط یک نوه جایش غلط است.</li>
+          <li>جست‌وجو، کمینه، بیشینه، درج و هر سه حالت حذف را قدم‌به‌قدم روی شکل تصمیم می‌گیری.</li>
+          <li>می‌بینی چرا زمان این عمل‌ها O(h) است و چرا دادهٔ مرتب درخت را به یک زنجیره تبدیل می‌کند.</li>
+          <li>یک نمونهٔ تصادفی می‌سازی و بعد دلیل لگاریتمی بودن میانگین ارتفاع را چک می‌کنی.</li>
+          <li>در پایان، یک اسکلت ثابت را پر می‌کنی و یک آزمون کوتاه می‌گیری.</li>
+        </ul>
+      </section>
+
+      <section class="mt-8 rounded-2xl bg-[#142033] p-5 text-white">
+        <h2 class="text-xl font-bold">روش بازی</h2>
+        <ol class="mt-3 list-decimal space-y-2 pr-5 leading-8 text-white/85">
+          <li>صفحه را بخوان و روی درخت تصمیم بگیر.</li>
+          <li>اگر بدون خطا تمام شود، همان صفحه «یاد گرفته» می‌شود.</li>
+          <li>دکمهٔ بعدی همیشه باز است. صفحه‌ای که بدون خطا بسته نشده، روی نقشه برچسب «باز» دارد.</li>
+          <li>قبلی برمی‌گرداند به همان درخت، تا تصمیمی را که سفت نشده دوباره ببینی.</li>
+        </ol>
+        <a id="continue" class="mt-5 inline-flex rounded-full bg-white px-5 py-2 font-semibold text-[#142033]" href="lesson/why.html">شروع درس</a>
+        <p id="meter" class="mt-3 text-sm text-white/70"></p>
+        <button id="reset-progress" type="button" class="mt-2 text-sm text-white/60 underline">پاک کردن پیشرفت</button>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold">نقشهٔ صفحه‌ها</h2>
+        <div id="path" class="mt-2 grid gap-2"></div>
       </section>
     </main>
     <div id="app-footer"></div>
