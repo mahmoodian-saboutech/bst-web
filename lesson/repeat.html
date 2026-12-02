@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>درج تکراری</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased" data-task="insert-6">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-3xl px-4 py-8">
+      <h1 class="text-3xl font-bold">۶ از قبل هست</h1>
+      <p class="mt-4 leading-8">
+        همان مسیر درج را برو. این بار کلید با یک گرهٔ موجود برابر می‌شود.
+        در این درس گرهٔ تازه ساخته نمی‌شود. اگر بخواهیم تکرار را نگه داریم، باید یک قاعدهٔ جدا و ثابت برای همهٔ عمل‌ها داشته باشیم.
+      </p>
+      <div id="task-picker" hidden></div>
+      <div id="tree" class="mt-6"></div>
+      <div id="panel"></div>
+      <p id="insert-status" class="mt-3 text-sm leading-7"></p>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module" src="../js/insert-page.js"></script>
+  </body>
+</html>
