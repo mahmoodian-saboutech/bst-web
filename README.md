@@ -17,7 +17,9 @@ python3 -m http.server 8765
 
 بعد برو به `http://127.0.0.1:8765/`.
 
-پیشرفت در `localStorage` مرورگر می‌ماند. صفحه‌ای «یاد گرفته» است که بدون خطا و بدون دیدن پاسخ بسته شده باشد.
+پیشرفت در `localStorage` مرورگر می‌ماند. درصد بالای صفحه و روی نقشه، سهم صفحه‌هایی است که بدون خطا و بدون دیدن پاسخ بسته شده‌اند.
+
+نشان دانشگاه در `img/aut-logo.svg` از [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AKUT.svg) است، اثر MrInfo2012، با پروانهٔ [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## مسیر
 

@@ -20,17 +20,31 @@ body.bg-paper {
   background: transparent !important;
 }
 
-body::before {
+body::before,
+body::after {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -14%;
   z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
   background:
-    radial-gradient(46rem 34rem at 0% -8%, rgba(126, 186, 255, 0.85), transparent 62%),
-    radial-gradient(40rem 32rem at 100% 0%, rgba(186, 156, 255, 0.72), transparent 58%),
-    radial-gradient(42rem 32rem at 92% 100%, rgba(116, 214, 196, 0.62), transparent 56%),
-    radial-gradient(32rem 26rem at 4% 100%, rgba(255, 186, 164, 0.55), transparent 52%),
+    radial-gradient(46rem 34rem at 8% 0%, rgba(126, 186, 255, 0.9), transparent 62%),
+    radial-gradient(40rem 32rem at 96% 8%, rgba(186, 156, 255, 0.75), transparent 58%),
+    radial-gradient(42rem 32rem at 88% 100%, rgba(116, 214, 196, 0.66), transparent 56%),
+    radial-gradient(32rem 26rem at 0% 92%, rgba(255, 186, 164, 0.58), transparent 52%),
     linear-gradient(180deg, #f5f7fb 0%, #e7eef8 100%);
+  animation: glass-drift 22s ease-in-out infinite alternate;
+}
+
+body::after {
+  background:
+    radial-gradient(26rem 22rem at 24% 36%, rgba(255, 255, 255, 0.55), transparent 64%),
+    radial-gradient(30rem 24rem at 72% 62%, rgba(80, 150, 255, 0.38), transparent 66%);
+  mix-blend-mode: soft-light;
+  animation: glass-drift 15s ease-in-out infinite alternate-reverse;
 }
 
 .glass-bar,
@@ -178,6 +192,7 @@ pre {
 
 .tree-scroll {
   overflow-x: auto;
+  perspective: 900px;
 }
 
 .tree-scroll svg {
@@ -185,6 +200,55 @@ pre {
   margin-inline: auto;
   max-width: 100%;
   height: auto;
+  transform: rotateX(9deg);
+  transform-origin: center 40%;
+  filter: drop-shadow(0 18px 14px rgba(28, 40, 70, 0.16));
+}
+
+.logo-mark {
+  height: 2.4rem;
+  width: auto;
+  transform-style: preserve-3d;
+  animation: logo-tilt 7s ease-in-out infinite;
+  filter: drop-shadow(0 8px 8px rgba(16, 36, 78, 0.28));
+}
+
+.logo-mark-lg {
+  height: 5.5rem;
+}
+
+.progress-orb {
+  --p: 0;
+  display: grid;
+  width: 5.25rem;
+  height: 5.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: conic-gradient(#0071e3 calc(var(--p) * 1%), rgba(255, 255, 255, 0.38) 0);
+  box-shadow: 0 18px 28px rgba(0, 80, 170, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transform: perspective(520px) rotateX(16deg) rotateY(-14deg);
+}
+
+.progress-orb span {
+  display: grid;
+  width: 3.55rem;
+  height: 3.55rem;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.progress-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.45);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0071e3;
 }
 
 .node-hit {
@@ -236,4 +300,23 @@ pre {
 .status-mid {
   background: rgba(0, 113, 227, 0.14);
   color: #004a99;
+}
+
+@keyframes glass-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-2.5%, 2.2%, 0) scale(1.04); }
+}
+
+@keyframes logo-tilt {
+  0%, 100% { transform: perspective(480px) rotateY(16deg) rotateX(7deg); }
+  50% { transform: perspective(480px) rotateY(-14deg) rotateX(11deg) translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .logo-mark {
+    animation: none;
+  }
 }

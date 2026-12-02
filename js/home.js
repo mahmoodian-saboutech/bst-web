@@ -1,6 +1,6 @@
 import { COURSE, STAGES } from "./catalog.js";
 import { hrefTo } from "./paths.js";
-import { resetProgress, stageClear } from "./progress.js";
+import { learnedRatio, persianDigits, resetProgress, stageClear } from "./progress.js";
 import { resumeStage } from "./pager.js";
 import { mountShell } from "./shell.js";
 
@@ -12,12 +12,17 @@ const reset = document.querySelector("#reset-progress");
 const meter = document.querySelector("#meter");
 
 function paint() {
-  const required = STAGES.filter((stage) => stage.topic);
-  const done = required.filter((stage) => stageClear(stage)).length;
-  meter.textContent = `${done} صفحه از ${required.length} صفحهٔ تمرینی بدون خطا بسته شده است.`;
+  const ratio = learnedRatio();
+  meter.textContent = `${persianDigits(ratio.percent)}٪ مطالب را بدون خطا یاد گرفته‌ای؛ ${persianDigits(ratio.done)} صفحه از ${persianDigits(ratio.total)}.`;
+  const orb = document.querySelector("#progress-orb");
+  if (orb) {
+    orb.style.setProperty("--p", String(ratio.percent));
+    const figure = orb.querySelector("span");
+    if (figure) figure.textContent = `${persianDigits(ratio.percent)}٪`;
+  }
   const resume = resumeStage();
   start.href = hrefTo(0, resume.href);
-  start.textContent = done === 0 ? "شروع درس" : done === required.length ? "برو به جمع‌بندی" : `ادامه: ${resume.title}`;
+  start.textContent = ratio.done === 0 ? "شروع درس" : ratio.done === ratio.total ? "برو به جمع‌بندی" : `ادامه: ${resume.title}`;
 
   path.replaceChildren();
   let chapter = "";

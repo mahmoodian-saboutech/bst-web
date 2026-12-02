@@ -12,9 +12,14 @@
   <body class="bg-paper font-sans text-ink antialiased">
     <div id="app-header"></div>
     <main class="mx-auto max-w-3xl px-4 py-8">
-      <p class="text-sm font-medium text-pine">دانشکده مهندسی کامپیوتر، دانشگاه صنعتی امیرکبیر</p>
-      <h1 class="mt-2 text-3xl font-bold leading-snug">درخت جست‌وجوی دودویی</h1>
-      <p class="mt-2 text-lg">درس داده‌ساختارها و الگوریتم</p>
+      <div class="flex items-center gap-4">
+        <img src="img/aut-logo.svg" alt="نشان دانشگاه صنعتی امیرکبیر" class="logo-mark logo-mark-lg shrink-0" />
+        <div>
+          <p class="text-sm font-medium text-pine">دانشکده مهندسی کامپیوتر، دانشگاه صنعتی امیرکبیر</p>
+          <h1 class="mt-2 text-3xl font-bold leading-snug">درخت جست‌وجوی دودویی</h1>
+          <p class="mt-2 text-lg">درس داده‌ساختارها و الگوریتم</p>
+        </div>
+      </div>
       <p class="mt-4 leading-8">
         این یک پوستر نیست. هر صفحه یک تصمیم است: یک درخت را می‌بینی، قدم بعدی را خودت انتخاب می‌کنی،
         و همان‌جا می‌فهمی آن قدم درست بوده یا نه. بعد با دکمهٔ بعدی می‌روی سراغ ایدهٔ بعد.
@@ -52,7 +57,10 @@
       </section>
 
       <section class="glass-panel mt-8 rounded-3xl p-5">
-        <h2 class="text-xl font-bold">روش بازی</h2>
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="text-xl font-bold">روش بازی</h2>
+          <div id="progress-orb" class="progress-orb shrink-0" role="img" aria-label="درصد یادگیری"><span>۰٪</span></div>
+        </div>
         <ol class="mt-3 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
           <li>صفحه را بخوان و روی درخت تصمیم بگیر.</li>
           <li>اگر بدون خطا تمام شود، همان صفحه «یاد گرفته» می‌شود.</li>
