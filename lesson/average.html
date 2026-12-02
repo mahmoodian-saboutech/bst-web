@@ -18,13 +18,13 @@
       <h1 class="text-3xl font-bold">اگر ترتیب ورود تصادفی باشد</h1>
       <p class="mt-4 max-w-3xl leading-8">
         صفحهٔ قبل نشان داد دادهٔ مرتب درخت را به یک زنجیره تبدیل می‌کند.
-        اگر کلیدهای یکتا را با یک جایگشت تصادفی درج کنیم، هر یک از n! ترتیب هم‌احتمال است.
-        چند جایگشت به یک شکل می‌رسند، پس تعداد درخت‌های متمایز خیلی کمتر از n! است و برای کلیدهای ۱ تا n همان عدد کاتالان است.
+        اگر کلیدهای یکتا را با یک جایگشت تصادفی درج کنیم، هر یک از $n!$ ترتیب هم‌احتمال است.
+        چند جایگشت به یک شکل می‌رسند، پس تعداد درخت‌های متمایز خیلی کمتر از $n!$ است و برای کلیدهای $1$ تا $n$ همان عدد کاتالان است.
         میانگین را روی جایگشت‌ها می‌گیریم، نه روی شکل‌ها، چون مدل تصادفی درس همین است.
       </p>
       <section class="mt-4 rounded-2xl border border-line bg-white p-4">
         <h2 class="text-xl font-bold">۴۰۰ درخت با ۳۲ کلید</h2>
-        <p class="mt-2 text-sm leading-7">بدترین ارتفاع ۳۱ است و کوتاه‌ترین نزدیک ⌊lg 32⌋ = ۵. ببین جرم نمودار کجا جمع می‌شود. این دکمه تمرین همین صفحه است.</p>
+        <p class="mt-2 text-sm leading-7">بدترین ارتفاع $31$ است و کوتاه‌ترین نزدیک $\lfloor \lg 32 \rfloor = 5$. ببین جرم نمودار کجا جمع می‌شود. این دکمه تمرین همین صفحه است.</p>
         <button id="sample" type="button" class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white">نمونه را بساز</button>
         <div id="hist" class="mt-4 grid gap-1"></div>
         <p id="sample-note" class="mt-3 text-sm leading-7"></p>
@@ -32,18 +32,18 @@
       <section class="mt-4">
         <h2 class="text-xl font-bold">همهٔ حالت‌ها برای n کوچک</h2>
         <p class="mt-2 max-w-3xl text-sm leading-7">
-          جدول از همان اول پر است. <span class="ltr">E[H]</span> را با <span class="ltr">n−1</span> مقایسه کن؛ باید خیلی کوچک‌تر باشد.
-          ستون آخر کران <span class="tex" data-tex="\frac14\binom{n+3}{3}"></span> است و <span class="ltr">E[2ᴴ]</span> باید از آن نگذرد.
+          جدول از همان اول پر است. $\mathbb{E}[H]$ را با $n-1$ مقایسه کن؛ باید خیلی کوچک‌تر باشد.
+          ستون آخر کران $\frac14\binom{n+3}{3}$ است و $\mathbb{E}[2^{H}]$ باید از آن نگذرد.
         </p>
         <button id="enumerate" type="button" class="mt-3 rounded-full border border-line bg-white px-4 py-2 text-sm">محاسبه برای n از ۱ تا ۶</button>
         <div class="mt-4 overflow-x-auto">
           <table class="min-w-full text-sm">
             <thead>
               <tr class="border-b border-line text-right">
-                <th class="px-3 py-2"><span class="ltr">n</span></th>
-                <th class="px-3 py-2"><span class="ltr">n!</span></th>
-                <th class="px-3 py-2"><span class="ltr">E[H]</span></th>
-                <th class="px-3 py-2"><span class="ltr">E[2ᴴ]</span></th>
+                <th class="px-3 py-2">$n$</th>
+                <th class="px-3 py-2">$n!$</th>
+                <th class="px-3 py-2">$\mathbb{E}[H]$</th>
+                <th class="px-3 py-2">$\mathbb{E}[2^{H}]$</th>
                 <th class="px-3 py-2">کران</th>
               </tr>
             </thead>

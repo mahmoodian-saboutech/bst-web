@@ -17,23 +17,23 @@
     <main class="mx-auto max-w-3xl px-4 py-4">
       <h1 class="text-3xl font-bold">چرا این میانگین لگاریتمی است</h1>
       <p class="mt-4 leading-8">سه سؤال کوتاه. هر کدام یک تکه از استدلال جلسه است. هر سه را درست بزن تا این صفحه ثبت شود.</p>
-      <p class="mt-4 leading-8">اگر hᵢ ارتفاع درخت جایگشت i باشد:</p>
+      <p class="mt-4 leading-8">اگر $h_i$ ارتفاع درخت جایگشت $i$ باشد:</p>
       <p class="tex" data-tex="\mu = \frac{1}{n!}\sum_{i=1}^{n!} h_i = \mathbb{E}[H]" data-display="true"></p>
       <p class="tex" data-tex="\mu' = \frac{1}{n!}\sum_{i=1}^{n!} 2^{h_i} = \mathbb{E}[2^{H}]" data-display="true"></p>
       <form id="check-mu" class="mt-4 rounded-2xl border border-line bg-white p-4">
-        <p class="font-semibold">μ دقیقاً کدام میانگین است؟</p>
+        <p class="font-semibold">$\mu$ دقیقاً کدام میانگین است؟</p>
         <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> میانگین فقط روی شکل‌های متمایز، هر شکل یک رأی</label>
-        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> میانگین ارتفاع روی هر n! جایگشت</label>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> میانگین ارتفاع روی هر $n!$ جایگشت</label>
         <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
         <p data-note class="mt-3 text-sm leading-7"></p>
       </form>
       <p class="mt-6 leading-8">
-        اگر μ′ چندجمله‌ای باشد، μ لگاریتمی است. لگاریتم را نمی‌شود بی‌دردسر از امید بیرون کشید،
-        چون log E[2ᴴ] با E[H] یکی نیست. تابع f(x)=2ˣ محدب است و نابرابری جنسن این فاصله را پر می‌کند:
+        اگر $\mu'$ چندجمله‌ای باشد، $\mu$ لگاریتمی است. لگاریتم را نمی‌شود بی‌دردسر از امید بیرون کشید،
+        چون $\log \mathbb{E}[2^{H}]$ با $\mathbb{E}[H]$ یکی نیست. تابع $f(x)=2^{x}$ محدب است و نابرابری جنسن این فاصله را پر می‌کند:
         <span class="tex" data-tex="2^{\mu} = 2^{\mathbb{E}[H]} \le \mathbb{E}[2^{H}] = \mu'"></span>.
       </p>
       <form id="check-jensen" class="mt-4 rounded-2xl border border-line bg-white p-4">
-        <p class="font-semibold">برای f(x)=2ˣ کدام درست است؟</p>
+        <p class="font-semibold">برای $f(x)=2^{x}$ کدام درست است؟</p>
         <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> <span class="tex" data-tex="2^{\mathbb{E}[H]} \le \mathbb{E}[2^H]"></span></label>
         <label class="mt-2 block text-sm"><input type="radio" name="answer" value="c" /> <span class="tex" data-tex="2^{\mathbb{E}[H]} \ge \mathbb{E}[2^H]"></span></label>
         <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
@@ -42,8 +42,8 @@
       <section class="mt-8 space-y-3 leading-8">
         <h2 class="text-xl font-bold">ریشه و دو زیردرخت</h2>
         <p>
-          در جایگشت تصادفی، رتبهٔ ریشه یکنواخت بین ۱ و n است. اگر ریشه رتبهٔ i داشته باشد،
-          چپ i−1 گره و راست n−i گره دارد و این دو زیردرخت خودشان تصادفی‌اند.
+          در جایگشت تصادفی، رتبهٔ ریشه یکنواخت بین $1$ و $n$ است. اگر ریشه رتبهٔ $i$ داشته باشد،
+          چپ $i-1$ گره و راست $n-i$ گره دارد و این دو زیردرخت خودشان تصادفی‌اند.
         </p>
         <p class="tex" data-tex="H = 1 + \max(H_L, H_R)" data-display="true"></p>
         <p class="tex" data-tex="2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})" data-display="true"></p>
@@ -56,15 +56,15 @@
         </p>
         <p class="tex" data-tex="\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}" data-display="true"></p>
         <p class="rounded-xl bg-white p-3 text-sm leading-7">
-          در اسلاید، حد بالای مجموع به‌صورت n−i نوشته شده و ضریب‌ها با این اتحاد یکی نیست.
+          در اسلاید، حد بالای مجموع به‌صورت $n-i$ نوشته شده و ضریب‌ها با این اتحاد یکی نیست.
           ایدهٔ جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس درست می‌نویسد.
         </p>
         <p>پس <span class="tex" data-tex="2^{\mu} \le \mu' = O(n^3)"></span> و بنابراین <span class="tex" data-tex="\mu = O(\log n^3) = O(\log n)"></span>. درخت تصادفی با احتمال خوب کوتاه است؛ درخت دادهٔ مرتب این ضمانت را ندارد.</p>
       </section>
       <form id="check-rank" class="mt-6 rounded-2xl border border-line bg-white p-4">
-        <p class="font-semibold">اگر ریشه رتبهٔ i باشد، زیردرخت چپ چند گره دارد؟</p>
-        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> i</label>
-        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> i − 1</label>
+        <p class="font-semibold">اگر ریشه رتبهٔ $i$ باشد، زیردرخت چپ چند گره دارد؟</p>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> $i$</label>
+        <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> $i-1$</label>
         <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
         <p data-note class="mt-3 text-sm leading-7"></p>
       </form>
