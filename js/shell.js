@@ -1,6 +1,5 @@
 import { askPrompt, mountCode, pageMarkdown, writeClipboard } from "./code.js";
 import { COURSE, STAGES } from "./catalog.js";
-import { mountGuide } from "./guide.js";
 import { currentStageIndex, mountPager } from "./pager.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits } from "./progress.js";
@@ -15,8 +14,8 @@ export function mountShell({ depth }) {
   if (footer) footer.replaceChildren(renderFooter());
   mountPager(depth);
   mountBackdrop();
+  mountIcon(depth);
   mountCode();
-  mountGuide();
   window.addEventListener("bst-progress", paintHeader);
 }
 
@@ -60,6 +59,15 @@ function renderHeader(depth) {
   inner.append(renderPageTools(), brand, side);
   bar.append(inner);
   return bar;
+}
+
+function mountIcon(depth) {
+  if (document.querySelector("link[rel='icon']")) return;
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/svg+xml";
+  link.href = hrefTo(depth, "favicon.svg");
+  document.head.append(link);
 }
 
 function mountBackdrop() {

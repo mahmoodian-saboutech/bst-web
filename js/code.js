@@ -74,7 +74,7 @@ export function pageMarkdown() {
 
 function collectMarkdown(el, chunks) {
   if (!el || el.nodeType !== 1) return;
-  if (el.matches(".page-tools, .pager, footer, .guide")) return;
+  if (el.matches(".page-tools, .pager, footer")) return;
   if (el.matches("h1")) chunks.push(`# ${plain(el)}`, "");
   else if (el.matches("h2")) chunks.push(`## ${plain(el)}`, "");
   else if (el.matches("h3")) chunks.push(`### ${plain(el)}`, "");
@@ -103,9 +103,20 @@ function plain(el) {
   return (el.innerText || "").replace(/\s+/g, " ").trim();
 }
 
+const SITE = "https://mahmoodian-saboutech.github.io/bst-web/";
+
+export function pageUrl() {
+  const path = location.pathname || "";
+  const match = path.match(/(lesson\/[^/]+\.html|quiz\.html|index\.html)$/);
+  const file = match ? match[1] : "";
+  if (!file || file === "index.html") return SITE;
+  return SITE + file;
+}
+
 export function askPrompt() {
-  const body = pageMarkdown().slice(0, 1800);
-  return `با استفاده از این صفحهٔ درس درخت جست‌وجوی دودویی (داده‌ساختارها و الگوریتم، دانشگاه صنعتی امیرکبیر) مطلب را توضیح بده و به سؤالم جواب بده.\n\n${body}`;
+  const url = pageUrl();
+  const here = document.title && document.title !== "درخت جست‌وجوی دودویی" ? `«${document.title}»` : "درخت جست‌وجوی دودویی";
+  return `تو مدرس درس داده‌ساختارها و الگوریتم در دانشکدهٔ مهندسی کامپیوتر دانشگاه صنعتی امیرکبیر هستی. با استفاده از این صفحهٔ درس ${here}، مفهوم را توضیح بده و به دانشجو در فهم مطلب و حل تمرین کمک کن: ${url}`;
 }
 
 export async function writeClipboard(text) {
