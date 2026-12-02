@@ -16,6 +16,12 @@
     <div id="app-header"></div>
     <main class="mx-auto max-w-3xl px-4 py-4">
       <h1 class="text-3xl font-bold">چرا این میانگین لگاریتمی است</h1>
+      <aside class="stmt stmt-theorem">
+        <p class="stmt-head"><span class="stmt-kind">قضیه</span> <span class="stmt-no">۳</span> <span class="stmt-name">(میانگین ارتفاع)</span></p>
+        <div class="stmt-body">
+          <p>اگر درخت با یک جایگشت تصادفی از $n$ کلید یکتا ساخته شود، $\mu = \mathbb{E}[H] = O(\log n)$.</p>
+        </div>
+      </aside>
       <p class="mt-4 leading-8">سه سؤال کوتاه. هر کدام یک تکه از استدلال جلسه است. هر سه را درست بزن تا این صفحه ثبت شود.</p>
       <p class="mt-4 leading-8">اگر $h_i$ ارتفاع درخت جایگشت $i$ باشد:</p>
       <p class="tex" data-tex="\mu = \frac{1}{n!}\sum_{i=1}^{n!} h_i = \mathbb{E}[H]" data-display="true"></p>
@@ -27,11 +33,16 @@
         <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
         <p data-note class="mt-3 text-sm leading-7"></p>
       </form>
-      <p class="mt-6 leading-8">
-        اگر $\mu'$ چندجمله‌ای باشد، $\mu$ لگاریتمی است. لگاریتم را نمی‌شود بی‌دردسر از امید بیرون کشید،
-        چون $\log \mathbb{E}[2^{H}]$ با $\mathbb{E}[H]$ یکی نیست. تابع $f(x)=2^{x}$ محدب است و نابرابری جنسن این فاصله را پر می‌کند:
-        <span class="tex" data-tex="2^{\mu} = 2^{\mathbb{E}[H]} \le \mathbb{E}[2^{H}] = \mu'"></span>.
-      </p>
+      <aside class="stmt stmt-lemma">
+        <p class="stmt-head"><span class="stmt-kind">لم</span> <span class="stmt-no">۲</span> <span class="stmt-name">(نابرابری جنسن)</span></p>
+        <div class="stmt-body">
+          <p>
+            اگر $\mu'$ چندجمله‌ای باشد، $\mu$ لگاریتمی است. لگاریتم را نمی‌شود بی‌دردسر از امید بیرون کشید،
+            چون $\log \mathbb{E}[2^{H}]$ با $\mathbb{E}[H]$ یکی نیست. تابع $f(x)=2^{x}$ محدب است و نابرابری جنسن این فاصله را پر می‌کند:
+            <span class="tex" data-tex="2^{\mu} = 2^{\mathbb{E}[H]} \le \mathbb{E}[2^{H}] = \mu'"></span>.
+          </p>
+        </div>
+      </aside>
       <form id="check-jensen" class="mt-4 rounded-2xl border border-line bg-white p-4">
         <p class="font-semibold">برای $f(x)=2^{x}$ کدام درست است؟</p>
         <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> <span class="tex" data-tex="2^{\mathbb{E}[H]} \le \mathbb{E}[2^H]"></span></label>
@@ -39,35 +50,53 @@
         <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
         <p data-note class="mt-3 text-sm leading-7"></p>
       </form>
-      <section class="mt-8 space-y-3 leading-8">
-        <h2 class="text-xl font-bold">ریشه و دو زیردرخت</h2>
-        <p>
-          در جایگشت تصادفی، رتبهٔ ریشه یکنواخت بین $1$ و $n$ است. اگر ریشه رتبهٔ $i$ داشته باشد،
-          چپ $i-1$ گره و راست $n-i$ گره دارد و این دو زیردرخت خودشان تصادفی‌اند.
-        </p>
-        <p class="tex" data-tex="H = 1 + \max(H_L, H_R)" data-display="true"></p>
-        <p class="tex" data-tex="2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})" data-display="true"></p>
-        <p>
-          با امیدگیری روی رتبهٔ ریشه
-          <span class="tex" data-tex="\mathbb{E}[2^{H_n}] \le \dfrac{4}{n}\sum_{j=0}^{n-1}\mathbb{E}[2^{H_j}]"></span>.
-          با استقرا
-          <span class="tex" data-tex="\mathbb{E}[2^{H_n}] \le \dfrac{1}{4}\binom{n+3}{3} = O(n^3)"></span>.
-          اتحاد جمع از اتحاد چوب‌هاکی می‌آید:
-        </p>
-        <p class="tex" data-tex="\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}" data-display="true"></p>
-        <p class="rounded-xl bg-white p-3 text-sm leading-7">
-          در اسلاید، حد بالای مجموع به‌صورت $n-i$ نوشته شده و ضریب‌ها با این اتحاد یکی نیست.
-          ایدهٔ جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس درست می‌نویسد.
-        </p>
-        <p>پس <span class="tex" data-tex="2^{\mu} \le \mu' = O(n^3)"></span> و بنابراین <span class="tex" data-tex="\mu = O(\log n^3) = O(\log n)"></span>. درخت تصادفی با احتمال خوب کوتاه است؛ درخت دادهٔ مرتب این ضمانت را ندارد.</p>
-      </section>
-      <form id="check-rank" class="mt-6 rounded-2xl border border-line bg-white p-4">
+      <aside class="stmt stmt-lemma">
+        <p class="stmt-head"><span class="stmt-kind">لم</span> <span class="stmt-no">۳</span> <span class="stmt-name">(رتبهٔ ریشه)</span></p>
+        <div class="stmt-body">
+          <p>
+            در جایگشت تصادفی، رتبهٔ ریشه یکنواخت بین $1$ و $n$ است. اگر ریشه رتبهٔ $i$ داشته باشد،
+            چپ $i-1$ گره و راست $n-i$ گره دارد و این دو زیردرخت خودشان تصادفی‌اند.
+          </p>
+        </div>
+      </aside>
+      <form id="check-rank" class="mt-4 rounded-2xl border border-line bg-white p-4">
         <p class="font-semibold">اگر ریشه رتبهٔ $i$ باشد، زیردرخت چپ چند گره دارد؟</p>
         <label class="mt-2 block text-sm"><input type="radio" name="answer" value="a" required /> $i$</label>
         <label class="mt-2 block text-sm"><input type="radio" name="answer" value="b" /> $i-1$</label>
         <button class="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">ثبت</button>
         <p data-note class="mt-3 text-sm leading-7"></p>
       </form>
+      <div class="stmt stmt-proof">
+        <p class="stmt-head"><span class="stmt-kind">اثبات</span></p>
+        <div class="stmt-body">
+          <p class="tex" data-tex="H = 1 + \max(H_L, H_R)" data-display="true"></p>
+          <p class="tex" data-tex="2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})" data-display="true"></p>
+          <p>
+            با امیدگیری روی رتبهٔ ریشه
+            <span class="tex" data-tex="\mathbb{E}[2^{H_n}] \le \dfrac{4}{n}\sum_{j=0}^{n-1}\mathbb{E}[2^{H_j}]"></span>.
+            با استقرا
+            <span class="tex" data-tex="\mathbb{E}[2^{H_n}] \le \dfrac{1}{4}\binom{n+3}{3} = O(n^3)"></span>.
+            اتحاد جمع از اتحاد چوب‌هاکی می‌آید:
+          </p>
+          <p class="tex" data-tex="\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}" data-display="true"></p>
+          <aside class="stmt stmt-remark">
+            <p class="stmt-head"><span class="stmt-kind">تذکر</span> <span class="stmt-no">۴</span></p>
+            <div class="stmt-body">
+              <p>
+                در اسلاید، حد بالای مجموع به‌صورت $n-i$ نوشته شده و ضریب‌ها با این اتحاد یکی نیست.
+                ایدهٔ جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس درست می‌نویسد.
+              </p>
+            </div>
+          </aside>
+          <p>پس <span class="tex" data-tex="2^{\mu} \le \mu' = O(n^3)"></span> و بنابراین <span class="tex" data-tex="\mu = O(\log n^3) = O(\log n)"></span>.<span class="stmt-qed" aria-hidden="true">∎</span></p>
+        </div>
+      </div>
+      <aside class="stmt stmt-corollary">
+        <p class="stmt-head"><span class="stmt-kind">نتیجه</span> <span class="stmt-no">۲</span></p>
+        <div class="stmt-body">
+          <p>درخت یک جایگشت تصادفی با احتمال خوب کوتاه است. درخت دادهٔ مرتب این ضمانت را ندارد.</p>
+        </div>
+      </aside>
     </main>
     <div id="app-footer"></div>
     <script type="module" src="../js/average-page.js"></script>

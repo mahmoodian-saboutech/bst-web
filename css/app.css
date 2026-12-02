@@ -224,6 +224,101 @@ textarea {
   overflow-x: auto;
 }
 
+.stmt {
+  --stmt: var(--blue);
+  margin-top: 1rem;
+  padding: 0.85rem 1rem 0.95rem;
+  border-radius: 0.4rem;
+  border-inline-start: 0.28rem solid var(--stmt);
+  background: color-mix(in srgb, var(--stmt) 9%, rgba(255, 255, 255, 0.78));
+  line-height: 2;
+}
+
+.stmt-head {
+  margin: 0;
+  font-weight: 700;
+  color: var(--stmt);
+}
+
+.stmt-head::after {
+  content: ".";
+}
+
+.stmt-name {
+  font-weight: 600;
+}
+
+.stmt-body {
+  margin-top: 0.25rem;
+}
+
+.stmt-body > :first-child {
+  margin-top: 0;
+}
+
+.stmt-theorem {
+  --stmt: #0071e3;
+}
+
+.stmt-lemma {
+  --stmt: #5b3cc4;
+}
+
+.stmt-proposition {
+  --stmt: #0f766e;
+}
+
+.stmt-corollary {
+  --stmt: #b45309;
+}
+
+.stmt-definition {
+  --stmt: #9a6700;
+}
+
+.stmt-example {
+  --stmt: #3f6212;
+  background: transparent;
+  border-inline-start-style: dashed;
+}
+
+.stmt-remark,
+.stmt-proof {
+  background: transparent;
+  border: 0;
+  padding-inline: 0;
+  border-radius: 0;
+}
+
+.stmt-remark {
+  --stmt: #6b6258;
+}
+
+.stmt-remark .stmt-kind,
+.stmt-proof .stmt-kind {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.stmt-proof {
+  --stmt: #1d1d1f;
+}
+
+.stmt-proof .stmt-head::after {
+  content: none;
+}
+
+.stmt-proof .stmt-kind::after {
+  content: ".";
+}
+
+.stmt-qed {
+  float: left;
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
 pre,
 code,
 .ltr {
