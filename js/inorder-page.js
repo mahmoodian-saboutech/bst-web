@@ -25,6 +25,7 @@ function nodeByKey(node, key) {
 function paint() {
   const next = done ? null : nodeByKey(tree.root, order[picked.length]);
   renderTree(host, tree.root, {
+    compact: true,
     pathIds: picked.map((node) => node.id),
     currentId: next ? next.id : null,
     onSelect: done ? null : choose,

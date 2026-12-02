@@ -32,7 +32,7 @@ const steps = [
 function paint() {
   const root = tree.root;
   const current = step === 0 ? root.id : root.left.id;
-  renderTree(host, root, { currentId: current, pathIds: step === 0 ? [root.id] : [root.id, root.left.id] });
+  renderTree(host, root, { compact: true, currentId: current, pathIds: step === 0 ? [root.id] : [root.id, root.left.id] });
 }
 
 function ask() {

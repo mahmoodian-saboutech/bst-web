@@ -165,7 +165,7 @@ textarea {
 
 .tex[data-display="true"] {
   display: block;
-  margin: 1rem auto;
+  margin: 0.4rem auto;
   overflow-x: auto;
 }
 
