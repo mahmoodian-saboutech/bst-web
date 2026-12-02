@@ -60,14 +60,15 @@ for (const challenge of visible) {
   card.className = "rounded-2xl border border-line bg-white p-4";
   card.innerHTML = `
     <h3 class="font-semibold">${challenge.title}</h3>
-    <div class="tree mt-2"></div>
-    <p class="inorder mt-2 text-sm text-ink/70"></p>
-    <div class="mt-3 flex gap-2"></div>
-    <p class="feedback mt-3 hidden text-sm leading-7"></p>`;
+    <p class="mt-1 text-sm leading-7">قبل از نگاه کردن به پایین درخت، بگو این شکل BST است یا نه.</p>
+    <div class="mt-3 flex flex-wrap gap-2"></div>
+    <p class="feedback mt-3 hidden text-sm leading-7"></p>
+    <div class="tree mt-3"></div>
+    <p class="inorder mt-2 text-sm text-ink/70"></p>`;
   const tree = card.querySelector(".tree");
   const feedback = card.querySelector(".feedback");
   card.querySelector(".inorder").textContent = `میان‌ترتیب: ${formatInorder(challenge.root)}`;
-  renderTree(tree, challenge.root);
+  renderTree(tree, challenge.root, { compact: true });
   const actions = card.querySelector("div.mt-3");
   for (const [label, saysValid] of [
     ["BST است", true],
@@ -87,27 +88,36 @@ function judge(challenge, saysValid, tree, feedback) {
   const ok = saysValid === challenge.valid;
   const bad = challenge.valid ? [] : violatingIds(challenge.root);
   renderTree(tree, challenge.root, {
+    compact: true,
     badIds: bad,
     foundId: challenge.valid ? challenge.root.id : null,
   });
   feedback.classList.remove("hidden");
   if (ok && challenge.valid) {
     feedback.className = "feedback mt-3 text-sm leading-7 text-pine";
-    feedback.textContent = "درست است. میان‌ترتیب صعودی است و هیچ گره‌ای در زیردرخت غلط نیست.";
+    const validOk = {
+      "valid-balanced": "درست است. برای هر گره، همهٔ کلیدهای زیردرخت چپ کوچک‌تر و همهٔ کلیدهای زیردرخت راست بزرگ‌ترند، و هر دو زیردرخت هم همین قاعده را دارند.",
+      skew: "درست است. زنجیرهٔ راست BST است: زیردرخت چپ هر گره تهی است و هر کلید از جدهایش بزرگ‌تر است. مورب بودن فقط جست‌وجو را به درازای زنجیره می‌کشاند.",
+    };
+    feedback.textContent = validOk[challenge.id] || "درست است. قاعدهٔ BST برای هر گره برقرار است.";
   } else if (ok && !challenge.valid) {
     feedback.className = "feedback mt-3 text-sm leading-7 text-pine";
     feedback.textContent = challenge.id === "duplicate"
-      ? "درست است. کلید تکراری در این درس مجاز نیست؛ گرهٔ مشخص‌شده با یک جد برابر است."
-      : "درست است. گرهٔ مشخص‌شده در زیردرخت چپ است ولی از جدش بزرگ‌تر است. چک کردن فقط فرزند مستقیم کافی نیست.";
+      ? "درست است. کلید تکراری ذخیره نمی‌شود. گرهٔ مشخص‌شده با یک جد برابر است و نامساوی اکید را ندارد."
+      : "درست است. ۱۲ فرزند راست ۴ است و از ۴ بزرگ‌تر، پس مقایسهٔ فرزند مستقیم ردش نمی‌کند. اما ۱۲ در زیردرخت چپ ۱۰ است و از آن جد بزرگ‌تر است.";
   } else {
     feedback.className = "feedback mt-3 text-sm leading-7 text-clay";
     const validHint = {
-      "valid-balanced": "این درخت معتبر است. میان‌ترتیبش صعودی است و هر زیردرخت هم همین ترتیب را دارد.",
-      skew: "این یکی معتبر است. مورب بودن درخت را نامعتبر نمی‌کند؛ فقط جست‌وجو را کند می‌کند.",
+      "valid-balanced": "این درخت معتبر است. برای هر گره، کلیدهای زیردرخت چپ کوچک‌تر و کلیدهای زیردرخت راست بزرگ‌ترند.",
+      skew: "این یکی معتبر است. مورب بودن اعتبار را عوض نمی‌کند؛ جست‌وجو را کند می‌کند.",
+    };
+    const invalidHint = {
+      grandchild: "این درخت BST نیست. گرهٔ قرمز نسبت به پدر مستقیم درست به نظر می‌رسد، ولی از یک جد بزرگ‌تر است و در زیردرخت چپ او نشسته.",
+      duplicate: "این درخت در این درس BST نیست. دو گره کلید برابر دارند و مقایسه سمت را مشخص نمی‌کند.",
     };
     feedback.textContent = challenge.valid
       ? validHint[challenge.id] || "این درخت معتبر است."
-      : "این درخت خاصیت BST را ندارد. به گرهٔ قرمز و جای آن نسبت به جدش نگاه کن.";
+      : invalidHint[challenge.id] || "این درخت خاصیت BST را ندارد. به گرهٔ قرمز و جای آن نسبت به جدش نگاه کن.";
   }
   challenge.result = { passed: ok, mistakes: ok ? 0 : 1 };
   recordTask("definition", challenge.id, challenge.result);
@@ -116,6 +126,8 @@ function judge(challenge, saysValid, tree, feedback) {
 
 const emptyNote = document.querySelector("#empty-note");
 if (emptyNote) {
-  emptyNote.textContent = isBST(null) ? "درخت تهی هم یک BST معتبر است؛ جست‌وجو در آن همان None است." : "";
+  emptyNote.textContent = isBST(null)
+    ? "درخت تهی یک BST معتبر است. جست‌وجو در آن همان تهی است، چون هیچ گره‌ای برای مقایسه نیست."
+    : "";
 }
 paintSummary();

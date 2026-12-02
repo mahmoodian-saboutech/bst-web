@@ -41,16 +41,20 @@ for (const check of checks) {
   });
 }
 
-document.querySelector("#enumerate")?.addEventListener("click", () => {
+function fillTable() {
   const body = document.querySelector("#enum-body");
+  if (!body) return;
   body.replaceChildren();
   for (let n = 1; n <= 6; n += 1) {
     const row = enumerateHeights(n);
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="px-3 py-2">${n}</td><td class="px-3 py-2">${row.count}</td><td class="px-3 py-2">${row.meanHeight.toFixed(3)}</td><td class="px-3 py-2">${row.meanExp.toFixed(3)}</td><td class="px-3 py-2">${row.bound.toFixed(3)}</td>`;
+    tr.innerHTML = `<td class="px-3 py-2 ltr">${n}</td><td class="px-3 py-2 ltr">${row.count}</td><td class="px-3 py-2 ltr">${row.meanHeight.toFixed(3)}</td><td class="px-3 py-2 ltr">${row.meanExp.toFixed(3)}</td><td class="px-3 py-2 ltr">${row.bound.toFixed(3)}</td>`;
     body.append(tr);
   }
-});
+}
+
+document.querySelector("#enumerate")?.addEventListener("click", fillTable);
+fillTable();
 
 document.querySelector("#sample")?.addEventListener("click", () => {
   const result = sampleHeights(32, 400);

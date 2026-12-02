@@ -16,12 +16,22 @@ const picked = [];
 let mistakes = 0;
 let done = false;
 
+function nodeByKey(node, key) {
+  if (!node) return null;
+  if (node.key === key) return node;
+  return nodeByKey(node.left, key) || nodeByKey(node.right, key);
+}
+
 function paint() {
+  const next = done ? null : nodeByKey(tree.root, order[picked.length]);
   renderTree(host, tree.root, {
     pathIds: picked.map((node) => node.id),
+    currentId: next ? next.id : null,
     onSelect: done ? null : choose,
   });
-  sequence.textContent = picked.length ? picked.map((node) => node.key).join(" ، ") : "هنوز گره‌ای را انتخاب نکرده‌ای.";
+  sequence.textContent = picked.length
+    ? picked.map((node) => node.key).join(" ، ")
+    : "روی گره زرد کلیک کن.";
 }
 
 function choose(node) {
@@ -30,7 +40,7 @@ function choose(node) {
   if (node.key !== expectKey) {
     mistakes += 1;
     note.className = "mt-3 text-sm leading-7 text-clay";
-    note.textContent = `نوبت ${expectKey} است. میان‌ترتیب یعنی اول همهٔ زیردرخت چپ، بعد خود گره، بعد راست.`;
+    note.textContent = `نوبت ${expectKey} است. میان‌ترتیب اول همهٔ زیردرخت چپ را می‌نویسد، بعد خود گره، بعد همهٔ راست.`;
     recordTask("definition", "inorder", { passed: false, mistakes: 1 });
     return;
   }
@@ -41,7 +51,7 @@ function choose(node) {
     done = true;
     const sorted = picked.every((node, index) => index === 0 || node.key > picked[index - 1].key);
     note.textContent = sorted
-      ? "دنباله صعودی است: ۱ تا ۷. پس این شکل، با همین کلیدها، یک BST است."
+      ? "دنباله اکیداً صعودی است: ۱ تا ۷. با کلیدهای یکتا، BST بودن و اکیداً صعودی بودن میان‌ترتیب هم‌ارزند."
       : "دنباله مرتب نشد.";
     if (mistakes === 0) note.textContent += " این صفحه ثبت شد.";
     else note.textContent += " ترتیب را فهمیدی، ولی یک کلیک غلط داشتی. یک بار بدون خطا تکرار کن تا صفحه ثبت شود.";

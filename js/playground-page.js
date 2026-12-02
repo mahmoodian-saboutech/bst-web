@@ -7,10 +7,12 @@ import { mountTex } from "./tex.js";
 mountShell({ depth: 1, active: "playground" });
 mountTex();
 
-const tree = new BST();
+const tree = BST.fromKeys([8, 3, 10, 1, 6, 14]);
 const host = document.querySelector("#tree");
 const order = document.querySelector("#order");
-const ui = choiceBox(document.querySelector("#panel"));
+const panel = document.querySelector("#panel");
+panel.hidden = true;
+const ui = choiceBox(panel);
 const keyInput = document.querySelector("#key");
 let busy = false;
 
@@ -38,6 +40,7 @@ async function operate(kind) {
   if (busy) return;
   const key = numberKey();
   if (key === null) return;
+  panel.hidden = false;
   busy = true;
   if (kind === "insert") await runInsert(key);
   else if (kind === "search") await runSearch(key);
