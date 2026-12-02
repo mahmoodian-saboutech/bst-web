@@ -25,7 +25,7 @@ export const TOPICS = [
     id: "minmax",
     title: "کمینه و بیشینه",
     href: "lesson/minmax.html",
-    summary: "چپ‌ترین و راست‌ترین گره، با هزینهٔ O(h).",
+    summary: "چپ‌ترین و راست‌ترین گره، با هزینهٔ $O(h)$.",
     tasks: 1,
   },
   {
@@ -46,7 +46,7 @@ export const TOPICS = [
     id: "height",
     title: "ارتفاع و زمان اجرا",
     href: "lesson/height.html",
-    summary: "از ⌊lg n⌋ تا n−1، و مقایسه با آرایه و لیست.",
+    summary: "از $\\lfloor \\lg n \\rfloor$ تا $n-1$، و مقایسه با آرایه و لیست.",
     tasks: 3,
   },
   {
@@ -204,7 +204,7 @@ export const STAGES = [
   {
     id: "cost",
     chapter: "سرعت",
-    title: "هزینهٔ O(h)",
+    title: "هزینهٔ $O(h)$",
     href: "lesson/cost.html",
     topic: "height",
     tasks: ["table", "count-n3"],

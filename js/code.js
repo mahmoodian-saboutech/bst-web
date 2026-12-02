@@ -100,7 +100,12 @@ function collectMarkdown(el, chunks) {
 }
 
 function plain(el) {
-  return (el.innerText || "").replace(/\s+/g, " ").trim();
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll(".icon").forEach((node) => node.remove());
+  clone.querySelectorAll("[data-tex]").forEach((node) => {
+    node.replaceWith(document.createTextNode(`$${node.dataset.tex}$`));
+  });
+  return (clone.innerText || "").replace(/\s+/g, " ").trim();
 }
 
 const SITE = "https://mahmoodian-saboutech.github.io/bst-web/";

@@ -1,7 +1,7 @@
 import { enumerateHeights, sampleHeights } from "./average-math.js";
 import { recordTask } from "./progress.js";
 import { mountShell } from "./shell.js";
-import { mountTex } from "./tex.js";
+import { mountTex, setMath } from "./tex.js";
 
 mountShell({ depth: 1, active: "average" });
 mountTex();
@@ -10,19 +10,19 @@ const checks = [
   {
     id: "mu",
     answer: "b",
-    ok: "μ همان امید ارتفاع روی همهٔ جایگشت‌های هم‌احتمال است.",
-    bad: "n! مخرج است چون هر جایگشت یک درخت می‌سازد، حتی اگر شکل بعضی درخت‌ها یکی باشد.",
+    ok: "$\\mu$ همان امید ارتفاع روی همهٔ جایگشت‌های هم‌احتمال است.",
+    bad: "$n!$ مخرج است چون هر جایگشت یک درخت می‌سازد، حتی اگر شکل بعضی درخت‌ها یکی باشد.",
   },
   {
     id: "jensen",
     answer: "a",
-    ok: "چون ۲^x محدب است، تابعِ امید از امیدِ تابع بزرگ‌تر نمی‌شود.",
-    bad: "جهت نابرابری برای تابع محدب این است: f(E[X]) ≤ E[f(X]).",
+    ok: "چون $2^x$ محدب است، تابعِ امید از امیدِ تابع بزرگ‌تر نمی‌شود.",
+    bad: "جهت نابرابری برای تابع محدب این است: $f(\\mathbb{E}[X]) \\le \\mathbb{E}[f(X)]$.",
   },
   {
     id: "rank",
     answer: "b",
-    ok: "رتبهٔ i یعنی i−1 کلید کوچک‌تر وجود دارد و همه در چپ می‌نشینند.",
+    ok: "رتبهٔ $i$ یعنی $i-1$ کلید کوچک‌تر وجود دارد و همه در چپ می‌نشینند.",
     bad: "خود ریشه جزو زیردرخت چپ نیست.",
   },
 ];
@@ -36,7 +36,7 @@ for (const check of checks) {
     const passed = picked === check.answer;
     const note = form.querySelector("[data-note]");
     note.className = `mt-3 text-sm leading-7 ${passed ? "text-pine" : "text-clay"}`;
-    note.textContent = passed ? check.ok : check.bad;
+    setMath(note, passed ? check.ok : check.bad);
     recordTask("average", check.id, { passed, mistakes: passed ? 0 : 1 });
   });
 }
@@ -63,8 +63,9 @@ document.querySelector("#sample")?.addEventListener("click", () => {
 drawSample();
 
 function drawSample() {
-  const result = sampleHeights(32, 400);
   const host = document.querySelector("#hist");
+  if (!host) return;
+  const result = sampleHeights(32, 400);
   host.replaceChildren();
   const heights = Object.keys(result.histogram).map(Number).sort((a, b) => a - b);
   const max = Math.max(...Object.values(result.histogram));
@@ -75,6 +76,8 @@ function drawSample() {
     row.innerHTML = `<span>${height}</span><span class="h-3 rounded bg-pine" style="width:${Math.max(6, (count / max) * 100)}%"></span><span>${count}</span>`;
     host.append(row);
   }
-  document.querySelector("#sample-note").textContent =
-    `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. ⌊lg 32⌋ = ${result.floorLog} و بدترین حالت ۳۱ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک n.`;
+  setMath(
+    document.querySelector("#sample-note"),
+    `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. $\\lfloor \\lg 32 \\rfloor = ${result.floorLog}$ و بدترین حالت $31$ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک $n$.`,
+  );
 }

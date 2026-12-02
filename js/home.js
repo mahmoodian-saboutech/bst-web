@@ -1,5 +1,6 @@
 import { COURSE, STAGES } from "./catalog.js";
 import { CHAPTER_ICONS, STAGE_ICONS, icon } from "./icons.js";
+import { mountTex } from "./tex.js";
 import { hrefTo } from "./paths.js";
 import { learnedRatio, persianDigits, resetProgress, stageClear } from "./progress.js";
 import { resumeStage } from "./pager.js";
@@ -50,7 +51,10 @@ function paint() {
   start.href = hrefTo(0, resume.href);
   const startLabel = ratio.done === 0 ? "شروع درس" : ratio.done === ratio.total ? "برو به جمع‌بندی" : `ادامه: ${resume.title}`;
   start.classList.add("inline-flex", "items-center", "gap-1");
-  start.replaceChildren(document.createTextNode(startLabel), icon("chevron-left"));
+  const startText = document.createElement("span");
+  startText.textContent = startLabel;
+  start.replaceChildren(startText, icon("chevron-left"));
+  mountTex(startText);
 
   path.replaceChildren();
   let chapter = "";
@@ -80,6 +84,7 @@ function paint() {
     card.querySelector(".stage-title").append(icon(STAGE_ICONS[stage.id] || "book-open"), document.createTextNode(stage.title));
     path.append(card);
   });
+  mountTex(path);
 }
 
 paint();
@@ -90,6 +95,7 @@ reset?.addEventListener("click", () => {
 });
 
 decorateHome();
+mountTex(document.querySelector("main"));
 
 document.querySelector("#makers").textContent = COURSE.makers;
 document.querySelector("#professor").textContent = COURSE.professor;
