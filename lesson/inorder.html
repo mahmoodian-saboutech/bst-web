@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <link rel="stylesheet" href="../css/app.css" />
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
@@ -15,9 +17,14 @@
       <h1 class="text-3xl font-bold">میان‌ترتیب را خودت بساز</h1>
       <p class="mt-4 leading-8">
         میان‌ترتیب یعنی اول همهٔ زیردرخت چپ، بعد خود گره، بعد همهٔ زیردرخت راست.
-        اگر کلیدها یکتا باشند، درخت جست‌وجو است دقیقاً وقتی که این دنباله صعودی باشد. برعکسش هم درست است.
       </p>
-      <p class="mt-3 leading-8">گره‌ها را به ترتیب میان‌ترتیب لمس کن. از چپ‌ترین برگ شروع می‌شود.</p>
+      <p class="tex" data-tex="\mathrm{inorder}(v)=\mathrm{inorder}(L(v))\cdot \mathrm{key}(v)\cdot \mathrm{inorder}(R(v))" data-display="true"></p>
+      <p class="mt-3 leading-8">
+        با کلیدهای یکتا، درخت BST است اگر و تنها اگر این دنباله اکیداً صعودی باشد.
+        اگر درختی BST باشد، همهٔ چپ پیش از گره می‌آید و از آن کوچک‌تر است، پس دنباله صعودی است.
+        برعکس، اگر کلیدی در زیردرخت چپ از گره بزرگ‌تر باشد، همان کلید پیش از گره در میان‌ترتیب می‌آید و صعود می‌شکند؛ سمت راست هم بعد از گره می‌آید.
+      </p>
+      <p class="mt-3 leading-8">گرهٔ زرد نوبت بعدی است. روی همان کلیک کن. از چپ‌ترین برگ شروع می‌شود و دنباله باید ۱، ۲، ۳، ۴، ۵، ۶، ۷ شود.</p>
       <div id="tree" class="mt-6"></div>
       <div class="relative z-20 mt-4 rounded-2xl border border-line bg-white p-4">
         <p class="text-sm text-ink/70">دنباله‌ای که ساختی</p>
