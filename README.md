@@ -41,6 +41,7 @@ python3 -m http.server 8765
 - Grok
 - Copilot
 - Perplexity
+- DeepSeek
 - AvalAI
 - GapGPT
 

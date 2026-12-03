@@ -126,6 +126,7 @@ function renderPageTools(depth) {
     ["پرسش از Grok", "https://grok.com/?q=", "img/ai/grok.svg"],
     ["پرسش از Copilot", "https://copilot.microsoft.com/?q=", "img/ai/copilot.svg"],
     ["پرسش از Perplexity", "https://www.perplexity.ai/search?q=", "img/ai/perplexity.svg"],
+    ["پرسش از DeepSeek", "https://chat.deepseek.com/?q=", "img/ai/deepseek.svg"],
     ["پرسش از AvalAI", "https://chat.avalai.ir/chat?prompt=", "img/ai/avalai.svg", true],
     ["پرسش از GapGPT", "https://gapgpt.app/chat/?prompt=", "img/ai/gapgpt.svg", true],
   ];
