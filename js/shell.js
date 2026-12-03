@@ -64,7 +64,7 @@ function renderHeader(depth) {
   side.className = "flex shrink-0 items-center gap-2";
   side.append(pill, map);
 
-  inner.append(renderPageTools(), brand, side);
+  inner.append(renderPageTools(depth), brand, side);
   bar.append(inner);
   return bar;
 }
@@ -96,7 +96,7 @@ function mountBackdrop() {
   document.body.prepend(layer);
 }
 
-function renderPageTools() {
+function renderPageTools(depth) {
   const tools = document.createElement("div");
   tools.className = "page-tools";
 
@@ -120,16 +120,16 @@ function renderPageTools() {
   const panel = document.createElement("div");
   panel.className = "page-tools-ai-panel";
   const assistants = [
-    ["پرسش از (ایرانی) AvalAI", "https://chat.avalai.ir/chat?prompt="],
-    ["پرسش از (ایرانی) GapGPT", "https://gapgpt.app/chat/?prompt="],
-    ["پرسش از ChatGPT", "https://chatgpt.com/?q="],
-    ["پرسش از Claude", "https://claude.ai/new?q="],
-    ["پرسش از Gemini", "https://gemini.google.com/app?q="],
-    ["پرسش از Grok", "https://grok.com/?q="],
-    ["پرسش از Copilot", "https://copilot.microsoft.com/?q="],
-    ["پرسش از Perplexity", "https://www.perplexity.ai/search?q="],
+    ["پرسش از ChatGPT", "https://chatgpt.com/?q=", "img/ai/chatgpt.svg"],
+    ["پرسش از Claude", "https://claude.ai/new?q=", "img/ai/claude.svg"],
+    ["پرسش از Gemini", "https://gemini.google.com/app?q=", "img/ai/gemini.svg"],
+    ["پرسش از Grok", "https://grok.com/?q=", "img/ai/grok.svg"],
+    ["پرسش از Copilot", "https://copilot.microsoft.com/?q=", "img/ai/copilot.svg"],
+    ["پرسش از Perplexity", "https://www.perplexity.ai/search?q=", "img/ai/perplexity.svg"],
+    ["پرسش از (ایرانی) AvalAI", "https://chat.avalai.ir/chat?prompt=", "img/ai/avalai.png"],
+    ["پرسش از (ایرانی) GapGPT", "https://gapgpt.app/chat/?prompt=", "img/ai/gapgpt.png"],
   ];
-  for (const [label, base] of assistants) {
+  for (const [label, base, logo] of assistants) {
     const link = document.createElement("a");
     const fill = () => {
       link.href = base + encodeURIComponent(askPrompt());
@@ -137,7 +137,11 @@ function renderPageTools() {
     fill();
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = label;
+    const mark = document.createElement("img");
+    mark.className = "ai-logo";
+    mark.alt = "";
+    mark.src = hrefTo(depth, logo);
+    link.append(mark, document.createTextNode(label));
     link.addEventListener("pointerdown", fill);
     panel.append(link);
   }

@@ -491,11 +491,21 @@ a.bg-pine .icon {
 }
 
 .page-tools-ai-panel a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   border-radius: 0.75rem;
   padding: 0.4rem 0.65rem;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+.ai-logo {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  object-fit: contain;
 }
 
 .page-tools-ai-panel a:hover {
