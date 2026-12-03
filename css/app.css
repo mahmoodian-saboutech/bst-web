@@ -529,24 +529,14 @@ a.bg-pine .icon {
   perspective: 900px;
 }
 
-.tree-scroll svg,
-.tree-scroll canvas {
+.tree-scroll svg {
   display: block;
   margin-inline: auto;
-  width: 100%;
   max-width: 100%;
   height: auto;
   transform-origin: center 40%;
-}
-
-.tree-scroll svg {
   filter: drop-shadow(0 18px 14px rgba(28, 40, 70, 0.16));
   animation: tree-sway 9s ease-in-out infinite;
-}
-
-.tree-canvas {
-  touch-action: none;
-  border-radius: 1.25rem;
 }
 
 .logo-mark {
