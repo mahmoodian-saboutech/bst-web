@@ -508,6 +508,18 @@ a.bg-pine .icon {
   object-fit: contain;
 }
 
+.ai-badge {
+  margin-inline-start: auto;
+  flex: none;
+  border-radius: 999px;
+  background: #e7f6ee;
+  color: #0f766e;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.22rem 0.4rem;
+}
+
 .page-tools-ai-panel a:hover {
   background: rgba(0, 113, 227, 0.1);
 }

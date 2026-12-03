@@ -126,10 +126,10 @@ function renderPageTools(depth) {
     ["پرسش از Grok", "https://grok.com/?q=", "img/ai/grok.svg"],
     ["پرسش از Copilot", "https://copilot.microsoft.com/?q=", "img/ai/copilot.svg"],
     ["پرسش از Perplexity", "https://www.perplexity.ai/search?q=", "img/ai/perplexity.svg"],
-    ["پرسش از (ایرانی) AvalAI", "https://chat.avalai.ir/chat?prompt=", "img/ai/avalai.svg"],
-    ["پرسش از (ایرانی) GapGPT", "https://gapgpt.app/chat/?prompt=", "img/ai/gapgpt.svg"],
+    ["پرسش از AvalAI", "https://chat.avalai.ir/chat?prompt=", "img/ai/avalai.svg", true],
+    ["پرسش از GapGPT", "https://gapgpt.app/chat/?prompt=", "img/ai/gapgpt.svg", true],
   ];
-  for (const [label, base, logo] of assistants) {
+  for (const [label, base, logo, iran] of assistants) {
     const link = document.createElement("a");
     const fill = () => {
       link.href = base + encodeURIComponent(askPrompt());
@@ -142,6 +142,12 @@ function renderPageTools(depth) {
     mark.alt = "";
     mark.src = hrefTo(depth, logo);
     link.append(mark, document.createTextNode(label));
+    if (iran) {
+      const badge = document.createElement("span");
+      badge.className = "ai-badge";
+      badge.textContent = "ایرانی";
+      link.append(badge);
+    }
     link.addEventListener("pointerdown", fill);
     panel.append(link);
   }
