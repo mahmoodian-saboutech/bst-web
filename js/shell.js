@@ -126,8 +126,8 @@ function renderPageTools(depth) {
     ["پرسش از Grok", "https://grok.com/?q=", "img/ai/grok.svg"],
     ["پرسش از Copilot", "https://copilot.microsoft.com/?q=", "img/ai/copilot.svg"],
     ["پرسش از Perplexity", "https://www.perplexity.ai/search?q=", "img/ai/perplexity.svg"],
-    ["پرسش از (ایرانی) AvalAI", "https://chat.avalai.ir/chat?prompt=", "img/ai/avalai.png"],
-    ["پرسش از (ایرانی) GapGPT", "https://gapgpt.app/chat/?prompt=", "img/ai/gapgpt.png"],
+    ["پرسش از (ایرانی) AvalAI", "https://chat.avalai.ir/chat?prompt=", "img/ai/avalai.svg"],
+    ["پرسش از (ایرانی) GapGPT", "https://gapgpt.app/chat/?prompt=", "img/ai/gapgpt.svg"],
   ];
   for (const [label, base, logo] of assistants) {
     const link = document.createElement("a");
