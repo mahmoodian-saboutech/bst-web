@@ -57,6 +57,13 @@ export const TOPICS = [
     tasks: 4,
   },
   {
+    id: "uses",
+    title: "کاربردها",
+    href: "lesson/uses.html",
+    summary: "فرهنگ مرتب، فهرست یک بازه، و پیدا کردن کلید بعدی.",
+    tasks: 0,
+  },
+  {
     id: "practice",
     title: "تمرین اسکلت",
     href: "lesson/practice.html",
@@ -208,7 +215,7 @@ export const STAGES = [
     href: "lesson/cost.html",
     topic: "height",
     tasks: ["table", "count-n3"],
-    blurb: "جست‌وجو و درج و حذف به ارتفاع وابسته‌اند، نه همیشه به لگاریتم.",
+    blurb: "بهترین زمان $\\Theta(\\lg n)$ و بدترین زمان $\\Theta(n)$ است.",
   },
   {
     id: "average",
@@ -245,10 +252,17 @@ export const STAGES = [
     blurb: "درخت خودت را بساز و میان‌ترتیب را نگاه کن.",
   },
   {
+    id: "uses",
+    chapter: "جمع‌بندی",
+    title: "کجا به کار می‌آید",
+    href: "lesson/uses.html",
+    blurb: "فرهنگ مرتب، بازهٔ کلیدها، و پیدا کردن کلید بعدی.",
+  },
+  {
     id: "quiz",
     chapter: "جمع‌بندی",
     title: "جمع‌بندی",
     href: "quiz.html",
-    blurb: "شانزده سؤال کوتاه؛ هر غلط به همان صفحه وصل است.",
+    blurb: "نه سؤال کوتاه؛ هر غلط به همان صفحه وصل است.",
   },
 ];

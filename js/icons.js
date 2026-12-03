@@ -52,6 +52,7 @@ export const STAGE_ICONS = {
   proof: "sigma",
   practice: "puzzle",
   playground: "flask-conical",
+  uses: "book-open",
   quiz: "clipboard-check",
 };
 
