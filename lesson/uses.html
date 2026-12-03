@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>کاربردهای درخت جست‌وجو</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="app-header"></div>
+    <main class="mx-auto max-w-3xl px-4 py-4">
+      <h1 class="text-3xl font-bold">کجا به کار می‌آید</h1>
+      <p class="mt-4 leading-8">
+        درخت جست‌وجو برای مجموعه‌ای از کلیدهای قابل مقایسه است: پیدا کردن، افزودن، حذف، و حرکت به کلید بعدی یا قبلی.
+        سه موقعیت آشنا همین کارها را می‌خواهند.
+      </p>
+      <aside class="stmt stmt-example">
+        <p class="stmt-head"><span class="stmt-kind">مثال</span> <span class="stmt-no">۲</span> <span class="stmt-name">(فرهنگ مرتب)</span></p>
+        <div class="stmt-body">
+          <p>
+            دفترچهٔ نام‌ها: یک نام را پیدا کن، نام تازه را اضافه کن، یا نامی را حذف کن.
+            نگاشت مرتب در زبان‌های برنامه‌نویسی همین نقش را دارد.
+            پیاده‌سازی رایجش درخت جست‌وجوی متوازن است، مثل درخت قرمز-سیاه، تا ارتفاع لگاریتمی بماند.
+          </p>
+        </div>
+      </aside>
+      <aside class="stmt stmt-example">
+        <p class="stmt-head"><span class="stmt-kind">مثال</span> <span class="stmt-no">۳</span> <span class="stmt-name">(یک بازه از کلیدها)</span></p>
+        <div class="stmt-body">
+          <p>
+            همهٔ کلیدهای بین دو مقدار: نمره‌های بین ۱۲ و ۱۷، یا قرارهای یک هفته.
+            میان‌ترتیب از اولین کلیدِ داخل بازه تا آخرین کلید را می‌نویسد و بیرون بازه را کنار می‌گذارد.
+          </p>
+        </div>
+      </aside>
+      <aside class="stmt stmt-example">
+        <p class="stmt-head"><span class="stmt-kind">مثال</span> <span class="stmt-no">۴</span> <span class="stmt-name">(کلید بعدی)</span></p>
+        <div class="stmt-body">
+          <p>
+            کوچک‌ترین کلیدِ بزرگ‌تر از یک مقدار: نوبت بعدی، یا واژهٔ بعدی در واژه‌نامه.
+            این همان جانشین است و در بدترین حالت به اندازهٔ ارتفاع طول می‌کشد.
+          </p>
+        </div>
+      </aside>
+      <aside class="stmt stmt-remark">
+        <p class="stmt-head"><span class="stmt-kind">تذکر</span> <span class="stmt-no">۵</span> <span class="stmt-name">(نمایهٔ داده)</span></p>
+        <div class="stmt-body">
+          <p>
+            نمایهٔ پایگاه‌داده معمولاً درخت B+ است، نه یک BST خام.
+            ایده همان است: کلیدها مرتب‌اند و ارتفاع کوتاه می‌ماند تا جست‌وجو کند نشود.
+            BST معمولی این کوتاهی را تضمین نمی‌کند؛ اگر کلیدها مرتب وارد شوند درخت به زنجیره تبدیل می‌شود.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <div id="app-footer"></div>
+    <script type="module">
+      import { mountShell } from "../js/shell.js";
+      import { mountTex } from "../js/tex.js";
+      mountShell({ depth: 1 });
+      mountTex();
+    </script>
+  </body>
+</html>
