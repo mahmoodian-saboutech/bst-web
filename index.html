@@ -2,86 +2,16 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>درخت جست‌وجوی دودویی</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/tailwind-config.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/vs2015.min.css" />
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
-    <div id="app-header"></div>
-    <main class="mx-auto max-w-3xl px-4 py-8">
-      <div class="flex items-center gap-4">
-        <img src="img/aut-logo.svg" alt="نشان دانشگاه صنعتی امیرکبیر" class="logo-mark logo-mark-lg shrink-0" />
-        <div>
-          <p class="text-sm font-medium text-pine">دانشکده مهندسی کامپیوتر، دانشگاه صنعتی امیرکبیر</p>
-          <h1 class="mt-2 text-3xl font-bold leading-snug">درخت جست‌وجوی دودویی</h1>
-          <p class="mt-2 text-lg">درس داده‌ساختارها و الگوریتم</p>
-        </div>
-      </div>
-      <p class="mt-4 leading-8">
-        دنبال یک نام در دفترچه‌ای مرتب، لازم نیست همهٔ صفحه‌ها را ورق بزنی؛ هر مقایسه نصف باقی‌مانده را کنار می‌گذارد.
-        درخت جست‌وجوی دودویی همین میان‌بر را برای داده می‌سازد. در این مسیر خودت روی درخت تصمیم می‌گیری:
-        از کدام شاخه بروی، کلید تازه کجا بنشیند، و چرا اگر عددها را مرتب وارد کنی این میان‌بر به یک زنجیرهٔ کند تبدیل می‌شود.
-        آخر کار هم یک درخت را با دست می‌سازی، هم می‌بینی چرا ورود تصادفی معمولاً درخت را کوتاه نگه می‌دارد.
-      </p>
-
-      <dl class="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
-          <dt class="text-sm text-ink/60">سازندگان</dt>
-          <dd id="makers" class="font-semibold">محمدحسن محمودیان، محمدمهدی خلیلی</dd>
-        </div>
-        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
-          <dt class="text-sm text-ink/60">استاد</dt>
-          <dd id="professor" class="font-semibold">سرکار خانم دکتر عامری</dd>
-        </div>
-        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
-          <dt class="text-sm text-ink/60">درس</dt>
-          <dd id="course" class="font-semibold">داده‌ساختارها و الگوریتم</dd>
-        </div>
-        <div class="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
-          <dt class="text-sm text-ink/60">دانشکده</dt>
-          <dd id="school" class="font-semibold">دانشکده مهندسی کامپیوتر، دانشگاه صنعتی امیرکبیر</dd>
-        </div>
-      </dl>
-
-      <section class="mt-8">
-        <h2 class="text-xl font-bold">چه چیزهایی را خودت انجام می‌دهی</h2>
-        <ul class="mt-3 list-disc space-y-2 pr-5 leading-8">
-          <li>تشخیص می‌دهی یک درخت، درخت جست‌وجو هست یا نه؛ حتی وقتی فقط یک نوه جایش غلط است.</li>
-          <li>جست‌وجو، کمینه، بیشینه، درج و هر سه حالت حذف را قدم‌به‌قدم روی شکل تصمیم می‌گیری.</li>
-          <li>می‌بینی چرا این عمل‌ها در بهترین حالت $\Theta(\lg n)$ و در بدترین حالت $\Theta(n)$ اند، و چرا دادهٔ مرتب درخت را به یک زنجیره تبدیل می‌کند.</li>
-          <li>یک نمونهٔ تصادفی می‌سازی و بعد دلیل لگاریتمی بودن میانگین ارتفاع را چک می‌کنی.</li>
-          <li>چند کاربرد واقعی را می‌بینی: فرهنگ مرتب، فهرست یک بازه، و پیدا کردن کلید بعدی. بعد یک اسکلت ثابت را پر می‌کنی و آزمون کوتاه می‌گیری.</li>
-        </ul>
-      </section>
-
-      <section class="glass-panel mt-8 rounded-3xl p-5">
-        <div class="flex items-center justify-between gap-4">
-          <h2 class="text-xl font-bold">روش بازی</h2>
-          <div id="progress-orb" class="progress-orb shrink-0" role="img" aria-label="درصد یادگیری"><span>۰٪</span></div>
-        </div>
-        <ol class="mt-3 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
-          <li>هر صفحه را بخوان و تمرین همان صفحه را روی درخت انجام بده.</li>
-          <li>اگر تمرین را بدون غلط تمام کنی، آن صفحه «یاد گرفته» می‌شود.</li>
-          <li>«بعدی» همیشه در دسترس است. روی نقشه، صفحهٔ تمام‌شده «یاد گرفته» است و صفحهٔ ناتمام «باز».</li>
-          <li>«قبلی» تو را به صفحهٔ قبل برمی‌گرداند تا تمرین ناتمام را دوباره انجام بدهی.</li>
-        </ol>
-        <a id="continue" class="mt-5 inline-flex rounded-full bg-pine px-5 py-2 font-semibold text-white" href="lesson/why.html">شروع درس</a>
-        <p id="meter" class="mt-3 text-sm text-ink/70"></p>
-        <button id="reset-progress" type="button" class="mt-2 text-sm text-ink/50 underline">پاک کردن پیشرفت</button>
-      </section>
-
-      <section class="mt-8">
-        <h2 class="text-xl font-bold">نقشهٔ صفحه‌ها</h2>
-        <div id="path" class="mt-2 grid gap-2"></div>
-      </section>
-    </main>
-    <div id="app-footer"></div>
-    <script type="module" src="js/home.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
