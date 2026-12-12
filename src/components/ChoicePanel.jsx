@@ -44,6 +44,7 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
   const [done, setDone] = useState(false);
   const [active, setActive] = useState(autoStart);
   const onDoneRef = useRef(onDone);
+  const mistakesRef = useRef(0);
   onDoneRef.current = onDone;
 
   const frame = active && !done ? frames?.[index] : null;
@@ -55,10 +56,11 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
   useEffect(() => {
     setIndex(0);
     setMistakes(0);
+    mistakesRef.current = 0;
     setNote("");
     setLocked(false);
     setDone(false);
-    setActive(autoStart);
+    setActive(Boolean(autoStart && frames?.length));
   }, [frames, autoStart]);
 
   function choose(answer) {
@@ -72,7 +74,7 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
         if (next >= frames.length) {
           setDone(true);
           setActive(false);
-          onDoneRef.current?.(mistakes);
+          onDoneRef.current?.(mistakesRef.current);
         } else {
           setIndex(next);
           setNote("");
@@ -81,7 +83,8 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
       }, 450);
       return;
     }
-    setMistakes((m) => m + 1);
+    mistakesRef.current += 1;
+    setMistakes(mistakesRef.current);
     setNote(frame.wrong?.[answer] || frame.wrong?.default || "نادرست.");
     setNoteTone("bad");
   }
@@ -89,6 +92,7 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
   function restart() {
     setIndex(0);
     setMistakes(0);
+    mistakesRef.current = 0;
     setNote("");
     setLocked(false);
     setDone(false);
@@ -106,9 +110,7 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
     active,
     choose,
     restart,
-    prompt: frame
-      ? `گام ${index + 1} از ${frames.length}. ${frame.prompt}`
-      : "",
+    prompt: frame ? `گام ${index + 1} از ${frames.length}. ${frame.prompt}` : "",
     choices: frame?.choices || [],
   };
 }

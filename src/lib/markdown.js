@@ -3,8 +3,8 @@ const SITE = "https://mahmoodian-saboutech.github.io/bst-web/";
 export function pageUrl(pathname) {
   const clean = (pathname || "/").replace(/\/$/, "") || "/";
   if (clean === "/" || clean === "") return SITE;
-  const file = clean.startsWith("/") ? clean.slice(1) : clean;
-  return SITE + file + (file.includes(".") ? "" : ".html");
+  const route = clean.startsWith("/") ? clean : `/${clean}`;
+  return `${SITE}#${route}`;
 }
 
 export function askPrompt(title, pathname) {

@@ -49,14 +49,14 @@ function framesFor(key, setView) {
   return frames;
 }
 
-export function DeleteLesson({ taskId, key }) {
+export function DeleteLesson({ taskId, keyValue }) {
   const [view, setView] = useState({ root: BST.fromKeys(KEYS).root });
   const [status, setStatus] = useState("");
-  const frames = useMemo(() => framesFor(key, setView), [key]);
+  const frames = useMemo(() => framesFor(keyValue, setView), [keyValue]);
   const play = usePlayFrames(frames, {
     onDone(mistakes) {
       const after = BST.fromKeys(KEYS);
-      after.delete(key);
+      after.delete(keyValue);
       setView({ root: after.root });
       recordTask("delete", taskId, { passed: true, mistakes });
       setStatus(

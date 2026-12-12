@@ -52,15 +52,15 @@ function framesFor(key, setView) {
   return frames;
 }
 
-export function InsertLesson({ taskId, key }) {
+export function InsertLesson({ taskId, keyValue }) {
   const [view, setView] = useState({ root: BST.fromKeys(BASE).root });
   const [status, setStatus] = useState("");
-  const frames = useMemo(() => framesFor(key, setView), [key]);
+  const frames = useMemo(() => framesFor(keyValue, setView), [keyValue]);
   const play = usePlayFrames(frames, {
     onDone(mistakes) {
       const after = BST.fromKeys(BASE);
-      after.insert(key);
-      setView({ root: after.root, foundId: after.search(key)?.id || null });
+      after.insert(keyValue);
+      setView({ root: after.root, foundId: after.search(keyValue)?.id || null });
       recordTask("insert", taskId, { passed: true, mistakes });
       setStatus(
         mistakes

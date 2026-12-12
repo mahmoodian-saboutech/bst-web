@@ -40,6 +40,10 @@ export function Shell({ title, children, wide = false }) {
   }, [title]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
     if (!document.querySelector(".bg-float")) {
       const layer = document.createElement("div");
       layer.className = "bg-float";
@@ -57,7 +61,9 @@ export function Shell({ title, children, wide = false }) {
     window.setTimeout(() => setCopyLabel("کپی مارک‌داون"), 1400);
   }
 
-  const step = here ? `${index + 1}/${STAGES.length} ${here.title}` : "نقشهٔ درس";
+  const step = here
+    ? `${persianDigits(index + 1)}/${persianDigits(STAGES.length)} ${here.title}`
+    : "نقشهٔ درس";
   const prev = index > 0 ? STAGES[index - 1] : index === 0 ? { href: "/", title: "نقشه" } : null;
   const next = index < 0 ? STAGES[0] : STAGES[index + 1] || null;
 

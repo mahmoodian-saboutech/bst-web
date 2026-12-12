@@ -136,8 +136,8 @@ export default function Home() {
 
 function StageMap() {
   let chapter = "";
-  return STAGES.map((stage, index) => {
-    const nodes = [];
+  const nodes = [];
+  STAGES.forEach((stage, index) => {
     if (stage.chapter !== chapter) {
       chapter = stage.chapter;
       nodes.push(
@@ -148,8 +148,8 @@ function StageMap() {
       );
     }
     nodes.push(<StageCard key={stage.id} stage={stage} index={index} />);
-    return nodes;
   });
+  return nodes;
 }
 
 function StageCard({ stage, index }) {
