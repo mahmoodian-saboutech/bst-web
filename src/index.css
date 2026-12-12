@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "./app.css";
+
+@theme {
+  --font-sans: "Sahel", "Tahoma", sans-serif;
+  --color-paper: #e8eef8;
+  --color-ink: #1d1d1f;
+  --color-pine: #0071e3;
+  --color-moss: rgba(0, 113, 227, 0.12);
+  --color-clay: #d70015;
+  --color-line: rgba(255, 255, 255, 0.72);
+}

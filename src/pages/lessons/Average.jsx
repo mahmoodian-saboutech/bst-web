@@ -1,0 +1,111 @@
+import { useMemo, useState } from "react";
+import { enumerateHeights, sampleHeights } from "../../lib/average-math.js";
+import { recordTask } from "../../lib/progress.js";
+import { PageTitle, Shell } from "../../components/Shell.jsx";
+import { Stmt } from "../../components/Stmt.jsx";
+import { MathText, Tex } from "../../components/Tex.jsx";
+
+export default function Average() {
+  const rows = useMemo(() => Array.from({ length: 6 }, (_, i) => enumerateHeights(i + 1)), []);
+  const [sample, setSample] = useState(() => sampleHeights(32, 400));
+  const [note, setNote] = useState("");
+
+  function redraw() {
+    const result = sampleHeights(32, 400);
+    setSample(result);
+    setNote(
+      `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. $\\lfloor \\lg 32 \\rfloor = ${result.floorLog}$ و بدترین حالت $31$ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک $n$.`,
+    );
+    recordTask("average", "sample", { passed: true, mistakes: 0 });
+  }
+
+  const heights = Object.keys(sample.histogram)
+    .map(Number)
+    .sort((a, b) => a - b);
+  const max = Math.max(...Object.values(sample.histogram));
+
+  return (
+    <Shell title="اگر ترتیب ورود تصادفی باشد" wide>
+      <PageTitle stageId="average">اگر ترتیب ورود تصادفی باشد</PageTitle>
+      <Stmt kind="تذکر" no={3} name="جایگشت، نه شکل" variant="remark">
+        <MathText as="p">
+          صفحهٔ قبل نشان داد دادهٔ مرتب درخت را به یک زنجیره تبدیل می‌کند. اگر کلیدهای یکتا را با یک جایگشت
+          تصادفی درج کنیم، هر یک از $n!$ ترتیب هم‌احتمال است. چند جایگشت به یک شکل می‌رسند، پس تعداد درخت‌های
+          متمایز خیلی کمتر از $n!$ است و برای کلیدهای $1$ تا $n$ همان عدد کاتالان است. میانگین را روی جایگشت‌ها
+          می‌گیریم، نه روی شکل‌ها، چون مدل تصادفی درس همین است.
+        </MathText>
+      </Stmt>
+      <section className="mt-4 rounded-2xl border border-line bg-white p-4">
+        <h2 className="text-xl font-bold">۴۰۰ درخت با ۳۲ کلید</h2>
+        <MathText as="p" className="mt-2 text-sm leading-7">
+          بدترین ارتفاع $31$ است و کوتاه‌ترین نزدیک $\\lfloor \\lg 32 \\rfloor = 5$. ببین جرم نمودار کجا جمع
+          می‌شود. این دکمه تمرین همین صفحه است.
+        </MathText>
+        <button type="button" className="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" onClick={redraw}>
+          نمونه را بساز
+        </button>
+        <div className="mt-4 grid gap-1">
+          {heights.map((height) => {
+            const count = sample.histogram[height];
+            return (
+              <div key={height} className="grid grid-cols-[2rem_1fr_2.5rem] items-center gap-2 text-xs">
+                <span>{height}</span>
+                <span className="h-3 rounded bg-pine" style={{ width: `${Math.max(6, (count / max) * 100)}%` }} />
+                <span>{count}</span>
+              </div>
+            );
+          })}
+        </div>
+        {note ? (
+          <MathText as="p" className="mt-3 text-sm leading-7">
+            {note}
+          </MathText>
+        ) : (
+          <MathText as="p" className="mt-3 text-sm leading-7">
+            {`میانگین این ${sample.trials} درخت حدود ${sample.mean.toFixed(2)} است. $\\lfloor \\lg 32 \\rfloor = ${sample.floorLog}$ و بدترین حالت $31$ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک $n$.`}
+          </MathText>
+        )}
+      </section>
+      <section className="mt-4">
+        <h2 className="text-xl font-bold">همهٔ حالت‌ها برای n کوچک</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-7">
+          جدول از همان اول پر است. <Tex tex={String.raw`\mathbb{E}[H]`} /> را با <Tex tex="n-1" /> مقایسه کن؛ باید
+          خیلی کوچک‌تر باشد. ستون آخر کران <Tex tex={String.raw`\frac{1}{4}\binom{n+3}{3}`} /> است و{" "}
+          <Tex tex={String.raw`\mathbb{E}[2^{H}]`} /> باید از آن نگذرد.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="min-w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-right">
+                <th className="px-3 py-2">
+                  <Tex tex="n" />
+                </th>
+                <th className="px-3 py-2">
+                  <Tex tex="n!" />
+                </th>
+                <th className="px-3 py-2">
+                  <Tex tex={String.raw`\mathbb{E}[H]`} />
+                </th>
+                <th className="px-3 py-2">
+                  <Tex tex={String.raw`\mathbb{E}[2^{H}]`} />
+                </th>
+                <th className="px-3 py-2">کران</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={index + 1}>
+                  <td className="px-3 py-2 ltr">{index + 1}</td>
+                  <td className="px-3 py-2 ltr">{row.count}</td>
+                  <td className="px-3 py-2 ltr">{row.meanHeight.toFixed(3)}</td>
+                  <td className="px-3 py-2 ltr">{row.meanExp.toFixed(3)}</td>
+                  <td className="px-3 py-2 ltr">{row.bound.toFixed(3)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </Shell>
+  );
+}

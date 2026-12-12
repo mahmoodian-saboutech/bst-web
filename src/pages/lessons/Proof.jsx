@@ -1,0 +1,168 @@
+import { useState } from "react";
+import { recordTask } from "../../lib/progress.js";
+import { PageTitle, Shell } from "../../components/Shell.jsx";
+import { Stmt } from "../../components/Stmt.jsx";
+import { MathText, Tex } from "../../components/Tex.jsx";
+
+const CHECKS = [
+  {
+    id: "mu",
+    answer: "b",
+    ok: "$\\mu$ همان امید ارتفاع روی همهٔ جایگشت‌های هم‌احتمال است.",
+    bad: "$n!$ مخرج است چون هر جایگشت یک درخت می‌سازد، حتی اگر شکل بعضی درخت‌ها یکی باشد.",
+    prompt: "$\\mu$ دقیقاً کدام میانگین است؟",
+    choices: [
+      ["a", "میانگین فقط روی شکل‌های متمایز، هر شکل یک رأی"],
+      ["b", "میانگین ارتفاع روی هر $n!$ جایگشت"],
+    ],
+  },
+  {
+    id: "jensen",
+    answer: "a",
+    ok: "چون $2^x$ محدب است، تابعِ امید از امیدِ تابع بزرگ‌تر نمی‌شود.",
+    bad: "جهت نابرابری برای تابع محدب این است: $f(\\mathbb{E}[X]) \\le \\mathbb{E}[f(X)]$.",
+    prompt: "برای $f(x)=2^{x}$ کدام درست است؟",
+    choices: [
+      ["a", null, String.raw`2^{\mathbb{E}[H]} \le \mathbb{E}[2^H]`],
+      ["c", null, String.raw`2^{\mathbb{E}[H]} \ge \mathbb{E}[2^H]`],
+    ],
+  },
+  {
+    id: "rank",
+    answer: "b",
+    ok: "رتبهٔ $i$ یعنی $i-1$ کلید کوچک‌تر وجود دارد و همه در چپ می‌نشینند.",
+    bad: "خود ریشه جزو زیردرخت چپ نیست.",
+    prompt: "اگر ریشه رتبهٔ $i$ باشد، زیردرخت چپ چند گره دارد؟",
+    choices: [
+      ["a", null, "i"],
+      ["b", null, "i-1"],
+    ],
+  },
+];
+
+function CheckForm({ check }) {
+  const [note, setNote] = useState("");
+  const [tone, setTone] = useState("ok");
+  const [picked, setPicked] = useState("");
+
+  function onSubmit(event) {
+    event.preventDefault();
+    const passed = picked === check.answer;
+    setTone(passed ? "ok" : "bad");
+    setNote(passed ? check.ok : check.bad);
+    recordTask("average", check.id, { passed, mistakes: passed ? 0 : 1 });
+  }
+
+  return (
+    <form className="mt-4 rounded-2xl border border-line bg-white p-4" onSubmit={onSubmit}>
+      <MathText as="p" className="font-semibold">
+        {check.prompt}
+      </MathText>
+      {check.choices.map(([value, label, tex]) => (
+        <label key={value} className="mt-2 block text-sm">
+          <input
+            type="radio"
+            name={`answer-${check.id}`}
+            value={value}
+            required
+            checked={picked === value}
+            onChange={() => setPicked(value)}
+          />{" "}
+          {tex ? <Tex tex={tex} /> : <MathText as="span">{label}</MathText>}
+        </label>
+      ))}
+      <button className="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">
+        ثبت
+      </button>
+      {note ? (
+        <MathText as="p" className={`mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>
+          {note}
+        </MathText>
+      ) : null}
+    </form>
+  );
+}
+
+export default function Proof() {
+  return (
+    <Shell title="چرا این میانگین لگاریتمی است">
+      <PageTitle stageId="proof">چرا این میانگین لگاریتمی است</PageTitle>
+      <Stmt kind="قضیه" no={3} name="میانگین ارتفاع" variant="theorem">
+        <p>
+          اگر درخت با یک جایگشت تصادفی از <Tex tex="n" /> کلید یکتا ساخته شود،{" "}
+          <Tex tex={String.raw`\mu = \mathbb{E}[H] = O(\log n)`} />.
+        </p>
+      </Stmt>
+      <p className="mt-4 leading-8">
+        سه سؤال کوتاه. هر کدام یک تکه از استدلال جلسه است. هر سه را درست بزن تا این صفحه ثبت شود.
+      </p>
+      <MathText as="p" className="mt-4 leading-8">
+        اگر $h_i$ ارتفاع درخت جایگشت $i$ باشد:
+      </MathText>
+      <p>
+        <Tex tex={String.raw`\mu = \frac{1}{n!}\sum_{i=1}^{n!} h_i = \mathbb{E}[H]`} display />
+      </p>
+      <p>
+        <Tex tex={String.raw`\mu' = \frac{1}{n!}\sum_{i=1}^{n!} 2^{h_i} = \mathbb{E}[2^{H}]`} display />
+      </p>
+      <CheckForm check={CHECKS[0]} />
+      <Stmt kind="لم" no={2} name="نابرابری جنسن" variant="lemma">
+        <p>
+          اگر <Tex tex="\mu'" /> چندجمله‌ای باشد، <Tex tex="\mu" /> لگاریتمی است. لگاریتم را نمی‌شود بی‌دردسر از
+          امید بیرون کشید، چون <Tex tex={String.raw`\log \mathbb{E}[2^{H}]`} /> با <Tex tex={String.raw`\mathbb{E}[H]`} />{" "}
+          یکی نیست. تابع <Tex tex="f(x)=2^{x}" /> محدب است و نابرابری جنسن این فاصله را پر می‌کند:{" "}
+          <Tex tex={String.raw`2^{\mu} = 2^{\mathbb{E}[H]} \le \mathbb{E}[2^{H}] = \mu'`} />.
+        </p>
+      </Stmt>
+      <CheckForm check={CHECKS[1]} />
+      <Stmt kind="لم" no={3} name="رتبهٔ ریشه" variant="lemma">
+        <MathText as="p">
+          در جایگشت تصادفی، رتبهٔ ریشه یکنواخت بین $1$ و $n$ است. اگر ریشه رتبهٔ $i$ داشته باشد، چپ $i-1$ گره و
+          راست $n-i$ گره دارد و این دو زیردرخت خودشان تصادفی‌اند.
+        </MathText>
+      </Stmt>
+      <CheckForm check={CHECKS[2]} />
+      <div className="stmt stmt-proof">
+        <p className="stmt-head">
+          <span className="stmt-kind">اثبات</span>
+        </p>
+        <div className="stmt-body">
+          <p>
+            <Tex tex={String.raw`H = 1 + \max(H_L, H_R)`} display />
+          </p>
+          <p>
+            <Tex
+              tex={String.raw`2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})`}
+              display
+            />
+          </p>
+          <p>
+            با امیدگیری روی رتبهٔ ریشه{" "}
+            <Tex tex={String.raw`\mathbb{E}[2^{H_n}] \le \dfrac{4}{n}\sum_{j=0}^{n-1}\mathbb{E}[2^{H_j}]`} />. با
+            استقرا <Tex tex={String.raw`\mathbb{E}[2^{H_n}] \le \dfrac{1}{4}\binom{n+3}{3} = O(n^3)`} />. اتحاد جمع از
+            اتحاد چوب‌هاکی می‌آید:
+          </p>
+          <p>
+            <Tex tex={String.raw`\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}`} display />
+          </p>
+          <Stmt kind="تذکر" no={4} variant="remark">
+            <p>
+              در اسلاید، حد بالای مجموع به‌صورت <Tex tex="n-i" /> نوشته شده و ضریب‌ها با این اتحاد یکی نیست. ایدهٔ
+              جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس درست می‌نویسد.
+            </p>
+          </Stmt>
+          <p>
+            پس <Tex tex={String.raw`2^{\mu} \le \mu' = O(n^3)`} /> و بنابراین{" "}
+            <Tex tex={String.raw`\mu = O(\log n^3) = O(\log n)`} />.
+            <span className="stmt-qed" aria-hidden="true">
+              ∎
+            </span>
+          </p>
+        </div>
+      </div>
+      <Stmt kind="نتیجه" no={2} variant="corollary">
+        <p>درخت یک جایگشت تصادفی با احتمال خوب کوتاه است. درخت دادهٔ مرتب این ضمانت را ندارد.</p>
+      </Stmt>
+    </Shell>
+  );
+}
