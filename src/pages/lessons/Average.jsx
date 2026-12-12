@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { GlassButton } from "@/components/liquid-glass";
 import { enumerateHeights, sampleHeights } from "../../lib/average-math.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -35,15 +36,15 @@ export default function Average() {
           می‌گیریم، نه روی شکل‌ها، چون مدل تصادفی درس همین است.
         </MathText>
       </Stmt>
-      <section className="mt-4 rounded-2xl border border-line bg-white p-4">
+      <section className="mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
         <h2 className="text-xl font-bold">۴۰۰ درخت با ۳۲ کلید</h2>
         <MathText as="p" className="mt-2 text-sm leading-7">
           بدترین ارتفاع $31$ است و کوتاه‌ترین نزدیک $\\lfloor \\lg 32 \\rfloor = 5$. ببین جرم نمودار کجا جمع
           می‌شود. این دکمه تمرین همین صفحه است.
         </MathText>
-        <button type="button" className="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" onClick={redraw}>
+        <GlassButton type="button" size="md" material="tinted" className="mt-3 bg-pine text-white" onClick={redraw}>
           نمونه را بساز
-        </button>
+        </GlassButton>
         <div className="mt-4 grid gap-1">
           {heights.map((height) => {
             const count = sample.histogram[height];

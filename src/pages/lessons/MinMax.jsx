@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { GlassButton } from "@/components/liquid-glass";
 import { BST } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
@@ -114,14 +115,16 @@ export default function MinMax() {
         foundId={foundId || (phase === "done" ? maxNode.id : phase === "max" ? minNode.id : null)}
         onSelect={phase === "done" ? null : onPick}
       />
-      <button
+      <GlassButton
         type="button"
+        size="md"
+        material="tinted"
+        className="mt-3 bg-pine text-white"
         disabled={phase !== "done" || watching}
-        className="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white disabled:opacity-40"
         onClick={watch}
       >
         مسیر را نشان بده
-      </button>
+      </GlassButton>
       <CodeBlock code={CODE} title="کد کمینه و بیشینه" />
     </Shell>
   );

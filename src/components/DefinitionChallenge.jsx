@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { isBST, plainNode, violatingIds } from "../lib/bst.js";
-import { recordTask } from "../lib/progress.js";
+import { GlassButton } from "@/components/liquid-glass";
+import { isBST, plainNode, violatingIds } from "@/lib/bst.js";
+import { recordTask } from "@/lib/progress.js";
 import { TreeView, formatInorder } from "./TreeView.jsx";
 
 export const DEFINITION_CHALLENGES = {
@@ -125,24 +126,16 @@ function ChallengeCard({ challenge, solo, onResult }) {
   }
 
   return (
-    <section className="rounded-2xl border border-line bg-white p-4">
+    <section className="rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
       <h3 className="font-semibold">{solo ? challenge.title : challenge.title}</h3>
       <p className="mt-1 text-sm leading-7">قبل از نگاه کردن به پایین درخت، بگو این شکل BST است یا نه.</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          className="rounded-full border border-line px-4 py-2 text-sm hover:border-pine"
-          onClick={() => judge(true)}
-        >
+        <GlassButton type="button" size="md" tint={0.4} onClick={() => judge(true)}>
           BST است
-        </button>
-        <button
-          type="button"
-          className="rounded-full border border-line px-4 py-2 text-sm hover:border-pine"
-          onClick={() => judge(false)}
-        >
+        </GlassButton>
+        <GlassButton type="button" size="md" tint={0.4} onClick={() => judge(false)}>
           BST نیست
-        </button>
+        </GlassButton>
       </div>
       {feedback ? (
         <p className={`mt-3 text-sm leading-7 ${feedback.tone === "ok" ? "text-pine" : "text-clay"}`}>

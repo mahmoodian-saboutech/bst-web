@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { GlassButton } from "@/components/liquid-glass";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { BST, heightOf } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -57,21 +59,23 @@ export default function Height() {
           <Tex tex={String.raw`\lfloor \lg n \rfloor \le h \le n-1`} display />
         </p>
       </Stmt>
-      <form className="mt-3 rounded-2xl border border-line bg-white p-4" onSubmit={onPerm}>
+      <form className="mt-3 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm" onSubmit={onPerm}>
         <h2 className="font-semibold">خودت یک درخت کوتاه بساز</h2>
         <p className="mt-2 text-sm leading-7">
           جایگشتی از ۱ تا ۷ بنویس که ارتفاع درختِ حاصل برابر <Tex tex={String.raw`\lfloor \lg 7 \rfloor = 2`} />{" "}
           شود. بعد از ثبت، دو مثال پایین را با درخت خودت مقایسه کن.
         </p>
-        <input
-          className="mt-3 w-full rounded-xl border border-line px-3 py-2"
+        <GlassInput
+          className="mt-3 w-full"
+          size="lg"
           placeholder="مثلاً 4 2 6 1 3 5 7"
           value={perm}
-          onChange={(e) => setPerm(e.target.value)}
+          onValueChange={(v) => setPerm(String(v ?? ""))}
+          clearable={false}
         />
-        <button className="mt-3 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">
+        <GlassButton size="md" material="tinted" type="submit" className="mt-3 bg-pine text-white">
           بررسی ارتفاع
-        </button>
+        </GlassButton>
         {permTree ? <TreeView root={permTree} /> : null}
         {permNote ? (
           <MathText as="p" className={`mt-3 text-sm leading-7 ${permTone === "ok" ? "text-pine" : "text-clay"}`}>
@@ -80,7 +84,7 @@ export default function Height() {
         ) : null}
       </form>
       <div className="mt-3 grid gap-3 lg:grid-cols-2">
-        <section className="rounded-2xl border border-line bg-white p-3">
+        <section className="rounded-[28px] border border-white/50 bg-white/55 p-3 backdrop-blur-sm">
           <h2 className="font-semibold">
             ارتفاع نزدیک <Tex tex="n" />
           </h2>
@@ -89,7 +93,7 @@ export default function Height() {
             {`درج ۱ تا ۷. ارتفاع = $${sorted.height()}$ و کران بالا $n-1 = ${n - 1}$.`}
           </MathText>
         </section>
-        <section className="rounded-2xl border border-line bg-white p-3">
+        <section className="rounded-[28px] border border-white/50 bg-white/55 p-3 backdrop-blur-sm">
           <h2 className="font-semibold">
             ارتفاع نزدیک <Tex tex={String.raw`\lg n`} />
           </h2>

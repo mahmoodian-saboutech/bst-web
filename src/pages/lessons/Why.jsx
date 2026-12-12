@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { BST } from "../../lib/bst.js";
-import { recordTask } from "../../lib/progress.js";
-import { PageTitle, Shell } from "../../components/Shell.jsx";
-import { Stmt } from "../../components/Stmt.jsx";
-import { Tex } from "../../components/Tex.jsx";
-import { TreeView } from "../../components/TreeView.jsx";
+import { GlassButton } from "@/components/liquid-glass";
+import { BST } from "@/lib/bst.js";
+import { recordTask } from "@/lib/progress.js";
+import { PageTitle, Shell } from "@/components/Shell.jsx";
+import { Stmt } from "@/components/Stmt.jsx";
+import { Tex } from "@/components/Tex.jsx";
+import { TreeView } from "@/components/TreeView.jsx";
 
 const tree = BST.fromKeys([8, 3, 10]);
 const steps = [
@@ -73,7 +74,7 @@ export default function Why() {
         در فهرست نامرتب ممکن است همهٔ خانه‌ها را ببینی. در درخت جست‌وجو هر مقایسه یک زیردرخت را کاملاً کنار
         می‌گذارد.
       </p>
-      <div className="relative z-20 mt-4 rounded-2xl border border-line bg-white p-4">
+      <div className="relative z-20 mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
         <p className="font-semibold leading-7">{done ? "تمام شد." : steps[step].prompt}</p>
         {!done ? (
           <div className="mt-3 flex flex-wrap gap-2">
@@ -81,15 +82,16 @@ export default function Why() {
               ["left", "زیردرخت چپ"],
               ["right", "زیردرخت راست"],
             ].map(([id, label]) => (
-              <button
+              <GlassButton
                 key={id}
                 type="button"
+                size="md"
+                tint={0.4}
                 disabled={locked}
-                className="rounded-full border border-line bg-white px-4 py-2 text-sm hover:border-pine disabled:opacity-50"
                 onClick={() => choose(id)}
               >
                 {label}
-              </button>
+              </GlassButton>
             ))}
           </div>
         ) : null}
