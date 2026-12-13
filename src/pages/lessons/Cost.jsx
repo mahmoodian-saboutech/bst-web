@@ -44,13 +44,11 @@ export default function Cost() {
   return (
     <Shell title="O(h)، نه همیشه O(log n)" wide>
       <PageTitle stageId="cost">
-        <MathText as="span">$O(h)$، نه همیشه $O(\\log n)$</MathText>
+        <MathText as="span">{String.raw`$O(h)$، نه همیشه $O(\log n)$`}</MathText>
       </PageTitle>
       <Stmt kind="نتیجه" no={1} name="زمان اجرا" variant="corollary">
         <MathText as="p">
-          جست‌وجو، درج، حذف، کمینه و بیشینه همیشه $O(h)$ اند. بهترین ارتفاع $h = \\lfloor \\lg n \\rfloor$ زمان
-          $\\Theta(\\lg n)$ می‌دهد و بدترین ارتفاع $h = n-1$ زمان $\\Theta(n)$. AVL و درخت قرمز-سیاه و B+ ارتفاع را
-          $\\Theta(\\ln n)$ نگه می‌دارند.
+          {String.raw`جست‌وجو، درج، حذف، کمینه و بیشینه همیشه $O(h)$ اند. بهترین ارتفاع $h = \lfloor \lg n \rfloor$ زمان $\Theta(\lg n)$ می‌دهد و بدترین ارتفاع $h = n-1$ زمان $\Theta(n)$. AVL و درخت قرمز-سیاه و B+ ارتفاع را $\Theta(\ln n)$ نگه می‌دارند.`}
         </MathText>
       </Stmt>
       <section className="mt-2">

@@ -39,8 +39,7 @@ export default function Average() {
       <section className="mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
         <h2 className="text-xl font-bold">۴۰۰ درخت با ۳۲ کلید</h2>
         <MathText as="p" className="mt-2 text-sm leading-7">
-          بدترین ارتفاع $31$ است و کوتاه‌ترین نزدیک $\\lfloor \\lg 32 \\rfloor = 5$. ببین جرم نمودار کجا جمع
-          می‌شود. این دکمه تمرین همین صفحه است.
+          {String.raw`بدترین ارتفاع $31$ است و کوتاه‌ترین نزدیک $\lfloor \lg 32 \rfloor = 5$. ببین جرم نمودار کجا جمع می‌شود. این دکمه تمرین همین صفحه است.`}
         </MathText>
         <GlassButton type="button" size="md" material="tinted" className="mt-3 bg-pine text-white" onClick={redraw}>
           نمونه را بساز
