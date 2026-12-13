@@ -1,8 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { GlassActionButton, GlassButton, GlassCard } from "@/components/liquid-glass";
+import { useEffect } from "react";
 import { COURSE, STAGES } from "@/lib/catalog.js";
 import { CHAPTER_ICONS, STAGE_ICONS } from "@/lib/icons.js";
 import { persianDigits } from "@/lib/progress.js";
+import { prefetchRoute } from "@/lib/route-modules.js";
 import { useLearnedRatio, useResumeStage, useStageClear, resetProgress } from "@/hooks/useProgress.js";
 import { Icon } from "@/components/Icon.jsx";
 import { MathText } from "@/components/Tex.jsx";
@@ -18,6 +20,11 @@ export default function Home() {
       : ratio.done === ratio.total
         ? "برو به جمع‌بندی"
         : `ادامه: ${resume.title}`;
+
+  useEffect(() => {
+    if (resume?.href) prefetchRoute(resume.href);
+    prefetchRoute("/lesson/why");
+  }, [resume?.href]);
 
   return (
     <Shell title="درخت جست‌وجوی دودویی">
@@ -165,6 +172,8 @@ function StageCard({ stage, index }) {
   return (
     <Link
       to={stage.href}
+      onMouseEnter={() => prefetchRoute(stage.href)}
+      onFocus={() => prefetchRoute(stage.href)}
       className="flex items-start gap-3 rounded-[24px] border border-white/50 bg-white/55 px-4 py-3 backdrop-blur-sm transition hover:border-pine/40"
     >
       <span className="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">{index + 1}</span>

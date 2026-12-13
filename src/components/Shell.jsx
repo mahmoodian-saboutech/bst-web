@@ -12,6 +12,7 @@ import { COURSE, STAGES } from "@/lib/catalog.js";
 import { STAGE_ICONS } from "@/lib/icons.js";
 import { askPrompt, pageMarkdownFromMain, writeClipboard } from "@/lib/markdown.js";
 import { persianDigits } from "@/lib/progress.js";
+import { prefetchRoute } from "@/lib/route-modules.js";
 import { useLearnedRatio, useStageClear } from "@/hooks/useProgress.js";
 import { Icon } from "./Icon.jsx";
 import { MathText } from "./Tex.jsx";
@@ -50,6 +51,13 @@ export function Shell({ title, children, wide = false }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const prevHref = index > 0 ? STAGES[index - 1]?.href : index === 0 ? "/" : null;
+    const nextHref = index < 0 ? STAGES[0]?.href : STAGES[index + 1]?.href || "/";
+    if (prevHref) prefetchRoute(prevHref);
+    if (nextHref) prefetchRoute(nextHref);
+  }, [index]);
 
   useEffect(() => {
     if (!document.querySelector(".bg-float")) {

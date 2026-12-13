@@ -139,8 +139,7 @@ export default function Cost() {
       <form className="mt-4 mb-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm" onSubmit={onCount}>
         <h2 className="font-semibold">چند درختِ کاملاً بلند؟</h2>
         <MathText as="p" className="mt-2 text-sm leading-7">
-          تعداد درخت‌های دودویی — نه لزوماً BST — با $n$ گره و ارتفاع $n-1$ برابر $2^{n-1}$ است. هر یال این مسیر
-          می‌تواند به چپ یا راست برود. برای $n = 3$ این تعداد چند است؟
+          {String.raw`تعداد درخت‌های دودویی — نه لزوماً BST — با $n$ گره و ارتفاع $n-1$ برابر $2^{n-1}$ است. هر یال این مسیر می‌تواند به چپ یا راست برود. برای $n = 3$ این تعداد چند است؟`}
         </MathText>
         <GlassInput
           className="mt-3 w-32"
