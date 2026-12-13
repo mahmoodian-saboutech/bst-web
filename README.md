@@ -25,7 +25,7 @@ npm run build
 npm run preview
 ```
 
-خروجی در `dist/` است و برای GitHub Pages با `HashRouter` و `base: "./"` آماده شده.
+خروجی در `docs/` ساخته می‌شود. ریشهٔ مخزن فقط به `docs/` هدایت می‌کند تا GitHub Pages (شاخهٔ `main`) همان build را سرو کند. برای توسعه محلی `npm run dev` از `app.html` استفاده می‌کند.
 
 ## امکانات
 
@@ -39,6 +39,7 @@ npm run preview
 | `src/components/` | پوسته، درخت، پنل انتخاب، کد، فرمول |
 | `src/lib/` | BST، کاتالوگ، پیشرفت، دادهٔ آزمون |
 | `src/app.css` | ظاهر Liquid Glass |
+| `docs/` | خروجی build برای GitHub Pages |
 | `public/img/` | نشان دانشگاه و لوگوی دستیارها |
 | `markdown/` | متن اسلایدهای جلسه، با فرمول |
 
