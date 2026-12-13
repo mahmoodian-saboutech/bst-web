@@ -25,7 +25,11 @@ npm run build
 npm run preview
 ```
 
-خروجی در `docs/` ساخته می‌شود. ریشهٔ مخزن فقط به `docs/` هدایت می‌کند تا GitHub Pages (شاخهٔ `main`) همان build را سرو کند. برای توسعه محلی `npm run dev` از `app.html` استفاده می‌کند.
+خروجی در `docs/` ساخته می‌شود. ریشهٔ مخزن به `docs/` هدایت می‌کند. ورک‌فلو Deploy GitHub Pages همان build را هم در `/` و هم در `/docs/` منتشر می‌کند تا هر دو آدرس کار کنند.
+
+آدرس سایت: https://mahmoodian-saboutech.github.io/bst-web/
+
+در Settings → Pages بهتر است Source روی **GitHub Actions** باشد (نه Deploy from a branch)، تا با publish شاخه تداخل نداشته باشد. برای توسعه محلی `npm run dev` از `app.html` استفاده می‌کند.
 
 ## امکانات
 
