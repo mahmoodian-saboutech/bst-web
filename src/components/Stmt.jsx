@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { persianDigits } from "@/lib/progress.js";
 import { cn } from "@/lib/utils";
 
 const VARIANT = {
@@ -33,7 +34,7 @@ export function Stmt({ kind, no, name, variant = "theorem", children, className 
       <p className={cn("m-0 flex flex-wrap items-baseline gap-2 font-bold", quiet && "italic font-semibold")}>
         <Badge variant={quiet ? "outline" : "secondary"} className="font-semibold">
           {kind}
-          {no != null ? ` ${no}` : ""}
+          {no != null ? ` ${persianDigits(no)}` : ""}
         </Badge>
         {name ? <span className="font-semibold opacity-90">({name})</span> : null}
       </p>

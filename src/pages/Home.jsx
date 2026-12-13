@@ -308,7 +308,7 @@ function StageCard({ stage, index, status }) {
         onFocus={() => prefetchRoute(stage.href)}
         className="relative z-10 flex items-start gap-3 px-4 py-3"
       >
-        <span className="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">{index + 1}</span>
+        <span className="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">{persianDigits(index + 1)}</span>
         <span className="min-w-0 flex-1">
           <span className="flex items-center justify-between gap-3">
             <span className="stage-title flex items-center gap-2 font-semibold">

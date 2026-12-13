@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import { FeedbackNote } from "@/components/FeedbackNote.jsx";
+import { persianDigits } from "@/lib/progress.js";
 
 /** Full-width choice rows: GlassButton defaults to nowrap + shrink-0 + fixed height. */
 export const CHOICE_BUTTON_CLASS =
@@ -121,7 +122,9 @@ export function usePlayFrames(frames, { autoStart = true, onDone } = {}) {
     active,
     choose,
     restart,
-    prompt: frame ? `گام ${index + 1} از ${frames.length}. ${frame.prompt}` : "",
+    prompt: frame
+      ? `گام ${persianDigits(index + 1)} از ${persianDigits(frames.length)}. ${frame.prompt}`
+      : "",
     choices: frame?.choices || [],
   };
 }
