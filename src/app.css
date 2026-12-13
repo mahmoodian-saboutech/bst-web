@@ -637,10 +637,31 @@ a.bg-pine .icon {
 }
 
 @media (max-width: 640px) {
-  .page-tool:not(.page-tool-ai),
-  .progress-pill,
-  .brand-step,
-  .glass-bar .logo-mark {
+  body {
+    padding-top: 5.25rem;
+  }
+
+  main h1,
+  .code-block {
+    scroll-margin-top: 5.25rem;
+  }
+
+  .top-bar-icon-btn {
+    min-width: 2.25rem;
+  }
+
+  /* Keep square icon buttons from stretching when the glass label slot is empty. */
+  .top-bar-icon-btn > span:empty,
+  .top-bar-icon-btn > span:has(> .hidden) {
+    display: none;
+  }
+
+  .pager > div {
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .pager-status {
     display: none;
   }
 }
