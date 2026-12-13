@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { Checkbox } from "@/components/liquid-glass/controls/Checkbox";
+import { CHOICE_BUTTON_CLASS } from "@/components/ChoicePanel.jsx";
 import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { Badge } from "@/components/ui/badge";
 import { recordTask } from "../../lib/progress.js";
@@ -64,7 +65,7 @@ function CheckForm({ check }) {
         <MathText as="p" className="relative z-10 font-semibold">
           {check.prompt}
         </MathText>
-        <div className="relative z-10 mt-3 grid gap-2">
+        <div className="relative z-10 mt-3 grid min-w-0 gap-2">
           {check.choices.map(([value, label, tex]) => (
             <GlassButton
               key={value}
@@ -72,10 +73,16 @@ function CheckForm({ check }) {
               size="lg"
               tint={picked === value ? 0.25 : 0.45}
               material={picked === value ? "tinted" : "clear"}
-              className={picked === value ? "w-full justify-start bg-moss text-pine" : "w-full justify-start"}
+              className={`${CHOICE_BUTTON_CLASS} ${picked === value ? "bg-moss text-pine" : ""}`.trim()}
               onClick={() => setPicked(value)}
             >
-              {tex ? <Tex tex={tex} /> : <MathText as="span">{label}</MathText>}
+              {tex ? (
+                <Tex tex={tex} />
+              ) : (
+                <MathText as="span" className="min-w-0 text-start wrap-break-word">
+                  {label}
+                </MathText>
+              )}
             </GlassButton>
           ))}
         </div>

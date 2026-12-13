@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { GlassBadge, GlassButton, GlassCard } from "@/components/liquid-glass";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { CHOICE_BUTTON_CLASS } from "@/components/ChoicePanel.jsx";
 import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { Badge } from "@/components/ui/badge";
 import { TOPICS } from "@/lib/catalog.js";
@@ -129,10 +130,6 @@ export default function Quiz() {
         </h2>
         <div className="relative z-10 mt-4 grid min-w-0 gap-2">
           {question.choices.map((choice) => {
-            // GlassButton defaults to whitespace-nowrap + shrink-0 + fixed height; long
-            // Persian choices then force horizontal page overflow on phones.
-            const choiceLayout =
-              "h-auto! min-h-12 min-w-0 w-full shrink! justify-start whitespace-normal! rounded-3xl! px-5 py-3 text-start leading-7";
             const choiceTone =
               locked && choice.id === question.answer
                 ? "bg-moss text-pine"
@@ -146,7 +143,7 @@ export default function Quiz() {
                 size="lg"
                 tint={choice.id === question.answer && locked ? 0.2 : 0.45}
                 material={locked && choice.id === question.answer ? "tinted" : "clear"}
-                className={`${choiceLayout} ${choiceTone}`.trim()}
+                className={`${CHOICE_BUTTON_CLASS} ${choiceTone}`.trim()}
                 onClick={() => answer(choice.id)}
                 disabled={locked}
               >

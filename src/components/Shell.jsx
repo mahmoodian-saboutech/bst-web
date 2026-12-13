@@ -248,7 +248,7 @@ export function Shell({ title, children, wide = false }) {
         </GlassCard>
       </header>
 
-      <main ref={mainRef} className={`mx-auto px-4 ${wide ? "max-w-6xl py-4" : "max-w-3xl py-4"}`}>
+      <main ref={mainRef} className={`mx-auto min-w-0 px-4 ${wide ? "max-w-6xl py-4" : "max-w-3xl py-4"}`}>
         {children}
       </main>
 
