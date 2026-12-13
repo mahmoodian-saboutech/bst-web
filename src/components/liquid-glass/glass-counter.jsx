@@ -95,13 +95,41 @@ const WAVE_TROUGH = (() => {
   return -low
 })()
 
-const isDigit = (ch) => ch >= '0' && ch <= '9'
+const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹'
+
+function digitOf(ch) {
+  if (ch >= '0' && ch <= '9') return ch.charCodeAt(0) - 48
+  const i = PERSIAN_DIGITS.indexOf(ch)
+  return i
+}
+
+function digitGlyph(d, persian) {
+  return persian ? PERSIAN_DIGITS[d] : String(d)
+}
+
+function usesPersianDigits(str) {
+  for (const ch of str) {
+    if (PERSIAN_DIGITS.includes(ch)) return true
+  }
+  return false
+}
+
+function digitRun(str) {
+  let out = ''
+  for (const ch of str) {
+    const d = digitOf(ch)
+    if (d >= 0) out += d
+  }
+  return out
+}
 
 function buildColumns(el, str) {
   el.replaceChildren()
   const cols = []
+  const persian = usesPersianDigits(str)
   for (const ch of str) {
-    if (!isDigit(ch)) {
+    const digit = digitOf(ch)
+    if (digit < 0) {
       const sep = document.createElement('span')
       sep.className = 't-reel-sep'
       sep.textContent = ch
@@ -112,18 +140,18 @@ function buildColumns(el, str) {
     col.className = 't-reel-col'
     const sizer = document.createElement('span')
     sizer.className = 't-reel-sizer'
-    sizer.textContent = '0'
+    sizer.textContent = digitGlyph(0, persian)
     col.appendChild(sizer)
     const cells = []
     for (let d = 0; d < 10; d++) {
       const cell = document.createElement('span')
       cell.className = 't-reel-digit'
-      cell.textContent = String(d)
+      cell.textContent = digitGlyph(d, persian)
       col.appendChild(cell)
       cells.push(cell)
     }
     el.appendChild(col)
-    cols.push({ cells, digit: +ch, pos: +ch, from: +ch, total: 0, dir: 1, start: 0, carried: false, done: true })
+    cols.push({ cells, digit, pos: digit, from: digit, total: 0, dir: 1, start: 0, carried: false, done: true })
   }
   return cols
 }
@@ -255,7 +283,7 @@ export function GlassCounter({
     const before = s.cols
     const cols = buildColumns(el, text)
     const dir = follow && value < s.value ? -1 : 1
-    const oldDigits = s.text.replace(/\D/g, '')
+    const oldDigits = digitRun(s.text)
     s.cols = cols
     s.text = text
     s.value = value

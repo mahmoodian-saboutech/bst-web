@@ -209,7 +209,7 @@ export function Shell({ title, children, wide = false }) {
                 className="!h-9 !min-w-9 !px-1.5 !text-[10px] sm:!h-10 sm:!min-w-12 sm:!px-3 sm:!text-sm"
               >
                 <span className="inline-flex flex-col items-center leading-none sm:flex-row sm:gap-1">
-                  <GlassCounter value={ratio.percent} follow className="tabular-nums" />
+                  <GlassCounter value={ratio.percent} follow locales="fa-IR" className="tabular-nums" />
                   <span className="mt-0.5 font-medium text-ink/60 sm:mt-0">٪</span>
                 </span>
               </GlassPopoverTrigger>

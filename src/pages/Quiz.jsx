@@ -6,7 +6,7 @@ import { CHOICE_BUTTON_CLASS } from "@/components/ChoicePanel.jsx";
 import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { Badge } from "@/components/ui/badge";
 import { TOPICS } from "@/lib/catalog.js";
-import { clearQuiz, recordQuiz } from "@/lib/progress.js";
+import { clearQuiz, persianDigits, recordQuiz } from "@/lib/progress.js";
 import { QUESTIONS } from "@/lib/quiz-data.js";
 import { useQuizReport } from "@/hooks/useProgress.js";
 import { MathText } from "@/components/Tex.jsx";
@@ -87,7 +87,7 @@ export default function Quiz() {
                     </span>
                   </div>
                   <p className="relative z-10 mt-2 text-sm leading-7">
-                    {row.correct} از {row.total} درست.
+                    {persianDigits(row.correct)} از {persianDigits(row.total)} درست.
                   </p>
                   {row.wrong.length ? (
                     <ul className="relative z-10 mt-2 list-disc pr-5 text-sm leading-7 text-destructive">
@@ -121,7 +121,7 @@ export default function Quiz() {
       <GlassCard tint={0.55} blur={6} className="mt-6 p-5">
         <div className="relative z-10 flex flex-wrap items-center gap-2">
           <Badge variant="secondary">
-            سؤال {index + 1} از {QUESTIONS.length}
+            سؤال {persianDigits(index + 1)} از {persianDigits(QUESTIONS.length)}
           </Badge>
           <Badge variant="outline">{topicTitle(question.topic)}</Badge>
         </div>
