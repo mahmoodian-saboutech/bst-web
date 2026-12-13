@@ -68,13 +68,13 @@ export default function Quiz() {
             {Object.entries(groups).map(([topic, row]) => {
               const learned = row.wrong.length === 0;
               return (
-                <li key={topic} className="rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
-                  <div className="flex items-center justify-between gap-3">
-                    <Link className="font-semibold hover:text-pine" to={topicHref(topic)}>
+                <li key={topic} className="min-w-0 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
+                  <div className="flex min-w-0 items-center justify-between gap-3">
+                    <Link className="min-w-0 font-semibold wrap-break-word hover:text-pine" to={topicHref(topic)}>
                       {topicTitle(topic)}
                     </Link>
                     <span
-                      className={`${learned ? "status-ok" : "status-review"} rounded-full px-2 py-1 text-xs`}
+                      className={`${learned ? "status-ok" : "status-review"} shrink-0 rounded-full px-2 py-1 text-xs`}
                     >
                       {learned ? "یاد گرفته" : "نیاز به مرور"}
                     </span>
@@ -118,27 +118,35 @@ export default function Quiz() {
         <h2 className="mt-2 text-lg font-semibold leading-8">
           <MathText as="span">{question.prompt}</MathText>
         </h2>
-        <div className="mt-4 grid gap-2">
-          {question.choices.map((choice) => (
-            <GlassButton
-              key={choice.id}
-              type="button"
-              size="lg"
-              tint={choice.id === question.answer && locked ? 0.2 : 0.45}
-              material={locked && choice.id === question.answer ? "tinted" : "clear"}
-              className={
-                locked && choice.id === question.answer
-                  ? "w-full justify-start bg-moss text-pine"
-                  : locked && choice.id === picked
-                    ? "w-full justify-start bg-orange-50 text-clay"
-                    : "w-full justify-start"
-              }
-              onClick={() => answer(choice.id)}
-              disabled={locked}
-            >
-              <MathText as="span">{choice.label}</MathText>
-            </GlassButton>
-          ))}
+        <div className="mt-4 grid min-w-0 gap-2">
+          {question.choices.map((choice) => {
+            // GlassButton defaults to whitespace-nowrap + shrink-0 + fixed height; long
+            // Persian choices then force horizontal page overflow on phones.
+            const choiceLayout =
+              "h-auto! min-h-12 min-w-0 w-full shrink! justify-start whitespace-normal! rounded-3xl! px-5 py-3 text-start leading-7";
+            const choiceTone =
+              locked && choice.id === question.answer
+                ? "bg-moss text-pine"
+                : locked && choice.id === picked
+                  ? "bg-orange-50 text-clay"
+                  : "";
+            return (
+              <GlassButton
+                key={choice.id}
+                type="button"
+                size="lg"
+                tint={choice.id === question.answer && locked ? 0.2 : 0.45}
+                material={locked && choice.id === question.answer ? "tinted" : "clear"}
+                className={`${choiceLayout} ${choiceTone}`.trim()}
+                onClick={() => answer(choice.id)}
+                disabled={locked}
+              >
+                <MathText as="span" className="min-w-0 text-start wrap-break-word">
+                  {choice.label}
+                </MathText>
+              </GlassButton>
+            );
+          })}
         </div>
         {locked ? (
           <>
