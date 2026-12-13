@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { BST } from "@/lib/bst.js";
 import { recordTask } from "@/lib/progress.js";
 import { PageTitle, Shell } from "@/components/Shell.jsx";
@@ -74,10 +74,10 @@ export default function Why() {
         در فهرست نامرتب ممکن است همهٔ خانه‌ها را ببینی. در درخت جست‌وجو هر مقایسه یک زیردرخت را کاملاً کنار
         می‌گذارد.
       </p>
-      <div className="relative z-20 mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
-        <p className="font-semibold leading-7">{done ? "تمام شد." : steps[step].prompt}</p>
+      <GlassCard tint={0.55} blur={6} className="relative z-20 mt-4 p-4">
+        <p className="relative z-10 font-semibold leading-7">{done ? "تمام شد." : steps[step].prompt}</p>
         {!done ? (
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="relative z-10 mt-3 flex flex-wrap gap-2">
             {[
               ["left", "زیردرخت چپ"],
               ["right", "زیردرخت راست"],
@@ -96,9 +96,9 @@ export default function Why() {
           </div>
         ) : null}
         {note ? (
-          <p className={`mt-3 text-sm leading-7 ${tone === "ok" || done ? "text-pine" : "text-clay"}`}>{note}</p>
+          <p className={`relative z-10 mt-3 text-sm leading-7 ${tone === "ok" || done ? "text-pine" : "text-clay"}`}>{note}</p>
         ) : null}
-      </div>
+      </GlassCard>
       <TreeView root={root} compact currentId={current} pathIds={pathIds} />
       <Stmt kind="گزاره" no={1} name="شاخهٔ جست‌وجو" variant="proposition">
         <p>

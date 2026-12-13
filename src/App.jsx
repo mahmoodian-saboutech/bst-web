@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useReducer } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { PageLoadingSkeleton } from "./components/PageLoadingSkeleton.jsx";
+import { GlassToaster } from "./components/liquid-glass/glass-toast.jsx";
 import { isRouteReady, normalizePath, prefetchRoute, routeModules } from "./lib/route-modules.js";
 
 const Home = lazy(routeModules["/"]);
@@ -94,5 +95,15 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return <AppRoutes />;
+  return (
+    <>
+      <AppRoutes />
+      <GlassToaster
+        side="bottom"
+        align="start"
+        title="پیام‌ها"
+        labels={{ less: "کمتر", clear: "پاک کردن" }}
+      />
+    </>
+  );
 }

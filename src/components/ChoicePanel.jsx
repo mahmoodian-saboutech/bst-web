@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
+import { toast } from "@/components/liquid-glass/glass-toast";
 
 export function ChoicePanel({ prompt, choices, note, noteTone, disabled, onChoose }) {
+  const lastNote = useRef("");
+
+  useEffect(() => {
+    if (!note || note === lastNote.current) return;
+    lastNote.current = note;
+    if (noteTone === "ok") toast.success(note);
+    else toast(note);
+  }, [note, noteTone]);
+
   return (
-    <div className="relative z-20 mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
-      <p className="text-sm font-semibold leading-7">{prompt}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
+    <GlassCard tint={0.55} blur={6} className="relative z-20 mt-4 p-4">
+      <p className="relative z-10 text-sm font-semibold leading-7">{prompt}</p>
+      <div className="relative z-10 mt-3 flex flex-wrap gap-2">
         {choices?.map((choice) => (
           <GlassButton
             key={choice.id}
@@ -21,14 +31,14 @@ export function ChoicePanel({ prompt, choices, note, noteTone, disabled, onChoos
       </div>
       {note ? (
         <p
-          className={`mt-3 rounded-xl px-3 py-2 text-sm leading-7 ${
+          className={`relative z-10 mt-3 rounded-xl px-3 py-2 text-sm leading-7 ${
             noteTone === "ok" ? "bg-moss text-pine" : "bg-orange-50 text-clay"
           }`}
         >
           {note}
         </p>
       ) : null}
-    </div>
+    </GlassCard>
   );
 }
 

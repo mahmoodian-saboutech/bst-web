@@ -1,10 +1,17 @@
 import { useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
 import { Stmt } from "../../components/Stmt.jsx";
 import { MathText, Tex } from "../../components/Tex.jsx";
+
+const COST_OPTIONS = [
+  { value: "log", label: "O(log n) همیشه" },
+  { value: "h", label: "O(h)" },
+  { value: "n", label: "O(n) همیشه" },
+];
 
 export default function Cost() {
   const [tableNote, setTableNote] = useState("");
@@ -82,38 +89,21 @@ export default function Cost() {
             </tbody>
           </table>
         </div>
-        <form className="mt-2 grid items-start gap-3 lg:grid-cols-4" onSubmit={onTable}>
+        <form className="mt-2 grid items-end gap-3 lg:grid-cols-4" onSubmit={onTable}>
           {[
             ["insert", "درج در BST"],
             ["find", "جست‌وجو در BST"],
             ["delete", "حذف در BST"],
           ].map(([name, legend]) => (
-            <fieldset key={name} className="text-sm">
-              <legend className="font-semibold">{legend}</legend>
-              <div className="mt-2 flex flex-col gap-2">
-                {[
-                  ["log", "$O(\\log n)$ همیشه"],
-                  ["h", "$O(h)$"],
-                  ["n", "$O(n)$ همیشه"],
-                ].map(([value, label]) => (
-                  <GlassButton
-                    key={value}
-                    type="button"
-                    size="sm"
-                    tint={tableAnswers[name] === value ? 0.25 : 0.45}
-                    material={tableAnswers[name] === value ? "tinted" : "clear"}
-                    className={
-                      tableAnswers[name] === value
-                        ? "w-full justify-start bg-moss text-pine"
-                        : "w-full justify-start"
-                    }
-                    onClick={() => setTableAnswers((prev) => ({ ...prev, [name]: value }))}
-                  >
-                    <MathText as="span">{label}</MathText>
-                  </GlassButton>
-                ))}
-              </div>
-            </fieldset>
+            <GlassSelect
+              key={name}
+              label={legend}
+              placeholder="انتخاب کن"
+              className="w-full"
+              options={COST_OPTIONS}
+              value={tableAnswers[name] || null}
+              onValueChange={(value) => setTableAnswers((prev) => ({ ...prev, [name]: value || "" }))}
+            />
           ))}
           <GlassButton
             size="md"
@@ -134,27 +124,31 @@ export default function Cost() {
           ) : null}
         </form>
       </section>
-      <form className="mt-4 mb-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm" onSubmit={onCount}>
-        <h2 className="font-semibold">چند درختِ کاملاً بلند؟</h2>
-        <MathText as="p" className="mt-2 text-sm leading-7">
-          {String.raw`تعداد درخت‌های دودویی — نه لزوماً BST — با $n$ گره و ارتفاع $n-1$ برابر $2^{n-1}$ است. هر یال این مسیر می‌تواند به چپ یا راست برود. برای $n = 3$ این تعداد چند است؟`}
-        </MathText>
-        <GlassInput
-          className="mt-3 w-32"
-          size="md"
-          inputMode="numeric"
-          value={count}
-          onValueChange={(v) => setCount(String(v ?? ""))}
-          clearable={false}
-        />
-        <GlassButton size="md" material="tinted" className="mr-2 bg-pine text-white" type="submit">
-          بررسی
-        </GlassButton>
-        {countNote ? (
-          <MathText as="p" className={`mt-3 text-sm leading-7 ${countTone === "ok" ? "text-pine" : "text-clay"}`}>
-            {countNote}
+      <form className="mt-4 mb-4" onSubmit={onCount}>
+        <GlassCard tint={0.55} blur={6} className="p-4">
+          <h2 className="relative z-10 font-semibold">چند درختِ کاملاً بلند؟</h2>
+          <MathText as="p" className="relative z-10 mt-2 text-sm leading-7">
+            {String.raw`تعداد درخت‌های دودویی — نه لزوماً BST — با $n$ گره و ارتفاع $n-1$ برابر $2^{n-1}$ است. هر یال این مسیر می‌تواند به چپ یا راست برود. برای $n = 3$ این تعداد چند است؟`}
           </MathText>
-        ) : null}
+          <div className="relative z-10 mt-3 flex flex-wrap items-center gap-2">
+            <GlassInput
+              className="w-32"
+              size="md"
+              inputMode="numeric"
+              value={count}
+              onValueChange={(v) => setCount(String(v ?? ""))}
+              clearable={false}
+            />
+            <GlassButton size="md" material="tinted" className="bg-pine text-white" type="submit">
+              بررسی
+            </GlassButton>
+          </div>
+          {countNote ? (
+            <MathText as="p" className={`relative z-10 mt-3 text-sm leading-7 ${countTone === "ok" ? "text-pine" : "text-clay"}`}>
+              {countNote}
+            </MathText>
+          ) : null}
+        </GlassCard>
       </form>
     </Shell>
   );

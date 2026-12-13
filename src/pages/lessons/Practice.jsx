@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassCard,
+} from "@/components/liquid-glass";
+import { GlassSlideToConfirm } from "@/components/liquid-glass/glass-slide-to-confirm";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { isBST, plainNode } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -54,6 +61,7 @@ export default function Practice() {
     if (Object.values(values).some((value) => value === null)) {
       setTone("bad");
       setNote("هنوز بعضی جایگاه‌ها خالی‌اند.");
+      toast("هنوز بعضی جایگاه‌ها خالی‌اند.");
       return;
     }
     const build = (id) => {
@@ -80,11 +88,13 @@ export default function Practice() {
           ? "این جایگذاری BST نیست. میان‌ترتیب این اسکلت باید صعودی باشد."
           : "راهنما: از چپ‌ترین برگ به راست، کلیدها باید ۱، ۶، ۸، ۹، ۱۳، ۱۴، ۲۲ شوند. خودِ عدد هر گره را هنوز نگذار؛ ترتیب جایگاه‌ها را پیدا کن.",
       );
+      toast("جایگذاری هنوز BST نیست");
       recordTask("practice", "skeleton", { passed: false, mistakes: nextFails });
       return;
     }
     setTone("ok");
     setNote("درست است. برای این شکل فقط همین یک جایگذاری وجود دارد، چون میان‌ترتیب جایگاه‌ها ثابت است.");
+    toast.success("درست است");
     recordTask("practice", "skeleton", { passed: true, mistakes: 0, revealed: false });
   }
 
@@ -93,6 +103,7 @@ export default function Practice() {
     setValues({ ...SOLUTION });
     setTone("bad");
     setNote("پاسخ نشان داده شد. اگر می‌خواهی تمرین برایت «یاد گرفته» شود، پاک کن و خودت دوباره بساز.");
+    toast("پاسخ نشان داده شد");
     recordTask("practice", "skeleton", { passed: false, mistakes: fails, revealed: true });
   }
 
@@ -109,8 +120,8 @@ export default function Practice() {
       <p className={`mt-3 text-sm leading-7 ${tone === "ok" ? "" : "text-clay"} ${tone === "ok" && note.includes("درست") ? "text-pine" : ""}`}>
         {note}
       </p>
-      <div className="relative mt-3 h-60 rounded-[28px] border border-white/50 bg-white/55 backdrop-blur-sm">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+      <GlassCard tint={0.55} blur={6} className="relative mt-3 h-60 overflow-hidden p-0">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 z-10 h-full w-full">
           {EDGES.map(([from, to]) => (
             <line
               key={`${from}-${to}`}
@@ -124,20 +135,23 @@ export default function Practice() {
           ))}
         </svg>
         {NODES.map((node) => (
-          <button
+          <GlassButton
             key={node.id}
             type="button"
+            size="sm"
+            tint={selected === node.id ? 0.25 : 0.5}
+            material={selected === node.id ? "tinted" : "clear"}
             style={{ left: `${node.x}%`, top: `${node.y}%` }}
-            className={`absolute flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white text-sm font-semibold ${
-              selected === node.id ? "border-pine" : "border-ink"
+            className={`absolute z-20 !h-12 !w-12 !min-w-0 -translate-x-1/2 -translate-y-1/2 !rounded-full !px-0 ${
+              selected === node.id ? "bg-moss text-pine" : ""
             }`}
             aria-label={`جایگاه ${node.id}`}
             onClick={() => setSelected(node.id)}
           >
             {values[node.id] ?? "•"}
-          </button>
+          </GlassButton>
         ))}
-      </div>
+      </GlassCard>
       <div className="mt-3 flex flex-wrap gap-2">
         {KEYS.map((key) => {
           const used = Object.values(values).includes(key);
@@ -155,16 +169,24 @@ export default function Practice() {
           );
         })}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <GlassButton type="button" size="md" material="tinted" className="bg-pine text-white" onClick={check}>
-          بررسی
-        </GlassButton>
-        <GlassButton type="button" size="md" tint={0.4} onClick={clear}>
-          پاک کردن
-        </GlassButton>
-        <GlassButton type="button" size="md" tint={0.4} onClick={reveal}>
-          دیدن پاسخ
-        </GlassButton>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <GlassButtonGroup size="md" aria-label="اقدامات تمرین">
+          <GlassButtonGroupItem onClick={check}>بررسی</GlassButtonGroupItem>
+          <GlassButtonGroupItem onClick={clear}>پاک کردن</GlassButtonGroupItem>
+        </GlassButtonGroup>
+        <GlassSlideToConfirm
+          size="sm"
+          className="min-w-[14rem] flex-1"
+          fillClassName="bg-[#c2410c] text-white"
+          pendingLabel="در حال نمایش"
+          successLabel="پاسخ آمد"
+          resetAfter={1200}
+          onConfirm={async () => {
+            reveal();
+          }}
+        >
+          بکش تا پاسخ را ببینی
+        </GlassSlideToConfirm>
       </div>
     </Shell>
   );

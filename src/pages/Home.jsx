@@ -1,11 +1,30 @@
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { GlassActionButton, GlassButton, GlassCard } from "@/components/liquid-glass";
-import { useEffect } from "react";
+import {
+  GlassActionButton,
+  GlassBadge,
+  GlassButton,
+  GlassCard,
+  GlassTabs,
+} from "@/components/liquid-glass";
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+  GlassDialogTrigger,
+} from "@/components/liquid-glass/glass-dialog";
+import { GlassSearch } from "@/components/liquid-glass/glass-search";
+import { GlassSlideToConfirm } from "@/components/liquid-glass/glass-slide-to-confirm";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { COURSE, STAGES } from "@/lib/catalog.js";
 import { CHAPTER_ICONS, STAGE_ICONS } from "@/lib/icons.js";
 import { persianDigits } from "@/lib/progress.js";
 import { prefetchRoute } from "@/lib/route-modules.js";
-import { useLearnedRatio, useResumeStage, useStageClear, resetProgress } from "@/hooks/useProgress.js";
+import { useLearnedRatio, useProgressTick, useResumeStage, resetProgress } from "@/hooks/useProgress.js";
+import { stageClear } from "@/lib/progress.js";
 import { Icon } from "@/components/Icon.jsx";
 import { MathText } from "@/components/Tex.jsx";
 import { Shell } from "@/components/Shell.jsx";
@@ -48,19 +67,21 @@ export default function Home() {
         را کوتاه نگه می‌دارد.
       </p>
 
-      <dl className="mt-6 divide-y divide-white/40 overflow-hidden rounded-[28px] border border-white/50 bg-white/55 backdrop-blur-sm">
-        {[
-          ["سازندگان", COURSE.makers],
-          ["استاد", COURSE.professor],
-          ["درس", COURSE.title],
-          ["دانشکده", COURSE.school],
-        ].map(([dt, dd]) => (
-          <div key={dt} className="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
-            <dt className="text-sm text-ink/60">{dt}</dt>
-            <dd className="font-semibold">{dd}</dd>
-          </div>
-        ))}
-      </dl>
+      <GlassCard tint={0.55} blur={6} className="mt-6 overflow-hidden p-0">
+        <dl className="relative z-10 divide-y divide-white/40">
+          {[
+            ["سازندگان", COURSE.makers],
+            ["استاد", COURSE.professor],
+            ["درس", COURSE.title],
+            ["دانشکده", COURSE.school],
+          ].map(([dt, dd]) => (
+            <div key={dt} className="grid gap-1 px-4 py-3 sm:grid-cols-[7rem_1fr]">
+              <dt className="text-sm text-ink/60">{dt}</dt>
+              <dd className="font-semibold">{dd}</dd>
+            </div>
+          ))}
+        </dl>
+      </GlassCard>
 
       <section className="mt-8">
         <h2 className="flex items-center gap-2 text-xl font-bold">
@@ -90,7 +111,7 @@ export default function Home() {
       </section>
 
       <GlassCard live className="mt-8 w-full p-5">
-        <div className="flex items-center justify-between gap-4">
+        <div className="relative z-10 flex items-center justify-between gap-4">
           <h2 className="flex items-center gap-2 text-xl font-bold">
             <Icon name="flag" className="icon icon-title" />
             روش بازی
@@ -104,13 +125,13 @@ export default function Home() {
             <span>{persianDigits(ratio.percent)}٪</span>
           </div>
         </div>
-        <ol className="mt-3 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
+        <ol className="relative z-10 mt-3 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
           <li>هر صفحه را بخوان و تمرین همان صفحه را روی درخت انجام بده.</li>
           <li>اگر تمرین را بدون غلط تمام کنی، آن صفحه «یاد گرفته» می‌شود.</li>
           <li>«بعدی» همیشه در دسترس است. روی نقشه، صفحهٔ تمام‌شده «یاد گرفته» است و صفحهٔ ناتمام «باز».</li>
           <li>«قبلی» تو را به صفحهٔ قبل برمی‌گرداند تا تمرین ناتمام را دوباره انجام بدهی.</li>
         </ol>
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+        <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2">
           <GlassActionButton
             material="tinted"
             size="lg"
@@ -118,17 +139,47 @@ export default function Home() {
             pendingLabel="در حال رفتن"
             successLabel="رفتیم"
             resetAfter={600}
+            sweep={{
+              colors: ["#0f766e", "#14b8a6", "#5eead4", "#ccfbf1"],
+              change: () => navigate(resume.href),
+            }}
             onAction={async () => {
-              navigate(resume.href);
+              await prefetchRoute(resume.href);
             }}
           >
             {startLabel}
           </GlassActionButton>
-          <GlassButton size="md" tint={0.35} onClick={() => resetProgress()}>
-            پاک کردن پیشرفت
-          </GlassButton>
+          <GlassDialog>
+            <GlassDialogTrigger size="md" tint={0.35}>
+              پاک کردن پیشرفت
+            </GlassDialogTrigger>
+            <GlassDialogContent>
+              <GlassDialogTitle>پاک کردن پیشرفت؟</GlassDialogTitle>
+              <GlassDialogDescription>
+                همهٔ صفحه‌های «یاد گرفته» و نتیجهٔ آزمون پاک می‌شود. برای تأیید، شیشه را تا انتها بکش.
+              </GlassDialogDescription>
+              <div className="mt-4">
+                <GlassSlideToConfirm
+                  size="md"
+                  fillClassName="bg-pine text-white"
+                  pendingLabel="در حال پاک کردن"
+                  successLabel="پاک شد"
+                  resetAfter={900}
+                  onConfirm={async () => {
+                    resetProgress();
+                    toast.success("پیشرفت پاک شد");
+                  }}
+                >
+                  بکش تا پیشرفت پاک شود
+                </GlassSlideToConfirm>
+              </div>
+              <GlassDialogFooter>
+                <GlassDialogClose>بستن</GlassDialogClose>
+              </GlassDialogFooter>
+            </GlassDialogContent>
+          </GlassDialog>
         </div>
-        <p className="mt-3 text-sm text-ink/70">
+        <p className="relative z-10 mt-3 text-sm text-ink/70">
           {persianDigits(ratio.percent)}٪ مطالب را بدون خطا یاد گرفته‌ای؛ {persianDigits(ratio.done)} صفحه از{" "}
           {persianDigits(ratio.total)}.
         </p>
@@ -139,56 +190,124 @@ export default function Home() {
           <Icon name="map" className="icon icon-title" />
           نقشهٔ صفحه‌ها
         </h2>
-        <div className="mt-2 grid gap-2">
-          <StageMap />
-        </div>
+        <StageMap />
       </section>
     </Shell>
   );
 }
 
 function StageMap() {
-  let chapter = "";
-  const nodes = [];
+  const [filter, setFilter] = useState("all");
+  const navigate = useNavigate();
+
+  const layers = useMemo(
+    () => [
+      {
+        value: "stages",
+        label: "صفحه‌ها",
+        icon: <Icon name="map" />,
+        items: STAGES.map((stage) => ({
+          value: stage.href,
+          label: stage.title,
+          description: stage.blurb,
+        })),
+      },
+      {
+        value: "chapters",
+        label: "فصل‌ها",
+        icon: <Icon name="book-open" />,
+        items: [...new Set(STAGES.map((stage) => stage.chapter))].map((chapter) => {
+          const first = STAGES.find((stage) => stage.chapter === chapter);
+          return {
+            value: first?.href || "/",
+            label: chapter,
+            description: `شروع فصل ${chapter}`,
+          };
+        }),
+      },
+    ],
+    [],
+  );
+
+  return (
+    <div className="mt-3 grid gap-3">
+      <GlassSearch
+        label="جست‌وجوی صفحه"
+        placeholder="جست‌وجوی صفحه یا فصل…"
+        empty="چیزی پیدا نشد"
+        layers={layers}
+        className="w-full max-w-xl"
+        onAction={(item) => {
+          navigate(item.value);
+        }}
+      />
+      <GlassTabs
+        aria-label="فیلتر نقشه"
+        size="md"
+        value={filter}
+        onValueChange={setFilter}
+        options={[
+          { value: "all", label: "همه" },
+          { value: "open", label: "باز" },
+          { value: "done", label: "یاد گرفته" },
+        ]}
+      />
+      <StageList filter={filter} />
+    </div>
+  );
+}
+
+function StageList({ filter }) {
+  useProgressTick();
+  const rows = [];
+  let lastChapter = null;
   STAGES.forEach((stage, index) => {
-    if (stage.chapter !== chapter) {
-      chapter = stage.chapter;
-      nodes.push(
-        <h3 key={`ch-${chapter}`} className="mt-6 flex items-center gap-2 text-sm font-semibold text-pine">
-          <Icon name={CHAPTER_ICONS[chapter] || "book-open"} />
-          {chapter}
+    const status = !stage.topic ? "free" : stageClear(stage) ? "done" : "open";
+    if (filter === "open" && status !== "open") return;
+    if (filter === "done" && status !== "done") return;
+    if (stage.chapter !== lastChapter) {
+      lastChapter = stage.chapter;
+      rows.push(
+        <h3 key={`ch-${stage.chapter}-${filter}`} className="mt-4 flex items-center gap-2 text-sm font-semibold text-pine first:mt-0">
+          <Icon name={CHAPTER_ICONS[stage.chapter] || "book-open"} />
+          {stage.chapter}
         </h3>,
       );
     }
-    nodes.push(<StageCard key={stage.id} stage={stage} index={index} />);
+    rows.push(<StageCard key={stage.id} stage={stage} index={index} status={status} />);
   });
-  return nodes;
+  return <div className="grid gap-2">{rows}</div>;
 }
 
-function StageCard({ stage, index }) {
-  const clear = useStageClear(stage);
-  const badge = !stage.topic ? "آزاد" : clear ? "یاد گرفته" : "باز";
-  const badgeClass = !stage.topic ? "status-new" : clear ? "status-ok" : "status-mid";
+function StageCard({ stage, index, status }) {
+  const badge = status === "free" ? "آزاد" : status === "done" ? "یاد گرفته" : "باز";
+  const badgeColor =
+    status === "free" ? "bg-[#3291FF]" : status === "done" ? "bg-pine" : "bg-[#c2410c]";
+
   return (
-    <Link
-      to={stage.href}
-      onMouseEnter={() => prefetchRoute(stage.href)}
-      onFocus={() => prefetchRoute(stage.href)}
-      className="flex items-start gap-3 rounded-[24px] border border-white/50 bg-white/55 px-4 py-3 backdrop-blur-sm transition hover:border-pine/40"
-    >
-      <span className="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">{index + 1}</span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center justify-between gap-3">
-          <span className="stage-title flex items-center gap-2 font-semibold">
-            <Icon name={STAGE_ICONS[stage.id] || "book-open"} />
-            <MathText as="span">{stage.title}</MathText>
+    <GlassCard tint={0.5} blur={5} className="rounded-[24px] p-0 transition hover:opacity-95">
+      <Link
+        to={stage.href}
+        onMouseEnter={() => prefetchRoute(stage.href)}
+        onFocus={() => prefetchRoute(stage.href)}
+        className="relative z-10 flex items-start gap-3 px-4 py-3"
+      >
+        <span className="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">{index + 1}</span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center justify-between gap-3">
+            <span className="stage-title flex items-center gap-2 font-semibold">
+              <Icon name={STAGE_ICONS[stage.id] || "book-open"} />
+              <MathText as="span">{stage.title}</MathText>
+            </span>
+            <span className="relative shrink-0">
+              <GlassBadge className={`${badgeColor} w-[4.5rem]`}>{badge}</GlassBadge>
+            </span>
           </span>
-          <span className={`${badgeClass} shrink-0 rounded-full px-2 py-1 text-xs`}>{badge}</span>
+          <MathText as="span" className="mt-1 block text-sm leading-7 text-ink/70">
+            {stage.blurb}
+          </MathText>
         </span>
-        <MathText as="span" className="mt-1 block text-sm leading-7 text-ink/70">
-          {stage.blurb}
-        </MathText>
-      </span>
-    </Link>
+      </Link>
+    </GlassCard>
   );
 }

@@ -3,8 +3,11 @@ import {
   GlassButton,
   GlassButtonGroup,
   GlassButtonGroupItem,
+  GlassCard,
+  GlassTabs,
 } from "@/components/liquid-glass";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { BST, inorder } from "@/lib/bst.js";
 import { SIDES, compareExpect, explainCompare } from "@/lib/runner.js";
 import { ChoicePanel, usePlayFrames } from "@/components/ChoicePanel.jsx";
@@ -19,6 +22,7 @@ export default function Playground() {
   const [pendingInsert, setPendingInsert] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState("insert");
 
   const orderText = useMemo(() => {
     const keys = inorder(tree.root);
@@ -37,6 +41,7 @@ export default function Playground() {
           return next;
         });
         setPendingInsert(null);
+        toast.success(`کلید ${key} درج شد`);
       }
       if (pendingDelete != null) {
         const key = pendingDelete;
@@ -47,6 +52,7 @@ export default function Playground() {
         });
         setView({});
         setPendingDelete(null);
+        toast.success(`کلید ${key} حذف شد`);
       }
       setFrames(null);
       setBusy(false);
@@ -58,10 +64,13 @@ export default function Playground() {
     return Number.isFinite(value) ? value : null;
   }
 
-  function operate(kind) {
+  function operate(kind = mode) {
     if (busy) return;
     const key = numberKey();
-    if (key === null) return;
+    if (key === null) {
+      toast("یک کلید عددی بنویس");
+      return;
+    }
     setBusy(true);
     if (kind === "search") startSearch(key);
     else if (kind === "insert") startInsert(key);
@@ -89,6 +98,7 @@ export default function Playground() {
       setTree(next);
       setView({ foundId: next.root.id });
       setBusy(false);
+      toast.success(`کلید ${key} درج شد`);
       return;
     }
     setPendingDelete(null);
@@ -131,10 +141,12 @@ export default function Playground() {
         می‌رود یا به راست. بعد می‌توانی جست‌وجو یا حذف هم امتحان کنی. میان‌ترتیب اگر صعودی بماند، درخت هنوز BST
         است.
       </p>
-      <p className="mt-3 rounded-[28px] border border-white/50 bg-white/55 px-4 py-3 text-sm leading-7 backdrop-blur-sm">
-        تمرین: کلید ۷ را بنویس و درج را بزن. در هر گره خودت بگو مسیر به چپ می‌رود یا به راست.
-      </p>
-      <form className="mt-3 flex h-12 flex-wrap items-center gap-2" onSubmit={(e) => e.preventDefault()}>
+      <GlassCard tint={0.55} blur={6} className="mt-3 px-4 py-3">
+        <p className="relative z-10 text-sm leading-7">
+          تمرین: کلید ۷ را بنویس و درج را بزن. در هر گره خودت بگو مسیر به چپ می‌رود یا به راست.
+        </p>
+      </GlassCard>
+      <form className="mt-3 flex flex-wrap items-center gap-3" onSubmit={(e) => e.preventDefault()}>
         <GlassInput
           type="number"
           size="lg"
@@ -144,21 +156,34 @@ export default function Playground() {
           onValueChange={(v) => setKeyInput(String(v ?? ""))}
           clearable={false}
         />
-        <GlassButton type="button" size="lg" material="tinted" className="bg-pine text-white" disabled={busy} onClick={() => operate("insert")}>
-          درج
+        <GlassTabs
+          aria-label="عملیات"
+          size="lg"
+          value={mode}
+          onValueChange={setMode}
+          options={[
+            { value: "insert", label: "درج" },
+            { value: "search", label: "جست‌وجو" },
+            { value: "delete", label: "حذف" },
+          ]}
+        />
+        <GlassButton
+          type="button"
+          size="lg"
+          material="tinted"
+          className="bg-pine text-white"
+          disabled={busy}
+          onClick={() => operate()}
+        >
+          اجرا
         </GlassButton>
-        <GlassButtonGroup size="lg" aria-label="عملیات آزمایشگاه">
-          <GlassButtonGroupItem disabled={busy} onClick={() => operate("search")}>
-            جست‌وجو
-          </GlassButtonGroupItem>
-          <GlassButtonGroupItem disabled={busy} onClick={() => operate("delete")}>
-            حذف
-          </GlassButtonGroupItem>
+        <GlassButtonGroup size="lg" aria-label="ابزار آزمایشگاه">
           <GlassButtonGroupItem
             disabled={busy}
             onClick={() => {
               setTree(new BST());
               setView({});
+              toast("درخت تازه ساخته شد");
             }}
           >
             درخت تازه

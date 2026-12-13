@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { GlassCard } from "@/components/liquid-glass";
 import { BST, inorder } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -69,15 +70,15 @@ export default function Inorder() {
         currentId={next ? next.id : null}
         onSelect={done ? null : choose}
       />
-      <div className="relative z-20 mt-3 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
-        <p className="text-sm text-ink/70">دنباله‌ای که ساختی</p>
-        <p className="mt-1 font-semibold">
+      <GlassCard tint={0.55} blur={6} className="relative z-20 mt-3 p-4">
+        <p className="relative z-10 text-sm text-ink/70">دنباله‌ای که ساختی</p>
+        <p className="relative z-10 mt-1 font-semibold">
           {picked.length ? picked.map((node) => node.key).join(" ، ") : "روی گره زرد کلیک کن."}
         </p>
         {note ? (
-          <p className={`mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>{note}</p>
+          <p className={`relative z-10 mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>{note}</p>
         ) : null}
-      </div>
+      </GlassCard>
       <Stmt kind="قضیه" no={1} name="میان‌ترتیب" variant="theorem">
         <p>
           <Tex
