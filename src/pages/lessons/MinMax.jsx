@@ -106,7 +106,7 @@ export default function MinMax() {
           همان مثال جلسه است که کمینه‌اش ۱۷ و بیشینه‌اش ۷۰ است.
         </p>
       </Stmt>
-      {tone === "bad" || note.includes("است") || note.includes("درست") ? (
+      {tone === "bad" || phase !== "min" ? (
         <FeedbackNote tone={tone}>{note}</FeedbackNote>
       ) : (
         <p className="mt-3 text-sm leading-7 text-muted-foreground">{note}</p>
