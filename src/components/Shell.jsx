@@ -79,15 +79,20 @@ export function Shell({ title, children, wide = false }) {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-2 pt-2 sm:px-3 sm:pt-3">
-        <div className="top-bar pointer-events-auto mx-auto flex h-12 max-w-5xl items-center gap-1.5 rounded-[24px] border border-white/40 bg-white/35 px-2 backdrop-blur-md sm:h-14 sm:gap-3 sm:rounded-[28px] sm:px-4">
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="top-bar pointer-events-auto mx-auto flex min-h-12 max-w-5xl items-center gap-1 rounded-[24px] border border-white/40 bg-white/35 px-1.5 py-1.5 backdrop-blur-md sm:h-14 sm:min-h-14 sm:gap-3 sm:rounded-[28px] sm:px-4 sm:py-0">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
             <GlassDropdownMenu>
               <GlassDropdownMenuTrigger
                 aria-label="پرسش از هوش مصنوعی"
-                className="top-bar-icon-btn h-9 !w-9 !gap-0 !px-0 sm:h-10 sm:!w-auto sm:!gap-1 sm:!px-3"
+                className="top-bar-icon-btn !h-auto !min-h-0 !w-auto !px-1.5 !py-1 text-[10px] leading-none sm:!h-10 sm:!px-3 sm:!py-0 sm:text-sm"
               >
-                <Icon name="bot" />
-                <span className="hidden sm:inline">پرسش از هوش مصنوعی</span>
+                <span className="top-bar-icon-stack inline-flex flex-col items-center gap-0.5 sm:flex-row sm:gap-1">
+                  <Icon name="bot" />
+                  <span className="top-bar-icon-label">
+                    <span className="sm:hidden">پرسش</span>
+                    <span className="hidden sm:inline">پرسش از هوش مصنوعی</span>
+                  </span>
+                </span>
               </GlassDropdownMenuTrigger>
               <GlassDropdownMenuContent className="min-w-56">
                 {ASSISTANTS.map(([label, base, logo, iran], i) => (
@@ -112,10 +117,13 @@ export function Shell({ title, children, wide = false }) {
               icon={<Icon name="file-text" />}
               iconPosition="start"
               aria-label={copyLabel}
-              className="top-bar-icon-btn !h-9 !w-9 !gap-0 !px-0 sm:!h-10 sm:!w-auto sm:!gap-2 sm:!px-5"
+              className="top-bar-icon-btn !h-auto !min-h-0 !w-auto !flex-col !gap-0.5 !px-1.5 !py-1 text-[10px] leading-none sm:!h-10 sm:!flex-row sm:!gap-2 sm:!px-5 sm:!py-0 sm:text-sm"
               onClick={copyMarkdown}
             >
-              <span className="hidden sm:inline">{copyLabel}</span>
+              <span className="top-bar-icon-label">
+                <span className="sm:hidden">{copyLabel === "کپی مارک‌داون" ? "کپی" : copyLabel}</span>
+                <span className="hidden sm:inline">{copyLabel}</span>
+              </span>
             </GlassButton>
           </div>
 
@@ -129,19 +137,20 @@ export function Shell({ title, children, wide = false }) {
               className="logo-mark hidden sm:block"
             />
             <span className="min-w-0 truncate text-center sm:text-start">
-              <span className="block truncate">{COURSE.topic}</span>
+              <span className="block truncate text-xs sm:text-sm">{COURSE.topic}</span>
               <span className="brand-step mt-0.5 hidden truncate text-xs font-normal text-ink/60 sm:block">
                 <MathText>{step}</MathText>
               </span>
             </span>
           </Link>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
             <span
-              className="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-white/50 bg-white/50 px-2 text-xs font-semibold tabular-nums sm:h-10 sm:min-w-12 sm:px-3 sm:text-sm"
+              className="inline-flex h-9 min-w-9 flex-col items-center justify-center rounded-full border border-white/50 bg-white/50 px-1.5 text-[10px] font-semibold leading-none tabular-nums sm:h-10 sm:min-w-12 sm:flex-row sm:px-3 sm:text-sm"
               title="درصد صفحه‌هایی که بدون خطا یاد گرفته‌ای"
             >
-              {persianDigits(ratio.percent)}٪
+              <span>{persianDigits(ratio.percent)}٪</span>
+              <span className="mt-0.5 font-medium text-ink/60 sm:hidden">پیشرفت</span>
             </span>
             <GlassButton
               asChild
@@ -149,10 +158,10 @@ export function Shell({ title, children, wide = false }) {
               tint={0.3}
               icon={<Icon name="map" />}
               iconPosition="start"
-              className="top-bar-icon-btn !h-9 !w-9 !gap-0 !px-0 sm:!h-10 sm:!w-auto sm:!gap-2 sm:!px-5"
+              className="top-bar-icon-btn !h-auto !min-h-0 !w-auto !flex-col !gap-0.5 !px-1.5 !py-1 text-[10px] leading-none sm:!h-10 sm:!flex-row sm:!gap-2 sm:!px-5 sm:!py-0 sm:text-sm"
             >
               <Link to="/" aria-label="نقشه">
-                <span className="hidden sm:inline">نقشه</span>
+                <span className="top-bar-icon-label">نقشه</span>
               </Link>
             </GlassButton>
           </div>
