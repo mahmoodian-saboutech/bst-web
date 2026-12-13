@@ -25,10 +25,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Publish the Vite build at both / and /docs/.
+      # Root index.html in the repo redirects to ./docs/, and a flat docs-only
+      # artifact made /docs/ 404 while that redirect (or bookmarks) still used it.
+      - name: Stage Pages site
+        run: |
+          mkdir -p _site/docs
+          cp -a docs/. _site/
+          cp -a docs/. _site/docs/
+          touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
 
   deploy:
     needs: build
