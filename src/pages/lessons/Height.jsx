@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { BST, heightOf } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
@@ -59,49 +59,59 @@ export default function Height() {
           <Tex tex={String.raw`\lfloor \lg n \rfloor \le h \le n-1`} display />
         </p>
       </Stmt>
-      <form className="mt-3 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm" onSubmit={onPerm}>
-        <h2 className="font-semibold">خودت یک درخت کوتاه بساز</h2>
-        <p className="mt-2 text-sm leading-7">
-          جایگشتی از ۱ تا ۷ بنویس که ارتفاع درختِ حاصل برابر <Tex tex={String.raw`\lfloor \lg 7 \rfloor = 2`} />{" "}
-          شود. بعد از ثبت، دو مثال پایین را با درخت خودت مقایسه کن.
-        </p>
-        <GlassInput
-          className="mt-3 w-full"
-          size="lg"
-          placeholder="مثلاً 4 2 6 1 3 5 7"
-          value={perm}
-          onValueChange={(v) => setPerm(String(v ?? ""))}
-          clearable={false}
-        />
-        <GlassButton size="md" material="tinted" type="submit" className="mt-3 bg-pine text-white">
-          بررسی ارتفاع
-        </GlassButton>
-        {permTree ? <TreeView root={permTree} /> : null}
-        {permNote ? (
-          <MathText as="p" className={`mt-3 text-sm leading-7 ${permTone === "ok" ? "text-pine" : "text-clay"}`}>
-            {permNote}
-          </MathText>
-        ) : null}
+      <form className="mt-3" onSubmit={onPerm}>
+        <GlassCard tint={0.55} blur={6} className="p-4">
+          <h2 className="relative z-10 font-semibold">خودت یک درخت کوتاه بساز</h2>
+          <p className="relative z-10 mt-2 text-sm leading-7">
+            جایگشتی از ۱ تا ۷ بنویس که ارتفاع درختِ حاصل برابر <Tex tex={String.raw`\lfloor \lg 7 \rfloor = 2`} />{" "}
+            شود. بعد از ثبت، دو مثال پایین را با درخت خودت مقایسه کن.
+          </p>
+          <GlassInput
+            className="relative z-10 mt-3 w-full"
+            size="lg"
+            placeholder="مثلاً 4 2 6 1 3 5 7"
+            value={perm}
+            onValueChange={(v) => setPerm(String(v ?? ""))}
+            clearable={false}
+          />
+          <GlassButton size="md" material="tinted" type="submit" className="relative z-10 mt-3 bg-pine text-white">
+            بررسی ارتفاع
+          </GlassButton>
+          {permTree ? (
+            <div className="relative z-10">
+              <TreeView root={permTree} />
+            </div>
+          ) : null}
+          {permNote ? (
+            <MathText as="p" className={`relative z-10 mt-3 text-sm leading-7 ${permTone === "ok" ? "text-pine" : "text-clay"}`}>
+              {permNote}
+            </MathText>
+          ) : null}
+        </GlassCard>
       </form>
       <div className="mt-3 grid gap-3 lg:grid-cols-2">
-        <section className="rounded-[28px] border border-white/50 bg-white/55 p-3 backdrop-blur-sm">
-          <h2 className="font-semibold">
+        <GlassCard tint={0.55} blur={6} className="p-3">
+          <h2 className="relative z-10 font-semibold">
             ارتفاع نزدیک <Tex tex="n" />
           </h2>
-          <TreeView root={sorted.root} dy={20} dx={36} radius={9} pad={12} />
-          <MathText as="p" className="mt-2 text-sm leading-7">
+          <div className="relative z-10">
+            <TreeView root={sorted.root} dy={20} dx={36} radius={9} pad={12} />
+          </div>
+          <MathText as="p" className="relative z-10 mt-2 text-sm leading-7">
             {`درج ۱ تا ۷. ارتفاع = $${sorted.height()}$ و کران بالا $n-1 = ${n - 1}$.`}
           </MathText>
-        </section>
-        <section className="rounded-[28px] border border-white/50 bg-white/55 p-3 backdrop-blur-sm">
-          <h2 className="font-semibold">
+        </GlassCard>
+        <GlassCard tint={0.55} blur={6} className="p-3">
+          <h2 className="relative z-10 font-semibold">
             ارتفاع نزدیک <Tex tex={String.raw`\lg n`} />
           </h2>
-          <TreeView root={short.root} compact />
-          <MathText as="p" className="mt-2 text-sm leading-7">
+          <div className="relative z-10">
+            <TreeView root={short.root} compact />
+          </div>
+          <MathText as="p" className="relative z-10 mt-2 text-sm leading-7">
             {`درج ۴، ۲، ۶، ۱، ۳، ۵، ۷. ارتفاع = $${short.height()}$ و کران پایین $\\lfloor \\lg ${n} \\rfloor = ${lower}$.`}
           </MathText>
-        </section>
+        </GlassCard>
       </div>
       <p className="mt-4 max-w-3xl leading-7">
         کران بالا درختِ مسیر است و کران پایین درختِ تا حد ممکن پر است، چون تا ارتفاع <Tex tex="h" /> حداکثر{" "}

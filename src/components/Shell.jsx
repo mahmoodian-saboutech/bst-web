@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { GlassButton } from "@/components/liquid-glass";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { GlassButton, GlassCard, GlassCounter } from "@/components/liquid-glass";
 import {
   GlassDropdownMenu,
   GlassDropdownMenuContent,
@@ -8,6 +8,23 @@ import {
   GlassDropdownMenuSeparator,
   GlassDropdownMenuTrigger,
 } from "@/components/liquid-glass/glass-dropdown-menu";
+import {
+  GlassMenu,
+  GlassMenuContent,
+  GlassMenuGroup,
+  GlassMenuItem,
+  GlassMenuLabel,
+  GlassMenuSeparator,
+  GlassMenuTrigger,
+} from "@/components/liquid-glass/glass-menu";
+import {
+  GlassPopover,
+  GlassPopoverContent,
+  GlassPopoverDescription,
+  GlassPopoverTitle,
+  GlassPopoverTrigger,
+} from "@/components/liquid-glass/glass-popover";
+import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 import { COURSE, STAGES } from "@/lib/catalog.js";
 import { STAGE_ICONS } from "@/lib/icons.js";
 import { askPrompt, pageMarkdownFromMain, writeClipboard } from "@/lib/markdown.js";
@@ -37,6 +54,7 @@ export function currentStageIndex(pathname) {
 
 export function Shell({ title, children, wide = false }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const mainRef = useRef(null);
   const index = currentStageIndex(location.pathname);
   const here = STAGES[index] || null;
@@ -77,6 +95,18 @@ export function Shell({ title, children, wide = false }) {
     window.setTimeout(() => setCopyLabel("کپی مارک‌داون"), 1400);
   }
 
+  function goWithSweep(event, href) {
+    event.preventDefault();
+    const target = event.currentTarget;
+    const played = sweepPage({
+      ...sweepFrom(target),
+      colors: ["#0f766e", "#14b8a6", "#5eead4", "#ccfbf1"],
+      work: () => prefetchRoute(href),
+      change: () => navigate(href),
+    });
+    if (!played) navigate(href);
+  }
+
   const step = here
     ? `${persianDigits(index + 1)}/${persianDigits(STAGES.length)} ${here.title}`
     : "نقشهٔ درس";
@@ -84,11 +114,26 @@ export function Shell({ title, children, wide = false }) {
   const next = index < 0 ? STAGES[0] : STAGES[index + 1] || null;
   const prompt = askPrompt(title || COURSE.topic, location.pathname);
 
+  let chapter = "";
+  const menuChapters = [];
+  STAGES.forEach((stage) => {
+    if (stage.chapter !== chapter) {
+      chapter = stage.chapter;
+      menuChapters.push({ chapter, stages: [] });
+    }
+    menuChapters[menuChapters.length - 1].stages.push(stage);
+  });
+
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-2 pt-2 sm:px-3 sm:pt-3">
-        <div className="top-bar pointer-events-auto mx-auto flex min-h-12 max-w-5xl items-center gap-1 rounded-[24px] border border-white/40 bg-white/35 px-1.5 py-1.5 backdrop-blur-md sm:h-14 sm:min-h-14 sm:gap-3 sm:rounded-[28px] sm:px-4 sm:py-0">
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+        <GlassCard
+          tint={0.42}
+          blur={8}
+          live
+          className="top-bar pointer-events-auto relative z-10 mx-auto flex min-h-12 max-w-5xl items-center gap-1 rounded-[24px] px-1.5 py-1.5 sm:h-14 sm:min-h-14 sm:gap-3 sm:rounded-[28px] sm:px-4 sm:py-0"
+        >
+          <div className="relative z-10 flex shrink-0 items-center gap-0.5 sm:gap-2">
             <GlassDropdownMenu>
               <GlassDropdownMenuTrigger
                 aria-label="پرسش از هوش مصنوعی"
@@ -137,7 +182,7 @@ export function Shell({ title, children, wide = false }) {
 
           <Link
             to="/"
-            className="flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-semibold leading-5 text-ink sm:justify-start"
+            className="relative z-10 flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-semibold leading-5 text-ink sm:justify-start"
           >
             <img
               src="img/aut-logo.svg"
@@ -152,28 +197,50 @@ export function Shell({ title, children, wide = false }) {
             </span>
           </Link>
 
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
-            <span
-              className="inline-flex h-9 min-w-9 flex-col items-center justify-center rounded-full border border-white/50 bg-white/50 px-1.5 text-[10px] font-semibold leading-none tabular-nums sm:h-10 sm:min-w-12 sm:flex-row sm:px-3 sm:text-sm"
-              title="درصد صفحه‌هایی که بدون خطا یاد گرفته‌ای"
-            >
-              <span>{persianDigits(ratio.percent)}٪</span>
-              <span className="mt-0.5 font-medium text-ink/60 sm:hidden">پیشرفت</span>
-            </span>
-            <GlassButton
-              asChild
-              size="sm"
-              tint={0.3}
-              icon={<Icon name="map" />}
-              iconPosition="start"
-              className="top-bar-icon-btn !h-auto !min-h-0 !w-auto !flex-col !gap-0.5 !px-1.5 !py-1 text-[10px] leading-none sm:!h-10 sm:!flex-row sm:!gap-2 sm:!px-5 sm:!py-0 sm:text-sm"
-            >
-              <Link to="/" aria-label="نقشه">
+          <div className="relative z-10 flex shrink-0 items-center gap-0.5 sm:gap-2">
+            <GlassPopover>
+              <GlassPopoverTrigger
+                aria-label="درصد پیشرفت"
+                className="!h-9 !min-w-9 !px-1.5 !text-[10px] sm:!h-10 sm:!min-w-12 sm:!px-3 sm:!text-sm"
+              >
+                <span className="inline-flex flex-col items-center leading-none sm:flex-row sm:gap-1">
+                  <GlassCounter value={ratio.percent} follow className="tabular-nums" />
+                  <span className="mt-0.5 font-medium text-ink/60 sm:mt-0">٪</span>
+                </span>
+              </GlassPopoverTrigger>
+              <GlassPopoverContent className="w-64">
+                <GlassPopoverTitle>پیشرفت درس</GlassPopoverTitle>
+                <GlassPopoverDescription>
+                  درصد صفحه‌هایی که بدون خطا یاد گرفته‌ای: {persianDigits(ratio.done)} از{" "}
+                  {persianDigits(ratio.total)}.
+                </GlassPopoverDescription>
+              </GlassPopoverContent>
+            </GlassPopover>
+            <GlassMenu>
+              <GlassMenuTrigger
+                aria-label="پرش به صفحه"
+                className="top-bar-icon-btn !h-auto !min-h-0 !w-auto !flex-col !gap-0.5 !px-1.5 !py-1 text-[10px] leading-none sm:!h-10 sm:!flex-row sm:!gap-2 sm:!px-5 sm:!py-0 sm:text-sm"
+              >
+                <Icon name="map" />
                 <span className="top-bar-icon-label">نقشه</span>
-              </Link>
-            </GlassButton>
+              </GlassMenuTrigger>
+              <GlassMenuContent align="end" className="min-w-56 max-h-80 overflow-y-auto">
+                <GlassMenuItem onSelect={() => navigate("/")}>نقشهٔ کامل</GlassMenuItem>
+                <GlassMenuSeparator />
+                {menuChapters.map((group) => (
+                  <GlassMenuGroup key={group.chapter}>
+                    <GlassMenuLabel>{group.chapter}</GlassMenuLabel>
+                    {group.stages.map((stage) => (
+                      <GlassMenuItem key={stage.id} onSelect={() => navigate(stage.href)}>
+                        <MathText as="span">{stage.title}</MathText>
+                      </GlassMenuItem>
+                    ))}
+                  </GlassMenuGroup>
+                ))}
+              </GlassMenuContent>
+            </GlassMenu>
           </div>
-        </div>
+        </GlassCard>
       </header>
 
       <main ref={mainRef} className={`mx-auto px-4 ${wide ? "max-w-6xl py-4" : "max-w-3xl py-4"}`}>
@@ -181,32 +248,43 @@ export function Shell({ title, children, wide = false }) {
       </main>
 
       <footer className="mx-auto mt-16 max-w-3xl px-3">
-        <div className="grid gap-2 rounded-[28px] border border-white/40 bg-white/40 px-5 py-5 text-sm leading-7 text-ink/80 backdrop-blur-md sm:grid-cols-2">
-          <p>
+        <GlassCard tint={0.5} blur={8} className="grid gap-2 px-5 py-5 text-sm leading-7 text-ink/80 sm:grid-cols-2">
+          <p className="relative z-10">
             <span className="font-semibold text-ink">سازندگان:</span> {COURSE.makers}
           </p>
-          <p>
+          <p className="relative z-10">
             <span className="font-semibold text-ink">استاد:</span> {COURSE.professor}
           </p>
-          <p>
+          <p className="relative z-10">
             <span className="font-semibold text-ink">درس:</span> {COURSE.title}
           </p>
-          <p>{COURSE.school}</p>
-        </div>
+          <p className="relative z-10">{COURSE.school}</p>
+        </GlassCard>
       </footer>
 
       <nav className="pager" aria-label="حرکت بین صفحه‌ها">
-        <div className="pointer-events-auto mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[28px] border border-white/40 bg-white/40 px-3 py-2 backdrop-blur-md">
+        <GlassCard
+          tint={0.48}
+          blur={8}
+          live
+          className="pointer-events-auto relative z-10 mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2"
+        >
           {prev ? (
-            <GlassButton asChild size="md" tint={0.4} icon={<Icon name="chevron-right" />} iconPosition="start">
-              <Link to={prev.href}>قبلی</Link>
+            <GlassButton
+              size="md"
+              tint={0.4}
+              icon={<Icon name="chevron-right" />}
+              iconPosition="start"
+              onClick={(event) => goWithSweep(event, prev.href)}
+            >
+              قبلی
             </GlassButton>
           ) : (
             <GlassButton size="md" tint={0.4} disabled icon={<Icon name="chevron-right" />} iconPosition="start">
               قبلی
             </GlassButton>
           )}
-          <div className="min-w-0 text-center">
+          <div className="relative z-10 min-w-0 text-center">
             <p className="text-sm font-semibold">
               {here
                 ? `${persianDigits(index + 1)} از ${persianDigits(STAGES.length)} · ${persianDigits(ratio.percent)}٪`
@@ -235,26 +313,26 @@ export function Shell({ title, children, wide = false }) {
           </div>
           {next ? (
             <GlassButton
-              asChild
               size="md"
               material="tinted"
               className="bg-pine text-white"
               icon={<Icon name="chevron-left" />}
+              onClick={(event) => goWithSweep(event, next.href)}
             >
-              <Link to={next.href}>{index < 0 ? "شروع" : "بعدی"}</Link>
+              {index < 0 ? "شروع" : "بعدی"}
             </GlassButton>
           ) : (
             <GlassButton
-              asChild
               size="md"
               material="tinted"
               className="bg-pine text-white"
               icon={<Icon name="chevron-left" />}
+              onClick={(event) => goWithSweep(event, "/")}
             >
-              <Link to="/">نقشه</Link>
+              نقشه
             </GlassButton>
           )}
-        </div>
+        </GlassCard>
       </nav>
     </>
   );

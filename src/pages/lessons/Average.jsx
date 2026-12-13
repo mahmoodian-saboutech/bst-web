@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
+import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { enumerateHeights, sampleHeights } from "../../lib/average-math.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -8,15 +10,17 @@ import { MathText, Tex } from "../../components/Tex.jsx";
 
 export default function Average() {
   const rows = useMemo(() => Array.from({ length: 6 }, (_, i) => enumerateHeights(i + 1)), []);
+  const [keys, setKeys] = useState(32);
+  const [trials, setTrials] = useState(400);
   const [sample, setSample] = useState(() => sampleHeights(32, 400));
   const [note, setNote] = useState("");
 
   function redraw() {
-    const result = sampleHeights(32, 400);
+    const result = sampleHeights(keys, trials);
     setSample(result);
-    setNote(
-      `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. $\\lfloor \\lg 32 \\rfloor = ${result.floorLog}$ و بدترین حالت $31$ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک $n$.`,
-    );
+    const text = `میانگین این ${result.trials} درخت حدود ${result.mean.toFixed(2)} است. $\\lfloor \\lg ${keys} \\rfloor = ${result.floorLog}$ و بدترین حالت $${keys - 1}$ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک $n$.`;
+    setNote(text);
+    toast.success(`میانگین ≈ ${result.mean.toFixed(2)}`);
     recordTask("average", "sample", { passed: true, mistakes: 0 });
   }
 
@@ -36,15 +40,38 @@ export default function Average() {
           می‌گیریم، نه روی شکل‌ها، چون مدل تصادفی درس همین است.
         </MathText>
       </Stmt>
-      <section className="mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
-        <h2 className="text-xl font-bold">۴۰۰ درخت با ۳۲ کلید</h2>
-        <MathText as="p" className="mt-2 text-sm leading-7">
-          {String.raw`بدترین ارتفاع $31$ است و کوتاه‌ترین نزدیک $\lfloor \lg 32 \rfloor = 5$. ببین جرم نمودار کجا جمع می‌شود. این دکمه تمرین همین صفحه است.`}
+      <GlassCard tint={0.55} blur={6} className="mt-4 p-4">
+        <h2 className="relative z-10 text-xl font-bold">نمونهٔ تصادفی بساز</h2>
+        <MathText as="p" className="relative z-10 mt-2 text-sm leading-7">
+          بدترین ارتفاع نزدیک $n-1$ است و کوتاه‌ترین نزدیک $\\lfloor \\lg n \\rfloor$. با لغزنده‌ها اندازه و
+          تعداد نمونه را تنظیم کن و ببین جرم نمودار کجا جمع می‌شود.
         </MathText>
-        <GlassButton type="button" size="md" material="tinted" className="mt-3 bg-pine text-white" onClick={redraw}>
+        <div className="relative z-10 mt-4 grid gap-4 sm:grid-cols-2">
+          <RangeSlider
+            label="تعداد کلید (n)"
+            value={keys}
+            onChange={setKeys}
+            min={8}
+            max={48}
+            step={1}
+            size="md"
+            color="#0f766e"
+          />
+          <RangeSlider
+            label="تعداد نمونه"
+            value={trials}
+            onChange={setTrials}
+            min={50}
+            max={800}
+            step={50}
+            size="md"
+            color="#0f766e"
+          />
+        </div>
+        <GlassButton type="button" size="md" material="tinted" className="relative z-10 mt-3 bg-pine text-white" onClick={redraw}>
           نمونه را بساز
         </GlassButton>
-        <div className="mt-4 grid gap-1">
+        <div className="relative z-10 mt-4 grid gap-1">
           {heights.map((height) => {
             const count = sample.histogram[height];
             return (
@@ -57,15 +84,15 @@ export default function Average() {
           })}
         </div>
         {note ? (
-          <MathText as="p" className="mt-3 text-sm leading-7">
+          <MathText as="p" className="relative z-10 mt-3 text-sm leading-7">
             {note}
           </MathText>
         ) : (
-          <MathText as="p" className="mt-3 text-sm leading-7">
+          <MathText as="p" className="relative z-10 mt-3 text-sm leading-7">
             {`میانگین این ${sample.trials} درخت حدود ${sample.mean.toFixed(2)} است. $\\lfloor \\lg 32 \\rfloor = ${sample.floorLog}$ و بدترین حالت $31$ است. جرم نمودار نزدیک لگاریتم جمع شده، نه نزدیک $n$.`}
           </MathText>
         )}
-      </section>
+      </GlassCard>
       <section className="mt-4">
         <h2 className="text-xl font-bold">همهٔ حالت‌ها برای n کوچک</h2>
         <p className="mt-2 max-w-3xl text-sm leading-7">

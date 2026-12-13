@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassBadge, GlassButton, GlassCard } from "@/components/liquid-glass";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { TOPICS } from "@/lib/catalog.js";
 import { clearQuiz, recordQuiz } from "@/lib/progress.js";
 import { QUESTIONS } from "@/lib/quiz-data.js";
@@ -29,7 +30,10 @@ export default function Quiz() {
     if (locked) return;
     setLocked(true);
     setPicked(choiceId);
-    recordQuiz(question.id, { topic: question.topic, correct: choiceId === question.answer });
+    const correct = choiceId === question.answer;
+    recordQuiz(question.id, { topic: question.topic, correct });
+    if (correct) toast.success("درست");
+    else toast("نادرست");
   }
 
   function next() {
@@ -64,26 +68,26 @@ export default function Quiz() {
         <PageTitle stageId="quiz">جمع‌بندی</PageTitle>
         <section className="mt-6">
           <h2 className="text-xl font-bold">نتیجه به تفکیک موضوع</h2>
-          <ul className="mt-4 grid gap-3">
+          <div className="mt-4 grid gap-3">
             {Object.entries(groups).map(([topic, row]) => {
               const learned = row.wrong.length === 0;
               return (
-                <li key={topic} className="min-w-0 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
-                  <div className="flex min-w-0 items-center justify-between gap-3">
+                <GlassCard key={topic} tint={0.55} blur={6} className="min-w-0 p-4">
+                  <div className="relative z-10 flex min-w-0 items-center justify-between gap-3">
                     <Link className="min-w-0 font-semibold wrap-break-word hover:text-pine" to={topicHref(topic)}>
                       {topicTitle(topic)}
                     </Link>
-                    <span
-                      className={`${learned ? "status-ok" : "status-review"} shrink-0 rounded-full px-2 py-1 text-xs`}
-                    >
-                      {learned ? "یاد گرفته" : "نیاز به مرور"}
+                    <span className="relative shrink-0">
+                      <GlassBadge className={learned ? "w-[4.5rem] bg-pine" : "w-[5.5rem] bg-[#c2410c]"}>
+                        {learned ? "یاد گرفته" : "مرور"}
+                      </GlassBadge>
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-7">
+                  <p className="relative z-10 mt-2 text-sm leading-7">
                     {row.correct} از {row.total} درست.
                   </p>
                   {row.wrong.length ? (
-                    <ul className="mt-2 list-disc pr-5 text-sm leading-7 text-clay">
+                    <ul className="relative z-10 mt-2 list-disc pr-5 text-sm leading-7 text-clay">
                       {row.wrong.map((text) => (
                         <li key={text}>
                           <MathText as="span">{text}</MathText>
@@ -91,10 +95,10 @@ export default function Quiz() {
                       ))}
                     </ul>
                   ) : null}
-                </li>
+                </GlassCard>
               );
             })}
-          </ul>
+          </div>
           <GlassButton type="button" size="md" tint={0.4} className="mt-4" onClick={retry}>
             آزمون را از نو شروع کن
           </GlassButton>
@@ -111,14 +115,14 @@ export default function Quiz() {
       <p className="mt-3 leading-8">
         صفحهٔ آخر مسیر است. هر پاسخ بلافاصله توضیح دارد و موضوعی که غلط باشد به همان صفحهٔ درس پیوند می‌خورد.
       </p>
-      <section className="mt-6 rounded-[28px] border border-white/50 bg-white/55 p-5 backdrop-blur-sm">
-        <p className="text-xs text-ink/60">
+      <GlassCard tint={0.55} blur={6} className="mt-6 p-5">
+        <p className="relative z-10 text-xs text-ink/60">
           سؤال {index + 1} از {QUESTIONS.length} · {topicTitle(question.topic)}
         </p>
-        <h2 className="mt-2 text-lg font-semibold leading-8">
+        <h2 className="relative z-10 mt-2 text-lg font-semibold leading-8">
           <MathText as="span">{question.prompt}</MathText>
         </h2>
-        <div className="mt-4 grid min-w-0 gap-2">
+        <div className="relative z-10 mt-4 grid min-w-0 gap-2">
           {question.choices.map((choice) => {
             // GlassButton defaults to whitespace-nowrap + shrink-0 + fixed height; long
             // Persian choices then force horizontal page overflow on phones.
@@ -150,21 +154,21 @@ export default function Quiz() {
         </div>
         {locked ? (
           <>
-            <p className={`mt-4 text-sm leading-7 ${correct ? "text-pine" : "text-clay"}`}>
+            <p className={`relative z-10 mt-4 text-sm leading-7 ${correct ? "text-pine" : "text-clay"}`}>
               {correct ? "درست." : "نادرست."} <MathText as="span">{question.why}</MathText>
             </p>
             <GlassButton
               type="button"
               size="md"
               material="tinted"
-              className="mt-4 bg-pine text-white"
+              className="relative z-10 mt-4 bg-pine text-white"
               onClick={next}
             >
               {index === QUESTIONS.length - 1 ? "نتیجه" : "بعدی"}
             </GlassButton>
           </>
         ) : null}
-      </section>
+      </GlassCard>
     </Shell>
   );
 }

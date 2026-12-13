@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
+import { Checkbox } from "@/components/liquid-glass/controls/Checkbox";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
 import { Stmt } from "../../components/Stmt.jsx";
@@ -45,6 +46,7 @@ function CheckForm({ check }) {
   const [note, setNote] = useState("");
   const [tone, setTone] = useState("ok");
   const [picked, setPicked] = useState("");
+  const [sure, setSure] = useState(false);
 
   function onSubmit(event) {
     event.preventDefault();
@@ -55,39 +57,51 @@ function CheckForm({ check }) {
   }
 
   return (
-    <form className="mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm" onSubmit={onSubmit}>
-      <MathText as="p" className="font-semibold">
-        {check.prompt}
-      </MathText>
-      <div className="mt-3 grid gap-2">
-        {check.choices.map(([value, label, tex]) => (
-          <GlassButton
-            key={value}
-            type="button"
-            size="lg"
-            tint={picked === value ? 0.25 : 0.45}
-            material={picked === value ? "tinted" : "clear"}
-            className={picked === value ? "w-full justify-start bg-moss text-pine" : "w-full justify-start"}
-            onClick={() => setPicked(value)}
-          >
-            {tex ? <Tex tex={tex} /> : <MathText as="span">{label}</MathText>}
-          </GlassButton>
-        ))}
-      </div>
-      <GlassButton
-        className="mt-3 bg-pine text-white"
-        size="md"
-        material="tinted"
-        type="submit"
-        disabled={!picked}
-      >
-        ثبت
-      </GlassButton>
-      {note ? (
-        <MathText as="p" className={`mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>
-          {note}
+    <form className="mt-4" onSubmit={onSubmit}>
+      <GlassCard tint={0.55} blur={6} className="p-4">
+        <MathText as="p" className="relative z-10 font-semibold">
+          {check.prompt}
         </MathText>
-      ) : null}
+        <div className="relative z-10 mt-3 grid gap-2">
+          {check.choices.map(([value, label, tex]) => (
+            <GlassButton
+              key={value}
+              type="button"
+              size="lg"
+              tint={picked === value ? 0.25 : 0.45}
+              material={picked === value ? "tinted" : "clear"}
+              className={picked === value ? "w-full justify-start bg-moss text-pine" : "w-full justify-start"}
+              onClick={() => setPicked(value)}
+            >
+              {tex ? <Tex tex={tex} /> : <MathText as="span">{label}</MathText>}
+            </GlassButton>
+          ))}
+        </div>
+        <div className="relative z-10 mt-3">
+          <Checkbox
+            checked={sure}
+            onChange={setSure}
+            label="پاسخم را بررسی کرده‌ام"
+            description="قبل از ثبت یک‌بار دیگر گزینه‌ها را بخوان."
+            color="#0f766e"
+            size="md"
+          />
+        </div>
+        <GlassButton
+          className="relative z-10 mt-3 bg-pine text-white"
+          size="md"
+          material="tinted"
+          type="submit"
+          disabled={!picked || !sure}
+        >
+          ثبت
+        </GlassButton>
+        {note ? (
+          <MathText as="p" className={`relative z-10 mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>
+            {note}
+          </MathText>
+        ) : null}
+      </GlassCard>
     </form>
   );
 }
