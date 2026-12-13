@@ -69,7 +69,7 @@ export default function Inorder() {
         currentId={next ? next.id : null}
         onSelect={done ? null : choose}
       />
-      <div className="relative z-20 mt-3 rounded-2xl border border-line bg-white p-4">
+      <div className="relative z-20 mt-3 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
         <p className="text-sm text-ink/70">دنباله‌ای که ساختی</p>
         <p className="mt-1 font-semibold">
           {picked.length ? picked.map((node) => node.key).join(" ، ") : "روی گره زرد کلیک کن."}

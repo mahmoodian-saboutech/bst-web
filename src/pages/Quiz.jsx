@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { TOPICS } from "../lib/catalog.js";
-import { clearQuiz, recordQuiz } from "../lib/progress.js";
-import { QUESTIONS } from "../lib/quiz-data.js";
-import { useQuizReport } from "../hooks/useProgress.js";
-import { MathText } from "../components/Tex.jsx";
-import { PageTitle, Shell } from "../components/Shell.jsx";
+import { GlassButton } from "@/components/liquid-glass";
+import { TOPICS } from "@/lib/catalog.js";
+import { clearQuiz, recordQuiz } from "@/lib/progress.js";
+import { QUESTIONS } from "@/lib/quiz-data.js";
+import { useQuizReport } from "@/hooks/useProgress.js";
+import { MathText } from "@/components/Tex.jsx";
+import { PageTitle, Shell } from "@/components/Shell.jsx";
 
 function topicTitle(id) {
   return TOPICS.find((topic) => topic.id === id)?.title || id;
@@ -67,7 +68,7 @@ export default function Quiz() {
             {Object.entries(groups).map(([topic, row]) => {
               const learned = row.wrong.length === 0;
               return (
-                <li key={topic} className="rounded-2xl border border-line bg-white p-4">
+                <li key={topic} className="rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
                   <div className="flex items-center justify-between gap-3">
                     <Link className="font-semibold hover:text-pine" to={topicHref(topic)}>
                       {topicTitle(topic)}
@@ -94,14 +95,9 @@ export default function Quiz() {
               );
             })}
           </ul>
-          <button
-            id="retry"
-            type="button"
-            className="mt-4 rounded-full border border-line bg-white px-4 py-2 text-sm"
-            onClick={retry}
-          >
+          <GlassButton type="button" size="md" tint={0.4} className="mt-4" onClick={retry}>
             آزمون را از نو شروع کن
-          </button>
+          </GlassButton>
         </section>
       </Shell>
     );
@@ -115,7 +111,7 @@ export default function Quiz() {
       <p className="mt-3 leading-8">
         صفحهٔ آخر مسیر است. هر پاسخ بلافاصله توضیح دارد و موضوعی که غلط باشد به همان صفحهٔ درس پیوند می‌خورد.
       </p>
-      <section className="mt-6 rounded-2xl border border-line bg-white p-5">
+      <section className="mt-6 rounded-[28px] border border-white/50 bg-white/55 p-5 backdrop-blur-sm">
         <p className="text-xs text-ink/60">
           سؤال {index + 1} از {QUESTIONS.length} · {topicTitle(question.topic)}
         </p>
@@ -123,38 +119,41 @@ export default function Quiz() {
           <MathText as="span">{question.prompt}</MathText>
         </h2>
         <div className="mt-4 grid gap-2">
-          {question.choices.map((choice) => {
-            let cls =
-              "rounded-xl border border-line bg-white px-4 py-3 text-right text-sm leading-7 hover:border-pine";
-            if (locked) {
-              if (choice.id === question.answer) cls += " border-pine bg-moss";
-              else if (choice.id === picked) cls += " border-clay bg-orange-50";
-            }
-            return (
-              <button
-                key={choice.id}
-                type="button"
-                className={cls}
-                onClick={() => answer(choice.id)}
-                disabled={locked}
-              >
-                <MathText as="span">{choice.label}</MathText>
-              </button>
-            );
-          })}
+          {question.choices.map((choice) => (
+            <GlassButton
+              key={choice.id}
+              type="button"
+              size="lg"
+              tint={choice.id === question.answer && locked ? 0.2 : 0.45}
+              material={locked && choice.id === question.answer ? "tinted" : "clear"}
+              className={
+                locked && choice.id === question.answer
+                  ? "w-full justify-start bg-moss text-pine"
+                  : locked && choice.id === picked
+                    ? "w-full justify-start bg-orange-50 text-clay"
+                    : "w-full justify-start"
+              }
+              onClick={() => answer(choice.id)}
+              disabled={locked}
+            >
+              <MathText as="span">{choice.label}</MathText>
+            </GlassButton>
+          ))}
         </div>
         {locked ? (
           <>
             <p className={`mt-4 text-sm leading-7 ${correct ? "text-pine" : "text-clay"}`}>
               {correct ? "درست." : "نادرست."} <MathText as="span">{question.why}</MathText>
             </p>
-            <button
+            <GlassButton
               type="button"
-              className="mt-4 rounded-full bg-pine px-4 py-2 text-sm text-white"
+              size="md"
+              material="tinted"
+              className="mt-4 bg-pine text-white"
               onClick={next}
             >
               {index === QUESTIONS.length - 1 ? "نتیجه" : "بعدی"}
-            </button>
+            </GlassButton>
           </>
         ) : null}
       </section>

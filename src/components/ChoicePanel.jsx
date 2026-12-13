@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from "react";
+import { GlassButton } from "@/components/liquid-glass";
 
 export function ChoicePanel({ prompt, choices, note, noteTone, disabled, onChoose }) {
   return (
-    <div className="relative z-20 mt-4 rounded-2xl border border-line bg-white p-4">
+    <div className="relative z-20 mt-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm">
       <p className="text-sm font-semibold leading-7">{prompt}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {choices?.map((choice) => (
-          <button
+          <GlassButton
             key={choice.id}
             type="button"
+            size="md"
+            tint={0.45}
             disabled={disabled}
-            className="choice rounded-full border border-line bg-paper px-4 py-2 text-sm hover:border-pine hover:bg-moss disabled:opacity-50"
             onClick={() => onChoose?.(choice.id)}
           >
             {choice.label}
-          </button>
+          </GlassButton>
         ))}
       </div>
       {note ? (

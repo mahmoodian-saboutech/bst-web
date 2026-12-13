@@ -1,9 +1,15 @@
 import { useMemo, useState } from "react";
-import { BST, inorder } from "../../lib/bst.js";
-import { SIDES, compareExpect, explainCompare } from "../../lib/runner.js";
-import { ChoicePanel, usePlayFrames } from "../../components/ChoicePanel.jsx";
-import { PageTitle, Shell } from "../../components/Shell.jsx";
-import { TreeView } from "../../components/TreeView.jsx";
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+} from "@/components/liquid-glass";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
+import { BST, inorder } from "@/lib/bst.js";
+import { SIDES, compareExpect, explainCompare } from "@/lib/runner.js";
+import { ChoicePanel, usePlayFrames } from "@/components/ChoicePanel.jsx";
+import { PageTitle, Shell } from "@/components/Shell.jsx";
+import { TreeView } from "@/components/TreeView.jsx";
 
 export default function Playground() {
   const [tree, setTree] = useState(() => BST.fromKeys([8, 3, 10, 1, 6, 14]));
@@ -125,52 +131,39 @@ export default function Playground() {
         می‌رود یا به راست. بعد می‌توانی جست‌وجو یا حذف هم امتحان کنی. میان‌ترتیب اگر صعودی بماند، درخت هنوز BST
         است.
       </p>
-      <p className="mt-3 rounded-2xl border border-line bg-white px-4 py-3 text-sm leading-7">
+      <p className="mt-3 rounded-[28px] border border-white/50 bg-white/55 px-4 py-3 text-sm leading-7 backdrop-blur-sm">
         تمرین: کلید ۷ را بنویس و درج را بزن. در هر گره خودت بگو مسیر به چپ می‌رود یا به راست.
       </p>
-      <form className="mt-3 flex flex-wrap items-center gap-2" onSubmit={(e) => e.preventDefault()}>
-        <input
+      <form className="mt-3 flex h-12 flex-wrap items-center gap-2" onSubmit={(e) => e.preventDefault()}>
+        <GlassInput
           type="number"
-          className="w-36 rounded-xl border border-line px-3 py-2"
+          size="lg"
+          className="w-36"
           placeholder="کلید"
           value={keyInput}
-          onChange={(e) => setKeyInput(e.target.value)}
+          onValueChange={(v) => setKeyInput(String(v ?? ""))}
+          clearable={false}
         />
-        <button
-          type="button"
-          className="rounded-full bg-pine px-4 py-2 text-sm text-white"
-          disabled={busy}
-          onClick={() => operate("insert")}
-        >
+        <GlassButton type="button" size="lg" material="tinted" className="bg-pine text-white" disabled={busy} onClick={() => operate("insert")}>
           درج
-        </button>
-        <button
-          type="button"
-          className="rounded-full border border-line bg-white px-4 py-2 text-sm"
-          disabled={busy}
-          onClick={() => operate("search")}
-        >
-          جست‌وجو
-        </button>
-        <button
-          type="button"
-          className="rounded-full border border-line bg-white px-4 py-2 text-sm"
-          disabled={busy}
-          onClick={() => operate("delete")}
-        >
-          حذف
-        </button>
-        <button
-          type="button"
-          className="rounded-full border border-line bg-white px-4 py-2 text-sm"
-          disabled={busy}
-          onClick={() => {
-            setTree(new BST());
-            setView({});
-          }}
-        >
-          درخت تازه
-        </button>
+        </GlassButton>
+        <GlassButtonGroup size="lg" aria-label="عملیات آزمایشگاه">
+          <GlassButtonGroupItem disabled={busy} onClick={() => operate("search")}>
+            جست‌وجو
+          </GlassButtonGroupItem>
+          <GlassButtonGroupItem disabled={busy} onClick={() => operate("delete")}>
+            حذف
+          </GlassButtonGroupItem>
+          <GlassButtonGroupItem
+            disabled={busy}
+            onClick={() => {
+              setTree(new BST());
+              setView({});
+            }}
+          >
+            درخت تازه
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
       </form>
       <TreeView root={tree.root} {...view} />
       <p className="mt-3 text-sm">میان‌ترتیب: {orderText}</p>

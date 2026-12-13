@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { GlassButton } from "@/components/liquid-glass";
 import { isBST, plainNode } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -108,7 +109,7 @@ export default function Practice() {
       <p className={`mt-3 text-sm leading-7 ${tone === "ok" ? "" : "text-clay"} ${tone === "ok" && note.includes("درست") ? "text-pine" : ""}`}>
         {note}
       </p>
-      <div className="relative mt-3 h-60 rounded-2xl border border-line bg-white">
+      <div className="relative mt-3 h-60 rounded-[28px] border border-white/50 bg-white/55 backdrop-blur-sm">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
           {EDGES.map(([from, to]) => (
             <line
@@ -141,28 +142,29 @@ export default function Practice() {
         {KEYS.map((key) => {
           const used = Object.values(values).includes(key);
           return (
-            <button
+            <GlassButton
               key={key}
               type="button"
+              size="sm"
+              tint={0.35}
               disabled={used}
-              className="rounded-full border border-line bg-white px-3 py-1 text-sm disabled:opacity-40"
               onClick={() => place(key)}
             >
               {key}
-            </button>
+            </GlassButton>
           );
         })}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="rounded-full bg-pine px-4 py-2 text-sm text-white" onClick={check}>
+        <GlassButton type="button" size="md" material="tinted" className="bg-pine text-white" onClick={check}>
           بررسی
-        </button>
-        <button type="button" className="rounded-full border border-line bg-white px-4 py-2 text-sm" onClick={clear}>
+        </GlassButton>
+        <GlassButton type="button" size="md" tint={0.4} onClick={clear}>
           پاک کردن
-        </button>
-        <button type="button" className="rounded-full border border-line bg-white px-4 py-2 text-sm" onClick={reveal}>
+        </GlassButton>
+        <GlassButton type="button" size="md" tint={0.4} onClick={reveal}>
           دیدن پاسخ
-        </button>
+        </GlassButton>
       </div>
     </Shell>
   );

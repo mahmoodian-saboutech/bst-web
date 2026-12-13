@@ -1,13 +1,15 @@
-import { Link } from "react-router-dom";
-import { COURSE, STAGES } from "../lib/catalog.js";
-import { CHAPTER_ICONS, STAGE_ICONS } from "../lib/icons.js";
-import { persianDigits } from "../lib/progress.js";
-import { useLearnedRatio, useResumeStage, useStageClear, resetProgress } from "../hooks/useProgress.js";
-import { Icon } from "../components/Icon.jsx";
-import { MathText } from "../components/Tex.jsx";
-import { Shell } from "../components/Shell.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import { GlassActionButton, GlassButton, GlassCard } from "@/components/liquid-glass";
+import { COURSE, STAGES } from "@/lib/catalog.js";
+import { CHAPTER_ICONS, STAGE_ICONS } from "@/lib/icons.js";
+import { persianDigits } from "@/lib/progress.js";
+import { useLearnedRatio, useResumeStage, useStageClear, resetProgress } from "@/hooks/useProgress.js";
+import { Icon } from "@/components/Icon.jsx";
+import { MathText } from "@/components/Tex.jsx";
+import { Shell } from "@/components/Shell.jsx";
 
 export default function Home() {
+  const navigate = useNavigate();
   const ratio = useLearnedRatio();
   const resume = useResumeStage();
   const startLabel =
@@ -39,7 +41,7 @@ export default function Home() {
         را کوتاه نگه می‌دارد.
       </p>
 
-      <dl className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+      <dl className="mt-6 divide-y divide-white/40 overflow-hidden rounded-[28px] border border-white/50 bg-white/55 backdrop-blur-sm">
         {[
           ["سازندگان", COURSE.makers],
           ["استاد", COURSE.professor],
@@ -80,7 +82,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="glass-panel mt-8 rounded-3xl p-5">
+      <GlassCard live className="mt-8 w-full p-5">
         <div className="flex items-center justify-between gap-4">
           <h2 className="flex items-center gap-2 text-xl font-bold">
             <Icon name="flag" className="icon icon-title" />
@@ -101,25 +103,29 @@ export default function Home() {
           <li>«بعدی» همیشه در دسترس است. روی نقشه، صفحهٔ تمام‌شده «یاد گرفته» است و صفحهٔ ناتمام «باز».</li>
           <li>«قبلی» تو را به صفحهٔ قبل برمی‌گرداند تا تمرین ناتمام را دوباره انجام بدهی.</li>
         </ol>
-        <Link
-          to={resume.href}
-          className="mt-5 inline-flex items-center gap-1 rounded-full bg-pine px-5 py-2 font-semibold text-white"
-        >
-          <MathText as="span">{startLabel}</MathText>
-          <Icon name="chevron-left" />
-        </Link>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <GlassActionButton
+            material="tinted"
+            size="lg"
+            className="bg-pine text-white"
+            pendingLabel="در حال رفتن"
+            successLabel="رفتیم"
+            resetAfter={600}
+            onAction={async () => {
+              navigate(resume.href);
+            }}
+          >
+            {startLabel}
+          </GlassActionButton>
+          <GlassButton size="md" tint={0.35} onClick={() => resetProgress()}>
+            پاک کردن پیشرفت
+          </GlassButton>
+        </div>
         <p className="mt-3 text-sm text-ink/70">
           {persianDigits(ratio.percent)}٪ مطالب را بدون خطا یاد گرفته‌ای؛ {persianDigits(ratio.done)} صفحه از{" "}
           {persianDigits(ratio.total)}.
         </p>
-        <button
-          type="button"
-          className="mt-2 text-sm text-ink/50 underline"
-          onClick={() => resetProgress()}
-        >
-          پاک کردن پیشرفت
-        </button>
-      </section>
+      </GlassCard>
 
       <section className="mt-8">
         <h2 className="flex items-center gap-2 text-xl font-bold">
@@ -159,7 +165,7 @@ function StageCard({ stage, index }) {
   return (
     <Link
       to={stage.href}
-      className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3 hover:border-pine"
+      className="flex items-start gap-3 rounded-[24px] border border-white/50 bg-white/55 px-4 py-3 backdrop-blur-sm transition hover:border-pine/40"
     >
       <span className="mt-0.5 w-8 shrink-0 text-sm font-semibold text-ink/50">{index + 1}</span>
       <span className="min-w-0 flex-1">

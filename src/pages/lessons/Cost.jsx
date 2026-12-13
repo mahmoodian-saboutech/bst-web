@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { GlassButton } from "@/components/liquid-glass";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
 import { Stmt } from "../../components/Stmt.jsx";
@@ -7,14 +9,15 @@ import { MathText, Tex } from "../../components/Tex.jsx";
 export default function Cost() {
   const [tableNote, setTableNote] = useState("");
   const [tableTone, setTableTone] = useState("ok");
+  const [tableAnswers, setTableAnswers] = useState({ insert: "", find: "", delete: "" });
   const [count, setCount] = useState("");
   const [countNote, setCountNote] = useState("");
   const [countTone, setCountTone] = useState("ok");
 
   function onTable(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const answers = ["insert", "find", "delete"].map((name) => data.get(name));
+    const answers = ["insert", "find", "delete"].map((name) => tableAnswers[name]);
+    if (answers.some((value) => !value)) return;
     const passed = answers.every((value) => value === "h");
     setTableTone(passed ? "ok" : "bad");
     setTableNote(
@@ -89,21 +92,40 @@ export default function Cost() {
           ].map(([name, legend]) => (
             <fieldset key={name} className="text-sm">
               <legend className="font-semibold">{legend}</legend>
-              {[
-                ["log", "$O(\\log n)$ همیشه"],
-                ["h", "$O(h)$"],
-                ["n", "$O(n)$ همیشه"],
-              ].map(([value, label]) => (
-                <label key={value} className="mt-2 flex items-center gap-2">
-                  <input type="radio" name={name} value={value} required />
-                  <MathText as="span">{label}</MathText>
-                </label>
-              ))}
+              <div className="mt-2 flex flex-col gap-2">
+                {[
+                  ["log", "$O(\\log n)$ همیشه"],
+                  ["h", "$O(h)$"],
+                  ["n", "$O(n)$ همیشه"],
+                ].map(([value, label]) => (
+                  <GlassButton
+                    key={value}
+                    type="button"
+                    size="sm"
+                    tint={tableAnswers[name] === value ? 0.25 : 0.45}
+                    material={tableAnswers[name] === value ? "tinted" : "clear"}
+                    className={
+                      tableAnswers[name] === value
+                        ? "w-full justify-start bg-moss text-pine"
+                        : "w-full justify-start"
+                    }
+                    onClick={() => setTableAnswers((prev) => ({ ...prev, [name]: value }))}
+                  >
+                    <MathText as="span">{label}</MathText>
+                  </GlassButton>
+                ))}
+              </div>
             </fieldset>
           ))}
-          <button className="rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">
+          <GlassButton
+            size="md"
+            material="tinted"
+            className="bg-pine text-white"
+            type="submit"
+            disabled={!tableAnswers.insert || !tableAnswers.find || !tableAnswers.delete}
+          >
             ثبت ستون BST
-          </button>
+          </GlassButton>
           {tableNote ? (
             <MathText
               as="p"
@@ -114,21 +136,23 @@ export default function Cost() {
           ) : null}
         </form>
       </section>
-      <form className="mt-4 mb-4 rounded-2xl border border-line bg-white p-4" onSubmit={onCount}>
+      <form className="mt-4 mb-4 rounded-[28px] border border-white/50 bg-white/55 p-4 backdrop-blur-sm" onSubmit={onCount}>
         <h2 className="font-semibold">چند درختِ کاملاً بلند؟</h2>
         <MathText as="p" className="mt-2 text-sm leading-7">
           تعداد درخت‌های دودویی — نه لزوماً BST — با $n$ گره و ارتفاع $n-1$ برابر $2^{n-1}$ است. هر یال این مسیر
           می‌تواند به چپ یا راست برود. برای $n = 3$ این تعداد چند است؟
         </MathText>
-        <input
-          className="mt-3 w-32 rounded-xl border border-line px-3 py-2"
+        <GlassInput
+          className="mt-3 w-32"
+          size="md"
           inputMode="numeric"
           value={count}
-          onChange={(e) => setCount(e.target.value)}
+          onValueChange={(v) => setCount(String(v ?? ""))}
+          clearable={false}
         />
-        <button className="mr-2 rounded-full bg-pine px-4 py-2 text-sm text-white" type="submit">
+        <GlassButton size="md" material="tinted" className="mr-2 bg-pine text-white" type="submit">
           بررسی
-        </button>
+        </GlassButton>
         {countNote ? (
           <MathText as="p" className={`mt-3 text-sm leading-7 ${countTone === "ok" ? "text-pine" : "text-clay"}`}>
             {countNote}

@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { COURSE, STAGES } from "../lib/catalog.js";
-import { STAGE_ICONS } from "../lib/icons.js";
-import { askPrompt, pageMarkdownFromMain, writeClipboard } from "../lib/markdown.js";
-import { persianDigits } from "../lib/progress.js";
-import { useLearnedRatio, useStageClear } from "../hooks/useProgress.js";
+import { GlassButton } from "@/components/liquid-glass";
+import {
+  GlassDropdownMenu,
+  GlassDropdownMenuContent,
+  GlassDropdownMenuItem,
+  GlassDropdownMenuSeparator,
+  GlassDropdownMenuTrigger,
+} from "@/components/liquid-glass/glass-dropdown-menu";
+import { COURSE, STAGES } from "@/lib/catalog.js";
+import { STAGE_ICONS } from "@/lib/icons.js";
+import { askPrompt, pageMarkdownFromMain, writeClipboard } from "@/lib/markdown.js";
+import { persianDigits } from "@/lib/progress.js";
+import { useLearnedRatio, useStageClear } from "@/hooks/useProgress.js";
 import { Icon } from "./Icon.jsx";
 import { MathText } from "./Tex.jsx";
 
@@ -66,44 +74,39 @@ export function Shell({ title, children, wide = false }) {
     : "نقشهٔ درس";
   const prev = index > 0 ? STAGES[index - 1] : index === 0 ? { href: "/", title: "نقشه" } : null;
   const next = index < 0 ? STAGES[0] : STAGES[index + 1] || null;
+  const prompt = askPrompt(title || COURSE.topic, location.pathname);
 
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3">
-        <div className="glass-bar pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5">
-          <div className="page-tools">
-            <details className="page-tools-ai">
-              <summary className="page-tool page-tool-ai inline-flex items-center gap-1">
+        <div className="pointer-events-auto mx-auto flex h-14 max-w-5xl items-center gap-2 rounded-[28px] border border-white/40 bg-white/35 px-3 backdrop-blur-md sm:gap-3 sm:px-4">
+          <div className="flex shrink-0 items-center gap-2">
+            <GlassDropdownMenu>
+              <GlassDropdownMenuTrigger className="h-10 gap-1 px-3 text-sm">
                 <Icon name="bot" />
-                پرسش از هوش مصنوعی
-              </summary>
-              <div className="page-tools-ai-panel">
-                {ASSISTANTS.map(([label, base, logo, iran]) => (
-                  <a
-                    key={label}
-                    href={base + encodeURIComponent(askPrompt(title || COURSE.topic, location.pathname))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onPointerDown={(event) => {
-                      event.currentTarget.href =
-                        base + encodeURIComponent(askPrompt(title || COURSE.topic, location.pathname));
-                    }}
-                  >
-                    <img className="ai-logo" alt="" src={logo} />
-                    {label}
-                    {iran ? <span className="ai-badge">ایرانی</span> : null}
-                  </a>
+                <span className="hidden sm:inline">پرسش از هوش مصنوعی</span>
+              </GlassDropdownMenuTrigger>
+              <GlassDropdownMenuContent className="min-w-56">
+                {ASSISTANTS.map(([label, base, logo, iran], i) => (
+                  <div key={label}>
+                    {i === 7 ? <GlassDropdownMenuSeparator /> : null}
+                    <GlassDropdownMenuItem
+                      onSelect={() => {
+                        window.open(base + encodeURIComponent(prompt), "_blank", "noopener,noreferrer");
+                      }}
+                    >
+                      <img className="ai-logo" alt="" src={logo} />
+                      <span className="flex-1">{label.replace(/^پرسش از /, "")}</span>
+                      {iran ? <span className="text-[10px] text-pine">ایرانی</span> : null}
+                    </GlassDropdownMenuItem>
+                  </div>
                 ))}
-              </div>
-            </details>
-            <button
-              type="button"
-              className="page-tool inline-flex items-center gap-1"
-              onClick={copyMarkdown}
-            >
-              <Icon name="file-text" />
-              {copyLabel}
-            </button>
+              </GlassDropdownMenuContent>
+            </GlassDropdownMenu>
+            <GlassButton size="md" tint={0.35} icon={<Icon name="file-text" />} iconPosition="start" onClick={copyMarkdown}>
+              <span className="hidden sm:inline">{copyLabel}</span>
+              <span className="sm:hidden">کپی</span>
+            </GlassButton>
           </div>
 
           <Link
@@ -120,29 +123,25 @@ export function Shell({ title, children, wide = false }) {
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
-            <span className="progress-pill" title="درصد صفحه‌هایی که بدون خطا یاد گرفته‌ای">
+            <span
+              className="inline-flex h-10 min-w-12 items-center justify-center rounded-full border border-white/50 bg-white/50 px-3 text-sm font-semibold tabular-nums"
+              title="درصد صفحه‌هایی که بدون خطا یاد گرفته‌ای"
+            >
               {persianDigits(ratio.percent)}٪
             </span>
-            <Link
-              to="/"
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/80 bg-white/40 px-3 py-1 text-sm text-ink"
-            >
-              <Icon name="map" />
-              نقشه
-            </Link>
+            <GlassButton asChild size="md" tint={0.3} icon={<Icon name="map" />} iconPosition="start">
+              <Link to="/">نقشه</Link>
+            </GlassButton>
           </div>
         </div>
       </header>
 
-      <main
-        ref={mainRef}
-        className={`mx-auto px-4 ${wide ? "max-w-6xl py-4" : "max-w-3xl py-4"}`}
-      >
+      <main ref={mainRef} className={`mx-auto px-4 ${wide ? "max-w-6xl py-4" : "max-w-3xl py-4"}`}>
         {children}
       </main>
 
       <footer className="mx-auto mt-16 max-w-3xl px-3">
-        <div className="glass-panel grid gap-2 rounded-3xl px-5 py-5 text-sm leading-7 text-ink/80 sm:grid-cols-2">
+        <div className="grid gap-2 rounded-[28px] border border-white/40 bg-white/40 px-5 py-5 text-sm leading-7 text-ink/80 backdrop-blur-md sm:grid-cols-2">
           <p>
             <span className="font-semibold text-ink">سازندگان:</span> {COURSE.makers}
           </p>
@@ -157,20 +156,15 @@ export function Shell({ title, children, wide = false }) {
       </footer>
 
       <nav className="pager" aria-label="حرکت بین صفحه‌ها">
-        <div className="glass-bar pointer-events-auto mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-full px-3 py-2">
+        <div className="pointer-events-auto mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[28px] border border-white/40 bg-white/40 px-3 py-2 backdrop-blur-md">
           {prev ? (
-            <Link
-              to={prev.href}
-              className="pager-btn inline-flex items-center gap-1 border border-line bg-white text-ink"
-            >
-              <Icon name="chevron-right" />
-              قبلی
-            </Link>
+            <GlassButton asChild size="md" tint={0.4} icon={<Icon name="chevron-right" />} iconPosition="start">
+              <Link to={prev.href}>قبلی</Link>
+            </GlassButton>
           ) : (
-            <span className="pager-btn inline-flex items-center gap-1 border border-line bg-white text-ink" aria-disabled="true">
-              <Icon name="chevron-right" />
+            <GlassButton size="md" tint={0.4} disabled icon={<Icon name="chevron-right" />} iconPosition="start">
               قبلی
-            </span>
+            </GlassButton>
           )}
           <div className="min-w-0 text-center">
             <p className="text-sm font-semibold">
@@ -183,11 +177,7 @@ export function Shell({ title, children, wide = false }) {
             </p>
             <p
               className={
-                !here || !here.topic
-                  ? "text-xs"
-                  : clear
-                    ? "text-xs text-pine"
-                    : "text-xs text-clay"
+                !here || !here.topic ? "text-xs" : clear ? "text-xs text-pine" : "text-xs text-clay"
               }
             >
               {!here || !here.topic
@@ -200,15 +190,25 @@ export function Shell({ title, children, wide = false }) {
             </p>
           </div>
           {next ? (
-            <Link to={next.href} className="pager-btn inline-flex items-center gap-1 bg-pine text-white">
-              {index < 0 ? "شروع" : "بعدی"}
-              <Icon name="chevron-left" />
-            </Link>
+            <GlassButton
+              asChild
+              size="md"
+              material="tinted"
+              className="bg-pine text-white"
+              icon={<Icon name="chevron-left" />}
+            >
+              <Link to={next.href}>{index < 0 ? "شروع" : "بعدی"}</Link>
+            </GlassButton>
           ) : (
-            <Link to="/" className="pager-btn inline-flex items-center gap-1 bg-pine text-white">
-              نقشه
-              <Icon name="chevron-left" />
-            </Link>
+            <GlassButton
+              asChild
+              size="md"
+              material="tinted"
+              className="bg-pine text-white"
+              icon={<Icon name="chevron-left" />}
+            >
+              <Link to="/">نقشه</Link>
+            </GlassButton>
           )}
         </div>
       </nav>
