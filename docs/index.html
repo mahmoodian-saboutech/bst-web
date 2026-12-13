@@ -9,10 +9,121 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/vs2015.min.css" />
-    <script type="module" crossorigin src="./assets/app-Cq_bh-wC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/app-DfZ_lU0D.css">
+    <style>
+      /* First-paint skeleton before the Vite CSS bundle arrives */
+      body.bg-paper {
+        margin: 0;
+        min-height: 100vh;
+        padding-top: 7.5rem;
+        padding-bottom: 9rem;
+        color: #1d1d1f;
+        font-family: Sahel, Tahoma, sans-serif;
+        background:
+          radial-gradient(46rem 34rem at 8% 0%, rgba(126, 186, 255, 0.9), transparent 62%),
+          radial-gradient(40rem 32rem at 96% 8%, rgba(186, 156, 255, 0.75), transparent 58%),
+          linear-gradient(180deg, #f5f7fb 0%, #e7eef8 100%);
+      }
+      .boot-skeleton { min-height: 70vh; }
+      .boot-skeleton__bar,
+      .boot-skeleton__block,
+      .boot-skeleton__line,
+      .boot-skeleton__pill,
+      .boot-skeleton__orb {
+        background: rgba(255, 255, 255, 0.48);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      }
+      .boot-skeleton__bar {
+        position: fixed;
+        inset-inline: 0.75rem;
+        top: 0.75rem;
+        z-index: 40;
+        height: 3.25rem;
+        max-width: 64rem;
+        margin-inline: auto;
+        border-radius: 1.75rem;
+      }
+      .boot-skeleton__main { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+      .boot-skeleton__title { width: 12rem; height: 2rem; border-radius: 0.75rem; margin-bottom: 1rem; }
+      .boot-skeleton__line { height: 0.85rem; border-radius: 999px; margin-bottom: 0.55rem; }
+      .boot-skeleton__line--short { width: 72%; }
+      .boot-skeleton__panel {
+        margin-top: 1.25rem;
+        border-radius: 1.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.42);
+        padding: 1.25rem;
+        min-height: 14rem;
+        position: relative;
+      }
+      .boot-skeleton__orb {
+        position: absolute;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 999px;
+        left: 50%;
+        top: 12%;
+        transform: translateX(-50%);
+      }
+      .boot-skeleton__orb--b { left: 28%; top: 42%; transform: none; width: 2.4rem; height: 2.4rem; }
+      .boot-skeleton__orb--c { left: auto; right: 28%; top: 42%; transform: none; width: 2.4rem; height: 2.4rem; }
+      .boot-skeleton__orb--d { left: 18%; top: auto; bottom: 14%; transform: none; width: 2.1rem; height: 2.1rem; }
+      .boot-skeleton__orb--e { left: 40%; top: auto; bottom: 14%; transform: none; width: 2.1rem; height: 2.1rem; }
+      .boot-skeleton__orb--f { left: auto; right: 18%; top: auto; bottom: 14%; transform: none; width: 2.1rem; height: 2.1rem; }
+      .boot-skeleton__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+      .boot-skeleton__pill { width: 5.5rem; height: 2.4rem; border-radius: 999px; }
+      .boot-skeleton__pager {
+        position: fixed;
+        inset-inline: 0.75rem;
+        bottom: 1rem;
+        z-index: 40;
+        height: 4.25rem;
+        max-width: 48rem;
+        margin-inline: auto;
+        border-radius: 1.75rem;
+        background: rgba(255, 255, 255, 0.42);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/app-B8WlO0wO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/app-D7NI21u5.css">
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-skeleton" role="status" aria-busy="true" aria-label="در حال بارگذاری صفحه">
+        <div class="boot-skeleton__bar" aria-hidden="true"></div>
+        <div class="boot-skeleton__main">
+          <div class="boot-skeleton__block boot-skeleton__title" aria-hidden="true"></div>
+          <div class="boot-skeleton__line" aria-hidden="true"></div>
+          <div class="boot-skeleton__line" aria-hidden="true"></div>
+          <div class="boot-skeleton__line boot-skeleton__line--short" aria-hidden="true"></div>
+          <div class="boot-skeleton__panel" aria-hidden="true">
+            <div class="boot-skeleton__orb"></div>
+            <div class="boot-skeleton__orb boot-skeleton__orb--b"></div>
+            <div class="boot-skeleton__orb boot-skeleton__orb--c"></div>
+            <div class="boot-skeleton__orb boot-skeleton__orb--d"></div>
+            <div class="boot-skeleton__orb boot-skeleton__orb--e"></div>
+            <div class="boot-skeleton__orb boot-skeleton__orb--f"></div>
+          </div>
+          <div class="boot-skeleton__actions" aria-hidden="true">
+            <div class="boot-skeleton__pill"></div>
+            <div class="boot-skeleton__pill"></div>
+            <div class="boot-skeleton__pill"></div>
+          </div>
+        </div>
+        <div class="boot-skeleton__pager" aria-hidden="true"></div>
+        <span class="sr-only">در حال بارگذاری صفحه…</span>
+      </div>
+    </div>
   </body>
 </html>
