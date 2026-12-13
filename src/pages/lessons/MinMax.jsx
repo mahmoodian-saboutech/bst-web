@@ -106,7 +106,11 @@ export default function MinMax() {
           همان مثال جلسه است که کمینه‌اش ۱۷ و بیشینه‌اش ۷۰ است.
         </p>
       </Stmt>
-      <FeedbackNote tone={tone}>{note}</FeedbackNote>
+      {tone === "bad" || note.includes("است") || note.includes("درست") ? (
+        <FeedbackNote tone={tone}>{note}</FeedbackNote>
+      ) : (
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">{note}</p>
+      )}
       <TreeView
         root={tree.root}
         currentId={currentId}
