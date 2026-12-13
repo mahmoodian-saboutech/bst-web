@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { BST } from "@/lib/bst.js";
 import { recordTask } from "@/lib/progress.js";
 import { PageTitle, Shell } from "@/components/Shell.jsx";
@@ -95,9 +96,9 @@ export default function Why() {
             ))}
           </div>
         ) : null}
-        {note ? (
-          <p className={`relative z-10 mt-3 text-sm leading-7 ${tone === "ok" || done ? "text-pine" : "text-clay"}`}>{note}</p>
-        ) : null}
+        <div className="relative z-10">
+          <FeedbackNote tone={tone === "ok" || done ? "ok" : "bad"}>{note}</FeedbackNote>
+        </div>
       </GlassCard>
       <TreeView root={root} compact currentId={current} pathIds={pathIds} />
       <Stmt kind="گزاره" no={1} name="شاخهٔ جست‌وجو" variant="proposition">

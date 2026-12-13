@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { BST, heightOf } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -82,11 +83,11 @@ export default function Height() {
               <TreeView root={permTree} />
             </div>
           ) : null}
-          {permNote ? (
-            <MathText as="p" className={`relative z-10 mt-3 text-sm leading-7 ${permTone === "ok" ? "text-pine" : "text-clay"}`}>
-              {permNote}
-            </MathText>
-          ) : null}
+          <div className="relative z-10">
+            <FeedbackNote tone={permTone}>
+              {permNote ? <MathText as="span">{permNote}</MathText> : null}
+            </FeedbackNote>
+          </div>
         </GlassCard>
       </form>
       <div className="mt-3 grid gap-3 lg:grid-cols-2">

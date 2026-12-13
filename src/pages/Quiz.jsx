@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { GlassBadge, GlassButton, GlassCard } from "@/components/liquid-glass";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
+import { Badge } from "@/components/ui/badge";
 import { TOPICS } from "@/lib/catalog.js";
 import { clearQuiz, recordQuiz } from "@/lib/progress.js";
 import { QUESTIONS } from "@/lib/quiz-data.js";
@@ -87,7 +89,7 @@ export default function Quiz() {
                     {row.correct} از {row.total} درست.
                   </p>
                   {row.wrong.length ? (
-                    <ul className="relative z-10 mt-2 list-disc pr-5 text-sm leading-7 text-clay">
+                    <ul className="relative z-10 mt-2 list-disc pr-5 text-sm leading-7 text-destructive">
                       {row.wrong.map((text) => (
                         <li key={text}>
                           <MathText as="span">{text}</MathText>
@@ -116,9 +118,12 @@ export default function Quiz() {
         صفحهٔ آخر مسیر است. هر پاسخ بلافاصله توضیح دارد و موضوعی که غلط باشد به همان صفحهٔ درس پیوند می‌خورد.
       </p>
       <GlassCard tint={0.55} blur={6} className="mt-6 p-5">
-        <p className="relative z-10 text-xs text-ink/60">
-          سؤال {index + 1} از {QUESTIONS.length} · {topicTitle(question.topic)}
-        </p>
+        <div className="relative z-10 flex flex-wrap items-center gap-2">
+          <Badge variant="secondary">
+            سؤال {index + 1} از {QUESTIONS.length}
+          </Badge>
+          <Badge variant="outline">{topicTitle(question.topic)}</Badge>
+        </div>
         <h2 className="relative z-10 mt-2 text-lg font-semibold leading-8">
           <MathText as="span">{question.prompt}</MathText>
         </h2>
@@ -154,9 +159,12 @@ export default function Quiz() {
         </div>
         {locked ? (
           <>
-            <p className={`relative z-10 mt-4 text-sm leading-7 ${correct ? "text-pine" : "text-clay"}`}>
-              {correct ? "درست." : "نادرست."} <MathText as="span">{question.why}</MathText>
-            </p>
+            <div className="relative z-10">
+              <FeedbackNote tone={correct ? "ok" : "bad"}>
+                {correct ? "درست. " : "نادرست. "}
+                <MathText as="span">{question.why}</MathText>
+              </FeedbackNote>
+            </div>
             <GlassButton
               type="button"
               size="md"

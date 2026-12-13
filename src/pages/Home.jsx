@@ -28,6 +28,9 @@ import { stageClear } from "@/lib/progress.js";
 import { Icon } from "@/components/Icon.jsx";
 import { MathText } from "@/components/Tex.jsx";
 import { Shell } from "@/components/Shell.jsx";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia } from "@/components/ui/item";
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -88,7 +91,7 @@ export default function Home() {
           <Icon name="book-open" className="icon icon-title" />
           چه چیزهایی را خودت انجام می‌دهی
         </h2>
-        <ul className="icon-list mt-3 space-y-2 leading-8">
+        <ItemGroup className="mt-3">
           {[
             ["list-tree", "تشخیص می‌دهی یک درخت، درخت جست‌وجو هست یا نه؛ حتی وقتی فقط یک نوه جایش غلط است."],
             ["search", "جست‌وجو، کمینه، بیشینه، درج و هر سه حالت حذف را قدم‌به‌قدم روی شکل تصمیم می‌گیری."],
@@ -102,30 +105,43 @@ export default function Home() {
               "چند کاربرد واقعی را می‌بینی: فرهنگ مرتب، فهرست یک بازه، و پیدا کردن کلید بعدی. بعد یک اسکلت ثابت را پر می‌کنی و آزمون کوتاه می‌گیری.",
             ],
           ].map(([icon, text]) => (
-            <li key={icon} className="icon-line">
-              <Icon name={icon} />
-              <MathText as="span">{text}</MathText>
-            </li>
+            <Item key={icon} variant="muted" className="items-start">
+              <ItemMedia variant="icon" className="text-pine">
+                <Icon name={icon} />
+              </ItemMedia>
+              <ItemContent>
+                <ItemDescription className="text-sm leading-8 text-foreground">
+                  <MathText as="span">{text}</MathText>
+                </ItemDescription>
+              </ItemContent>
+            </Item>
           ))}
-        </ul>
+        </ItemGroup>
       </section>
 
       <GlassCard live className="mt-8 w-full p-5">
-        <div className="relative z-10 flex items-center justify-between gap-4">
-          <h2 className="flex items-center gap-2 text-xl font-bold">
-            <Icon name="flag" className="icon icon-title" />
-            روش بازی
-          </h2>
-          <div
-            className="progress-orb shrink-0"
-            role="img"
-            aria-label="درصد یادگیری"
-            style={{ ["--p"]: String(ratio.percent) }}
-          >
-            <span>{persianDigits(ratio.percent)}٪</span>
+        <div className="relative z-10 flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="flex items-center gap-2 text-xl font-bold">
+              <Icon name="flag" className="icon icon-title" />
+              روش بازی
+            </h2>
+            <div
+              className="progress-orb shrink-0"
+              role="img"
+              aria-label="درصد یادگیری"
+              style={{ ["--p"]: String(ratio.percent) }}
+            >
+              <span>{persianDigits(ratio.percent)}٪</span>
+            </div>
           </div>
+          <Progress value={ratio.percent} className="w-full max-w-sm">
+            <ProgressLabel>پیشرفت درس</ProgressLabel>
+            <ProgressValue>{persianDigits(ratio.percent)}٪</ProgressValue>
+          </Progress>
         </div>
-        <ol className="relative z-10 mt-3 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
+        <Separator className="relative z-10 my-4 opacity-50" />
+        <ol className="relative z-10 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
           <li>هر صفحه را بخوان و تمرین همان صفحه را روی درخت انجام بده.</li>
           <li>اگر تمرین را بدون غلط تمام کنی، آن صفحه «یاد گرفته» می‌شود.</li>
           <li>«بعدی» همیشه در دسترس است. روی نقشه، صفحهٔ تمام‌شده «یاد گرفته» است و صفحهٔ ناتمام «باز».</li>

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { Checkbox } from "@/components/liquid-glass/controls/Checkbox";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
+import { Badge } from "@/components/ui/badge";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
 import { Stmt } from "../../components/Stmt.jsx";
@@ -96,11 +98,11 @@ function CheckForm({ check }) {
         >
           ثبت
         </GlassButton>
-        {note ? (
-          <MathText as="p" className={`relative z-10 mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>
-            {note}
-          </MathText>
-        ) : null}
+        <div className="relative z-10">
+          <FeedbackNote tone={tone}>
+            {note ? <MathText as="span">{note}</MathText> : null}
+          </FeedbackNote>
+        </div>
       </GlassCard>
     </form>
   );
@@ -145,44 +147,39 @@ export default function Proof() {
         </MathText>
       </Stmt>
       <CheckForm check={CHECKS[2]} />
-      <div className="stmt stmt-proof">
-        <p className="stmt-head">
-          <span className="stmt-kind">اثبات</span>
+      <Stmt kind="اثبات" variant="proof">
+        <p>
+          <Tex tex={String.raw`H = 1 + \max(H_L, H_R)`} display />
         </p>
-        <div className="stmt-body">
+        <p>
+          <Tex
+            tex={String.raw`2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})`}
+            display
+          />
+        </p>
+        <p>
+          با امیدگیری روی رتبهٔ ریشه{" "}
+          <Tex tex={String.raw`\mathbb{E}[2^{H_n}] \le \dfrac{4}{n}\sum_{j=0}^{n-1}\mathbb{E}[2^{H_j}]`} />. با
+          استقرا <Tex tex={String.raw`\mathbb{E}[2^{H_n}] \le \dfrac{1}{4}\binom{n+3}{3} = O(n^3)`} />. اتحاد جمع از
+          اتحاد چوب‌هاکی می‌آید:
+        </p>
+        <p>
+          <Tex tex={String.raw`\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}`} display />
+        </p>
+        <Stmt kind="تذکر" no={4} variant="remark">
           <p>
-            <Tex tex={String.raw`H = 1 + \max(H_L, H_R)`} display />
+            در اسلاید، حد بالای مجموع به‌صورت <Tex tex="n-i" /> نوشته شده و ضریب‌ها با این اتحاد یکی نیست. ایدهٔ
+            جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس درست می‌نویسد.
           </p>
-          <p>
-            <Tex
-              tex={String.raw`2^{H} = 2\cdot \max(2^{H_L}, 2^{H_R}) \le 2(2^{H_L}+2^{H_R})`}
-              display
-            />
-          </p>
-          <p>
-            با امیدگیری روی رتبهٔ ریشه{" "}
-            <Tex tex={String.raw`\mathbb{E}[2^{H_n}] \le \dfrac{4}{n}\sum_{j=0}^{n-1}\mathbb{E}[2^{H_j}]`} />. با
-            استقرا <Tex tex={String.raw`\mathbb{E}[2^{H_n}] \le \dfrac{1}{4}\binom{n+3}{3} = O(n^3)`} />. اتحاد جمع از
-            اتحاد چوب‌هاکی می‌آید:
-          </p>
-          <p>
-            <Tex tex={String.raw`\frac{1}{n}\sum_{i=0}^{n-1}\binom{i+3}{3} = \frac{1}{4}\binom{n+3}{3}`} display />
-          </p>
-          <Stmt kind="تذکر" no={4} variant="remark">
-            <p>
-              در اسلاید، حد بالای مجموع به‌صورت <Tex tex="n-i" /> نوشته شده و ضریب‌ها با این اتحاد یکی نیست. ایدهٔ
-              جلسه همین استقرا است؛ شکل بالا همان ایده را با اندیس درست می‌نویسد.
-            </p>
-          </Stmt>
-          <p>
-            پس <Tex tex={String.raw`2^{\mu} \le \mu' = O(n^3)`} /> و بنابراین{" "}
-            <Tex tex={String.raw`\mu = O(\log n^3) = O(\log n)`} />.
-            <span className="stmt-qed" aria-hidden="true">
-              ∎
-            </span>
-          </p>
-        </div>
-      </div>
+        </Stmt>
+        <p className="flex flex-wrap items-center gap-2">
+          پس <Tex tex={String.raw`2^{\mu} \le \mu' = O(n^3)`} /> و بنابراین{" "}
+          <Tex tex={String.raw`\mu = O(\log n^3) = O(\log n)`} />.
+          <Badge variant="outline" aria-hidden="true">
+            ∎
+          </Badge>
+        </p>
+      </Stmt>
       <Stmt kind="نتیجه" no={2} variant="corollary">
         <p>درخت یک جایگشت تصادفی با احتمال خوب کوتاه است. درخت دادهٔ مرتب این ضمانت را ندارد.</p>
       </Stmt>

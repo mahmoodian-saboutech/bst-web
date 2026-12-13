@@ -7,6 +7,7 @@ import {
 } from "@/components/liquid-glass";
 import { GlassSlideToConfirm } from "@/components/liquid-glass/glass-slide-to-confirm";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { isBST, plainNode } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -117,9 +118,13 @@ export default function Practice() {
         جایگاه میان‌ترتیبی هر دایره ثابت است، پس فقط یک جایگذاری با کلید یکتا وجود دارد: کلیدها باید در میان‌ترتیب
         صعودی باشند.
       </p>
-      <p className={`mt-3 text-sm leading-7 ${tone === "ok" ? "" : "text-clay"} ${tone === "ok" && note.includes("درست") ? "text-pine" : ""}`}>
-        {note}
-      </p>
+      {fails > 0 || revealed || note.includes("درست") || note.includes("خالی") ? (
+        <FeedbackNote tone={tone === "ok" && note.includes("درست") ? "ok" : tone === "ok" ? "ok" : "bad"}>
+          {note}
+        </FeedbackNote>
+      ) : (
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">{note}</p>
+      )}
       <GlassCard tint={0.55} blur={6} className="relative mt-3 h-60 overflow-hidden p-0">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 z-10 h-full w-full">
           {EDGES.map(([from, to]) => (

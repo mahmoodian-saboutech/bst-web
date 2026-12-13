@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 
 export function ChoicePanel({ prompt, choices, note, noteTone, disabled, onChoose }) {
   const lastNote = useRef("");
@@ -29,15 +30,9 @@ export function ChoicePanel({ prompt, choices, note, noteTone, disabled, onChoos
           </GlassButton>
         ))}
       </div>
-      {note ? (
-        <p
-          className={`relative z-10 mt-3 rounded-xl px-3 py-2 text-sm leading-7 ${
-            noteTone === "ok" ? "bg-moss text-pine" : "bg-orange-50 text-clay"
-          }`}
-        >
-          {note}
-        </p>
-      ) : null}
+      <div className="relative z-10">
+        <FeedbackNote tone={noteTone}>{note}</FeedbackNote>
+      </div>
     </GlassCard>
   );
 }
