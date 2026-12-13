@@ -2,16 +2,18 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>درخت جست‌وجوی دودویی</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/vs2015.min.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var target = "./docs/" + location.search + location.hash;
+        location.replace(target);
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0;url=./docs/" />
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <p><a href="./docs/">ورود به درس درخت جست‌وجوی دودویی</a></p>
   </body>
 </html>
