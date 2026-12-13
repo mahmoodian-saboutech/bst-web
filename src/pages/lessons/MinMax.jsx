@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { GlassButton } from "@/components/liquid-glass";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { BST } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { CodeBlock } from "../../components/CodeBlock.jsx";
@@ -105,9 +106,7 @@ export default function MinMax() {
           همان مثال جلسه است که کمینه‌اش ۱۷ و بیشینه‌اش ۷۰ است.
         </p>
       </Stmt>
-      <p className={`mt-3 text-sm font-semibold leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>
-        {note}
-      </p>
+      <FeedbackNote tone={tone}>{note}</FeedbackNote>
       <TreeView
         root={tree.root}
         currentId={currentId}

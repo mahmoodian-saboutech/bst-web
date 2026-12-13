@@ -2,6 +2,8 @@ import { useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
+import { Badge } from "@/components/ui/badge";
 import { isBST, plainNode, violatingIds } from "@/lib/bst.js";
 import { recordTask } from "@/lib/progress.js";
 import { TreeView, formatInorder } from "./TreeView.jsx";
@@ -66,12 +68,10 @@ export function DefinitionChallenges({ ids }) {
           />
         ))}
       </div>
-      {ids.includes("skew") ? (
-        <p className="mt-3 text-sm text-pine">
-          {isBST(null)
-            ? "درخت تهی یک BST معتبر است. جست‌وجو در آن همان تهی است، چون هیچ گره‌ای برای مقایسه نیست."
-            : ""}
-        </p>
+      {ids.includes("skew") && isBST(null) ? (
+        <FeedbackNote tone="ok">
+          درخت تهی یک BST معتبر است. جست‌وجو در آن همان تهی است، چون هیچ گره‌ای برای مقایسه نیست.
+        </FeedbackNote>
       ) : null}
     </>
   );
@@ -133,9 +133,14 @@ function ChallengeCard({ challenge, solo, onResult }) {
   return (
     <GlassCard tint={0.55} blur={6} className="p-4">
       <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="font-semibold">{solo ? challenge.title : challenge.title}</h3>
-          <p className="mt-1 text-sm leading-7">قبل از نگاه کردن به پایین درخت، بگو این شکل BST است یا نه.</p>
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2">
+            <h3 className="font-semibold">{challenge.title}</h3>
+            <Badge variant="outline">{solo ? "تمرین" : "چالش"}</Badge>
+          </div>
+          <p className="text-sm leading-7 text-muted-foreground">
+            قبل از نگاه کردن به پایین درخت، بگو این شکل BST است یا نه.
+          </p>
         </div>
         <Switch
           checked={compact}
@@ -157,14 +162,12 @@ function ChallengeCard({ challenge, solo, onResult }) {
           BST نیست
         </GlassButton>
       </div>
-      {feedback ? (
-        <p className={`relative z-10 mt-3 text-sm leading-7 ${feedback.tone === "ok" ? "text-pine" : "text-clay"}`}>
-          {feedback.text}
-        </p>
-      ) : null}
+      <div className="relative z-10">
+        <FeedbackNote tone={feedback?.tone}>{feedback?.text}</FeedbackNote>
+      </div>
       <div className="relative z-10">
         <TreeView root={challenge.root} {...treeOpts} />
-        <p className="mt-2 text-sm text-ink/70">میان‌ترتیب: {formatInorder(challenge.root)}</p>
+        <p className="mt-2 text-sm text-muted-foreground">میان‌ترتیب: {formatInorder(challenge.root)}</p>
       </div>
     </GlassCard>
   );

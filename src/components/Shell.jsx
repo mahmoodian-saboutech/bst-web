@@ -31,6 +31,7 @@ import { askPrompt, pageMarkdownFromMain, writeClipboard } from "@/lib/markdown.
 import { persianDigits } from "@/lib/progress.js";
 import { prefetchRoute } from "@/lib/route-modules.js";
 import { useLearnedRatio, useStageClear } from "@/hooks/useProgress.js";
+import { Badge } from "@/components/ui/badge";
 import { Icon } from "./Icon.jsx";
 import { MathText } from "./Tex.jsx";
 
@@ -158,7 +159,11 @@ export function Shell({ title, children, wide = false }) {
                     >
                       <img className="ai-logo" alt="" src={logo} />
                       <span className="flex-1">{label.replace(/^پرسش از /, "")}</span>
-                      {iran ? <span className="text-[10px] text-pine">ایرانی</span> : null}
+                      {iran ? (
+                        <Badge variant="secondary" className="bg-moss text-[10px] text-pine">
+                          ایرانی
+                        </Badge>
+                      ) : null}
                     </GlassDropdownMenuItem>
                   </div>
                 ))}

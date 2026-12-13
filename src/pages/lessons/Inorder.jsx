@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { GlassCard } from "@/components/liquid-glass";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 import { BST, inorder } from "../../lib/bst.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -75,9 +76,9 @@ export default function Inorder() {
         <p className="relative z-10 mt-1 font-semibold">
           {picked.length ? picked.map((node) => node.key).join(" ، ") : "روی گره زرد کلیک کن."}
         </p>
-        {note ? (
-          <p className={`relative z-10 mt-3 text-sm leading-7 ${tone === "ok" ? "text-pine" : "text-clay"}`}>{note}</p>
-        ) : null}
+        <div className="relative z-10">
+          <FeedbackNote tone={tone}>{note}</FeedbackNote>
+        </div>
       </GlassCard>
       <Stmt kind="قضیه" no={1} name="میان‌ترتیب" variant="theorem">
         <p>

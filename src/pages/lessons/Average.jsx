@@ -2,6 +2,14 @@ import { useMemo, useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { enumerateHeights, sampleHeights } from "../../lib/average-math.js";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
@@ -100,37 +108,37 @@ export default function Average() {
           خیلی کوچک‌تر باشد. ستون آخر کران <Tex tex={String.raw`\frac{1}{4}\binom{n+3}{3}`} /> است و{" "}
           <Tex tex={String.raw`\mathbb{E}[2^{H}]`} /> باید از آن نگذرد.
         </p>
-        <div className="mt-4 overflow-x-auto">
-          <table className="min-w-full text-sm">
-            <thead>
-              <tr className="border-b border-line text-right">
-                <th className="px-3 py-2">
+        <div className="mt-4">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="text-right">
                   <Tex tex="n" />
-                </th>
-                <th className="px-3 py-2">
+                </TableHead>
+                <TableHead className="text-right">
                   <Tex tex="n!" />
-                </th>
-                <th className="px-3 py-2">
+                </TableHead>
+                <TableHead className="text-right">
                   <Tex tex={String.raw`\mathbb{E}[H]`} />
-                </th>
-                <th className="px-3 py-2">
+                </TableHead>
+                <TableHead className="text-right">
                   <Tex tex={String.raw`\mathbb{E}[2^{H}]`} />
-                </th>
-                <th className="px-3 py-2">کران</th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+                <TableHead className="text-right">کران</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {rows.map((row, index) => (
-                <tr key={index + 1}>
-                  <td className="px-3 py-2 ltr">{index + 1}</td>
-                  <td className="px-3 py-2 ltr">{row.count}</td>
-                  <td className="px-3 py-2 ltr">{row.meanHeight.toFixed(3)}</td>
-                  <td className="px-3 py-2 ltr">{row.meanExp.toFixed(3)}</td>
-                  <td className="px-3 py-2 ltr">{row.bound.toFixed(3)}</td>
-                </tr>
+                <TableRow key={index + 1}>
+                  <TableCell className="ltr">{index + 1}</TableCell>
+                  <TableCell className="ltr">{row.count}</TableCell>
+                  <TableCell className="ltr">{row.meanHeight.toFixed(3)}</TableCell>
+                  <TableCell className="ltr">{row.meanExp.toFixed(3)}</TableCell>
+                  <TableCell className="ltr">{row.bound.toFixed(3)}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </section>
     </Shell>

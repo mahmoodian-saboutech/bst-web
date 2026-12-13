@@ -1,3 +1,6 @@
+import { TreeDeciduousIcon } from "lucide-react";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { cn } from "@/lib/utils";
 import { inorder } from "../lib/bst.js";
 
 export function TreeView({
@@ -16,11 +19,15 @@ export function TreeView({
 }) {
   if (!root) {
     return (
-      <div className={`tree-scroll ${className}`}>
-        <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-ink/60">
-          درخت خالی است.
-        </p>
-      </div>
+      <Empty className={cn("tree-scroll border border-dashed", className)}>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <TreeDeciduousIcon />
+          </EmptyMedia>
+          <EmptyTitle>درخت خالی است</EmptyTitle>
+          <EmptyDescription>هنوز گره‌ای برای نمایش نیست.</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
     );
   }
 
@@ -62,13 +69,14 @@ export function TreeView({
   walkEdges(root);
 
   return (
-    <div className={`tree-scroll ${className}`}>
+    <div className={cn("tree-scroll w-full overflow-x-auto", className)}>
       <svg
         viewBox={`0 0 ${Math.max(width, 80)} ${height + 8}`}
         width={Math.max(width, 80)}
         height={height + 8}
         role="img"
         aria-label={`درخت با میان‌ترتیب ${inorder(root).join("، ")}`}
+        className="mx-auto block max-w-full"
       >
         {edges.map(([from, to]) => {
           const a = pos.get(from.id);

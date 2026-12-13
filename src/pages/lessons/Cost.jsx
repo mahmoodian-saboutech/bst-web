@@ -2,6 +2,15 @@ import { useState } from "react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassSelect } from "@/components/liquid-glass/glass-select";
+import { FeedbackNote } from "@/components/FeedbackNote.jsx";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { recordTask } from "../../lib/progress.js";
 import { PageTitle, Shell } from "../../components/Shell.jsx";
 import { Stmt } from "../../components/Stmt.jsx";
@@ -60,34 +69,34 @@ export default function Cost() {
       </Stmt>
       <section className="mt-2">
         <h2 className="text-xl font-bold">ستون BST را پر کن</h2>
-        <div className="mt-2 overflow-x-auto">
-          <table className="min-w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-line text-right">
-                <th className="px-3 py-2" />
-                <th className="px-3 py-2">آرایهٔ نامرتب</th>
-                <th className="px-3 py-2">آرایهٔ مرتب</th>
-                <th className="px-3 py-2">لیست پیوندی</th>
-                <th className="px-3 py-2">BST</th>
-              </tr>
-            </thead>
-            <tbody>
+        <div className="mt-2">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead />
+                <TableHead className="text-right">آرایهٔ نامرتب</TableHead>
+                <TableHead className="text-right">آرایهٔ مرتب</TableHead>
+                <TableHead className="text-right">لیست پیوندی</TableHead>
+                <TableHead className="text-right">BST</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {[
                 ["درج", "find + $O(1)$", "$O(n)$", "find + $O(1)$", "?"],
                 ["جست‌وجو", "$O(n)$", "$O(\\log n)$", "$O(n)$", "?"],
                 ["حذف", "find + $O(1)$", "$O(n)$", "find + $O(1)$", "?"],
               ].map((row) => (
-                <tr key={row[0]} className="border-b border-line">
-                  <th className="px-3 py-2">{row[0]}</th>
+                <TableRow key={row[0]}>
+                  <TableCell className="font-medium">{row[0]}</TableCell>
                   {row.slice(1).map((cell) => (
-                    <td key={cell + row[0]} className="px-3 py-2">
+                    <TableCell key={cell + row[0]}>
                       <MathText as="span">{cell}</MathText>
-                    </td>
+                    </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
         <form className="mt-2 grid items-end gap-3 lg:grid-cols-4" onSubmit={onTable}>
           {[
@@ -115,12 +124,11 @@ export default function Cost() {
             ثبت ستون BST
           </GlassButton>
           {tableNote ? (
-            <MathText
-              as="p"
-              className={`text-sm leading-7 lg:col-span-4 ${tableTone === "ok" ? "text-pine" : "text-clay"}`}
-            >
-              {tableNote}
-            </MathText>
+            <div className="lg:col-span-4">
+              <FeedbackNote tone={tableTone}>
+                <MathText as="span">{tableNote}</MathText>
+              </FeedbackNote>
+            </div>
           ) : null}
         </form>
       </section>
@@ -143,11 +151,11 @@ export default function Cost() {
               بررسی
             </GlassButton>
           </div>
-          {countNote ? (
-            <MathText as="p" className={`relative z-10 mt-3 text-sm leading-7 ${countTone === "ok" ? "text-pine" : "text-clay"}`}>
-              {countNote}
-            </MathText>
-          ) : null}
+          <div className="relative z-10">
+            <FeedbackNote tone={countTone}>
+              {countNote ? <MathText as="span">{countNote}</MathText> : null}
+            </FeedbackNote>
+          </div>
         </GlassCard>
       </form>
     </Shell>
