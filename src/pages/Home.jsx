@@ -185,7 +185,9 @@ function StageCard({ stage, index }) {
           </span>
           <span className={`${badgeClass} shrink-0 rounded-full px-2 py-1 text-xs`}>{badge}</span>
         </span>
-        <span className="mt-1 block text-sm leading-7 text-ink/70">{stage.blurb}</span>
+        <MathText as="span" className="mt-1 block text-sm leading-7 text-ink/70">
+          {stage.blurb}
+        </MathText>
       </span>
     </Link>
   );
