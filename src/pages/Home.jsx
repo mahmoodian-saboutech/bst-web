@@ -105,12 +105,12 @@ export default function Home() {
               "چند کاربرد واقعی را می‌بینی: فرهنگ مرتب، فهرست یک بازه، و پیدا کردن کلید بعدی. بعد یک اسکلت ثابت را پر می‌کنی و آزمون کوتاه می‌گیری.",
             ],
           ].map(([icon, text]) => (
-            <Item key={icon} variant="muted" className="items-start">
-              <ItemMedia variant="icon" className="text-pine">
+            <Item key={icon} variant="muted" className="items-start gap-3 rounded-2xl bg-white/70 px-4 py-3">
+              <ItemMedia variant="icon" className="mt-1 text-pine">
                 <Icon name={icon} />
               </ItemMedia>
-              <ItemContent>
-                <ItemDescription className="text-sm leading-8 text-foreground">
+              <ItemContent className="min-w-0">
+                <ItemDescription className="line-clamp-none text-start text-base leading-8 text-ink">
                   <MathText as="span">{text}</MathText>
                 </ItemDescription>
               </ItemContent>
