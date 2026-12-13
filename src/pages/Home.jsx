@@ -135,13 +135,13 @@ export default function Home() {
               <span>{persianDigits(ratio.percent)}٪</span>
             </div>
           </div>
-          <Progress value={ratio.percent} className="w-full max-w-sm">
+          <Progress value={ratio.percent} locale="fa-IR" className="w-full max-w-sm">
             <ProgressLabel>پیشرفت درس</ProgressLabel>
-            <ProgressValue>{persianDigits(ratio.percent)}٪</ProgressValue>
+            <ProgressValue />
           </Progress>
         </div>
         <Separator className="relative z-10 my-4 opacity-50" />
-        <ol className="relative z-10 list-decimal space-y-2 pr-5 leading-8 text-ink/80">
+        <ol className="relative z-10 list-[persian] space-y-2 pr-5 leading-8 text-ink/80">
           <li>هر صفحه را بخوان و تمرین همان صفحه را روی درخت انجام بده.</li>
           <li>اگر تمرین را بدون غلط تمام کنی، آن صفحه «یاد گرفته» می‌شود.</li>
           <li>«بعدی» همیشه در دسترس است. روی نقشه، صفحهٔ تمام‌شده «یاد گرفته» است و صفحهٔ ناتمام «باز».</li>
