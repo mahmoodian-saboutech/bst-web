@@ -219,14 +219,16 @@ export function GlassInput({
     }
   }, [shake])
 
-  // Your width, or 18rem.
+  // Your width, or 18rem. Full-width fields must shrink (min-w-0) and clip the
+  // oversized glass canvas so they don't force horizontal page overflow on phones.
   const width = /(^|\s)!?(w-|max-w-full)/.test(className) ? '' : 'w-72 max-w-full'
+  const fluid = /(^|\s)!?(w-full|flex-1|max-w-full)/.test(className)
   return (
     <InputGroup
       ref={host}
       data-glass-host=""
       style={{ height: s.h, paddingLeft: s.pad, paddingRight: s.pad }}
-      className={`group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 ${s.text} ${s.icon} ${width} ${fallback[material]} ${className}`}
+      className={`group/glass relative inline-flex cursor-text items-center gap-2 overflow-hidden rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 ${fluid ? 'min-w-0' : 'shrink-0'} ${s.text} ${s.icon} ${width} ${fallback[material]} ${className}`}
     >
       {/* The glass layer must be the host's first child. Still under the pointer, as a field is. */}
       <GlassLayer material={material} tint={tint} blur={blur} swell={false} droplet={clearable ? (out ? 'apart' : 'merged') : 'none'} optics={glass} />

@@ -3,6 +3,10 @@ import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import { FeedbackNote } from "@/components/FeedbackNote.jsx";
 
+/** Full-width choice rows: GlassButton defaults to nowrap + shrink-0 + fixed height. */
+export const CHOICE_BUTTON_CLASS =
+  "h-auto! min-h-12 min-w-0 w-full shrink! justify-start whitespace-normal! rounded-3xl! px-5 py-3 text-start leading-7";
+
 export function ChoicePanel({ prompt, choices, note, noteTone, disabled, onChoose }) {
   const lastNote = useRef("");
 
