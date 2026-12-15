@@ -1,6 +1,18 @@
 # گزارش پروژه
 
-فایل [خلاصه-پروژه.docx](خلاصه-پروژه.docx) توضیح مختصری دربارهٔ نحوهٔ اجرای کار و خلاصهٔ فعالیت‌های انجام‌شده را به‌صورت Word ارائه می‌دهد.
+منبع گزارش یک صفحهٔ HTML با Tailwind CSS و JavaScript است:
+
+- [`index.html`](index.html) — پیش‌نمایش RTL با قلم ساحل
+- [`خلاصه-پروژه.pdf`](خلاصه-پروژه.pdf) — خروجی چاپی آمادهٔ تحویل
+- [`fonts/`](fonts/) — فایل‌های قلم Sahel FD
+- [`generate-pdf.sh`](generate-pdf.sh) — بازتولید PDF با Chrome headless
+
+```bash
+cd report
+./generate-pdf.sh
+```
+
+در مرورگر هم می‌توانید `index.html` را باز کنید و دکمهٔ «ذخیره / چاپ PDF» را بزنید.
 
 ## مسئولیت‌ها
 

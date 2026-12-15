@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>گزارش خلاصهٔ پروژه — درخت جست‌وجوی دودویی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sahel: ['"Sahel FD"', "Sahel", "Tahoma", "sans-serif"],
+            },
+            colors: {
+              ink: {
+                900: "#0f2744",
+                700: "#1a3a5c",
+                500: "#3d5a78",
+                100: "#e8eef5",
+              },
+              paper: "#f7f5f1",
+              accent: "#0f766e",
+            },
+            boxShadow: {
+              soft: "0 18px 50px rgba(15, 39, 68, 0.08)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @font-face {
+        font-family: "Sahel FD";
+        src: url("./fonts/Sahel-FD.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Sahel FD";
+        src: url("./fonts/Sahel-SemiBold-FD.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Sahel FD";
+        src: url("./fonts/Sahel-Bold-FD.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse 80% 50% at 100% 0%, rgba(15, 118, 110, 0.08), transparent 55%),
+          radial-gradient(ellipse 60% 40% at 0% 100%, rgba(26, 58, 92, 0.07), transparent 50%),
+          #f7f5f1;
+      }
+
+      .report-sheet {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.98)),
+          #fff;
+      }
+
+      .section-rule {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(26, 58, 92, 0.18), transparent);
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 12mm 14mm 14mm;
+        }
+
+        html,
+        body {
+          background: #fff !important;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        main {
+          padding: 0 !important;
+          max-width: none !important;
+        }
+
+        .report-sheet {
+          box-shadow: none !important;
+          border: none !important;
+          margin: 0 !important;
+          max-width: none !important;
+          border-radius: 0 !important;
+          padding: 0 !important;
+        }
+
+        .section-rule {
+          margin-top: 1.1rem !important;
+          margin-bottom: 1.1rem !important;
+        }
+
+        h1 {
+          font-size: 1.55rem !important;
+        }
+
+        h2 {
+          font-size: 1.1rem !important;
+        }
+
+        h3 {
+          font-size: 1.05rem !important;
+        }
+
+        p,
+        li,
+        dd,
+        dt {
+          font-size: 0.95rem !important;
+          line-height: 1.85 !important;
+        }
+
+        a[href]::after {
+          content: "";
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sahel text-ink-900 antialiased">
+    <div class="no-print sticky top-0 z-20 border-b border-ink-100/80 bg-paper/90 backdrop-blur">
+      <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
+        <p class="text-sm text-ink-500">پیش‌نمایش گزارش پروژه</p>
+        <button
+          id="print-btn"
+          type="button"
+          class="rounded-lg bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-700"
+        >
+          ذخیره / چاپ PDF
+        </button>
+      </div>
+    </div>
+
+    <main class="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <article
+        id="report"
+        class="report-sheet rounded-2xl border border-ink-100 p-6 shadow-soft sm:p-10"
+      >
+        <header class="text-center">
+          <p class="text-sm font-semibold tracking-wide text-accent">دانشگاه صنعتی امیرکبیر</p>
+          <h1 class="mt-3 text-2xl font-bold leading-relaxed text-ink-900 sm:text-3xl">
+            گزارش خلاصهٔ پروژه
+          </h1>
+          <h2 class="mt-2 text-lg font-semibold text-ink-700 sm:text-xl">
+            درس تعاملی درخت جست‌وجوی دودویی
+          </h2>
+          <dl class="mx-auto mt-6 grid max-w-xl gap-2 text-sm text-ink-500 sm:text-base">
+            <div><dt class="inline font-semibold text-ink-700">درس:</dt> <dd class="inline">داده‌ساختارها و الگوریتم</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">موضوع:</dt> <dd class="inline">درخت جست‌وجوی دودویی (Binary Search Tree)</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">استاد:</dt> <dd class="inline">سرکار خانم دکتر عامری</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">دانشکده:</dt> <dd class="inline">مهندسی کامپیوتر</dd></div>
+          </dl>
+        </header>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۱. تقسیم مسئولیت‌ها</h3>
+          <ul class="mt-4 space-y-3 text-base leading-8 text-ink-700">
+            <li class="flex gap-3">
+              <span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+              <span>مسئولیت طراحی وب‌سایت و طراحی انیمیشن‌ها با <strong class="font-bold text-ink-900">محمدحسن محمودیان</strong> بوده است.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+              <span>مسئولیت آماده‌سازی مطالب درسی با <strong class="font-bold text-ink-900">محمدمهدی خلیلی</strong> بوده است.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۲. نحوهٔ اجرای کار</h3>
+          <div class="mt-4 space-y-4 text-base leading-8 text-ink-700">
+            <p>
+              این پروژه به‌صورت یک درس تعاملی وب برای جلسهٔ درخت جست‌وجوی دودویی پیاده‌سازی شده است.
+              محتوای آموزشی بر پایهٔ اسلایدهای جلسه استخراج و به قالب مارک‌داون تبدیل شد؛ سپس هر مفهوم در صفحه‌ای جداگانه با درخت قابل‌مشاهده، انتخاب گام بعدی، و بازخورد فوری ارائه گردید.
+            </p>
+            <p>
+              از نظر فنی، سایت با React و Vite ساخته شده و برای انتشار ایستا روی GitHub Pages آماده‌سازی شده است.
+              ظاهر رابط کاربری با الگوی Liquid Glass و قلم ساحل طراحی شده و برای نمایش فرمول‌ها از KaTeX و برای بلوک‌های کد پایتون از highlight.js استفاده شده است.
+            </p>
+            <p>
+              مسیر یادگیری در چهار فصل (قاعده، عمل‌ها، سرعت، و جمع‌بندی) چیده شده است.
+              پیشرفت کاربر در مرورگر ذخیره می‌شود و در پایان، آزمون کوتاهی برای مرور مفاهیم در نظر گرفته شده است.
+            </p>
+          </div>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۳. خلاصهٔ فعالیت‌های انجام‌شده</h3>
+          <ol id="activities" class="mt-4 list-decimal space-y-3 pr-5 text-base leading-8 text-ink-700 marker:font-semibold marker:text-accent"></ol>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۴. نتیجه</h3>
+          <p class="mt-4 text-base leading-8 text-ink-700">
+            خروجی نهایی یک درس تعاملی کامل برای موضوع درخت جست‌وجوی دودویی است که مفاهیم قاعده، جست‌وجو، درج، حذف، ارتفاع و زمان اجرا را با تمرین تصویری و مسیر هدایت‌شده پوشش می‌دهد.
+          </p>
+          <p class="mt-3 text-base leading-8 text-ink-700">
+            آدرس انتشار:
+            <a
+              class="font-semibold text-accent underline decoration-accent/30 underline-offset-4"
+              href="https://mahmoodian-saboutech.github.io/bst-web/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >https://mahmoodian-saboutech.github.io/bst-web/</a
+            >
+          </p>
+        </section>
+
+        <footer class="mt-10 border-t border-ink-100 pt-5 text-sm leading-7 text-ink-500">
+          <p>این سند خلاصه‌ای از نحوهٔ اجرا و فعالیت‌های انجام‌شده در پروژه است.</p>
+          <p id="generated-at" class="mt-1"></p>
+        </footer>
+      </article>
+    </main>
+
+    <script>
+      const activities = [
+        "تبدیل مطالب جلسهٔ BST از اسلاید به مجموعهٔ فایل‌های مارک‌داون با فرمول و کد.",
+        "طراحی و پیاده‌سازی وب‌سایت تعاملی با React/Vite و مسیریابی صفحه به صفحه.",
+        "پیاده‌سازی نمایش درخت، پنل انتخاب تصمیم، و بازخورد برای تمرین‌های تعاملی.",
+        "طراحی انیمیشن‌ها و ظاهر Liquid Glass برای تجربهٔ بصری یکپارچه در دسکتاپ و موبایل.",
+        "افزودن پشتیبانی از فرمول‌های ریاضی (KaTeX)، بلوک کد پایتون، و اعداد فارسی در رابط کاربری.",
+        "پیاده‌سازی نقشهٔ درس، ذخیرهٔ پیشرفت در localStorage، و صفحهٔ آزمون پایانی.",
+        "بهینه‌سازی تجربهٔ موبایل (جلوگیری از سرریز افقی و زوم ناخواسته) و اصلاح نمایش کارت‌ها در حالت RTL.",
+        "انتشار نسخهٔ ایستا روی GitHub Pages از طریق build در مسیر docs و ورک‌فلو Actions.",
+      ];
+
+      const list = document.getElementById("activities");
+      for (const item of activities) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      }
+
+      const toPersianDigits = (value) =>
+        String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+      const now = new Date();
+      const stamp = new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }).format(now);
+      document.getElementById("generated-at").textContent =
+        `تاریخ تهیهٔ سند: ${toPersianDigits(stamp)}`;
+
+      document.getElementById("print-btn").addEventListener("click", () => {
+        window.print();
+      });
+    </script>
+  </body>
+</html>
