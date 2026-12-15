@@ -46,5 +46,8 @@ npm run preview
 | `docs/` | خروجی build برای GitHub Pages |
 | `public/img/` | نشان دانشگاه و لوگوی دستیارها |
 | `markdown/` | متن اسلایدهای جلسه، با فرمول |
+| `report/` | گزارش Word خلاصهٔ اجرا و فعالیت‌ها |
 
 فهرست اسلایدها در [markdown/README.md](markdown/README.md) است.
+
+خلاصهٔ نحوهٔ اجرای کار و فعالیت‌های انجام‌شده (همراه با تقسیم مسئولیت‌ها) در فایل Word مسیر [report/خلاصه-پروژه.docx](report/خلاصه-پروژه.docx) آمده است.
