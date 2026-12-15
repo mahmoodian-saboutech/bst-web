@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>گزارش خلاصهٔ پروژه — درخت جست‌وجوی دودویی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sahel: ['"Sahel FD"', "Sahel", "Tahoma", "sans-serif"],
+            },
+            colors: {
+              ink: {
+                900: "#0f2744",
+                700: "#1a3a5c",
+                500: "#3d5a78",
+                100: "#e8eef5",
+              },
+              paper: "#f7f5f1",
+              accent: "#0f766e",
+            },
+            boxShadow: {
+              soft: "0 18px 50px rgba(15, 39, 68, 0.08)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @font-face {
+        font-family: "Sahel FD";
+        src: url("./fonts/Sahel-FD.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Sahel FD";
+        src: url("./fonts/Sahel-SemiBold-FD.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Sahel FD";
+        src: url("./fonts/Sahel-Bold-FD.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse 80% 50% at 100% 0%, rgba(15, 118, 110, 0.08), transparent 55%),
+          radial-gradient(ellipse 60% 40% at 0% 100%, rgba(26, 58, 92, 0.07), transparent 50%),
+          #f7f5f1;
+      }
+
+      .report-sheet {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.98)),
+          #fff;
+      }
+
+      .section-rule {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(26, 58, 92, 0.18), transparent);
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 11mm 13mm 13mm;
+        }
+
+        html,
+        body {
+          background: #fff !important;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        main {
+          padding: 0 !important;
+          max-width: none !important;
+        }
+
+        .report-sheet {
+          box-shadow: none !important;
+          border: none !important;
+          margin: 0 !important;
+          max-width: none !important;
+          border-radius: 0 !important;
+          padding: 0 !important;
+        }
+
+        .section-rule {
+          margin-top: 0.85rem !important;
+          margin-bottom: 0.85rem !important;
+        }
+
+        h1 {
+          font-size: 1.45rem !important;
+        }
+
+        h2 {
+          font-size: 1.05rem !important;
+        }
+
+        h3 {
+          font-size: 1rem !important;
+        }
+
+        p,
+        li,
+        dd,
+        dt {
+          font-size: 0.9rem !important;
+          line-height: 1.75 !important;
+        }
+
+        a[href]::after {
+          content: "";
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sahel text-ink-900 antialiased">
+    <div class="no-print sticky top-0 z-20 border-b border-ink-100/80 bg-paper/90 backdrop-blur">
+      <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
+        <p class="text-sm text-ink-500">پیش‌نمایش گزارش پروژه</p>
+        <button
+          id="print-btn"
+          type="button"
+          class="rounded-lg bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink-700"
+        >
+          ذخیره / چاپ PDF
+        </button>
+      </div>
+    </div>
+
+    <main class="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <article
+        id="report"
+        class="report-sheet rounded-2xl border border-ink-100 p-6 shadow-soft sm:p-10"
+      >
+        <header class="text-center">
+          <p class="text-sm font-semibold tracking-wide text-accent">دانشگاه صنعتی امیرکبیر</p>
+          <h1 class="mt-3 text-2xl font-bold leading-relaxed text-ink-900 sm:text-3xl">
+            گزارش خلاصهٔ پروژه
+          </h1>
+          <h2 class="mt-2 text-lg font-semibold text-ink-700 sm:text-xl">
+            درس تعاملی درخت جست‌وجوی دودویی
+          </h2>
+          <dl class="mx-auto mt-6 grid max-w-xl gap-2 text-sm text-ink-500 sm:text-base">
+            <div><dt class="inline font-semibold text-ink-700">درس:</dt> <dd class="inline">داده‌ساختارها و الگوریتم</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">موضوع:</dt> <dd class="inline">درخت جست‌وجوی دودویی</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">استاد:</dt> <dd class="inline">سرکار خانم دکتر عامری</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">دانشکده:</dt> <dd class="inline">مهندسی کامپیوتر</dd></div>
+          </dl>
+        </header>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۱. تقسیم مسئولیت‌ها</h3>
+          <ul class="mt-4 space-y-3 text-base leading-8 text-ink-700">
+            <li class="flex gap-3">
+              <span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+              <span>مسئولیت طراحی وب‌سایت و طراحی انیمیشن‌ها با <strong class="font-bold text-ink-900">محمدحسن محمودیان</strong> بوده است.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+              <span>مسئولیت آماده‌سازی مطالب درسی با <strong class="font-bold text-ink-900">محمدمهدی خلیلی</strong> بوده است.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۲. آنچه برای دانشجویان آماده شد</h3>
+          <div class="mt-4 space-y-4 text-base leading-8 text-ink-700">
+            <p>
+              وب‌سایتی آماده شد با حدود بیست‌ودو صفحهٔ تعاملی در چهار فصل
+              <strong class="font-semibold text-ink-900">قاعده</strong>،
+              <strong class="font-semibold text-ink-900">عمل‌ها</strong>،
+              <strong class="font-semibold text-ink-900">سرعت</strong> و
+              <strong class="font-semibold text-ink-900">جمع‌بندی</strong>.
+              دانشجویان روی شکل زندهٔ درخت تصمیم می‌گیرند: کدام شاخه را بروند، کدام گره را انتخاب کنند، و در حذف کدام حالت برقرار است. هر پاسخ درست مسیر را جلو می‌برد و پاسخ نادرست همان‌جا توضیح کوتاه می‌گیرد.
+            </p>
+            <p>
+              در مرکز هر درس، درخت با رنگ و حرکت حرف می‌زند: گرهٔ فعلی برجسته می‌شود، مسیر طی‌شده روشن می‌ماند، شاخه‌های کنارگذاشته کم‌رنگ می‌شوند، و اگر خاصیت درخت نقض شود گره‌های غلط قرمز دیده می‌شوند. هدف این است که مفهوم از روی دیدن و انتخاب فهمیده شود، نه فقط از خواندن متن.
+            </p>
+          </div>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۳. محتوای ارائه‌شده به کاربران</h3>
+          <ol id="contents" class="mt-4 list-decimal space-y-3 pr-5 text-base leading-8 text-ink-700 marker:font-semibold marker:text-accent"></ol>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۴. انیمیشن‌ها و تعامل‌ها</h3>
+          <ul id="interactions" class="mt-4 space-y-3 text-base leading-8 text-ink-700"></ul>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۵. نتیجه</h3>
+          <p class="mt-4 text-base leading-8 text-ink-700">
+            خروجی کار، یک درس تصویری و تصمیم‌محور است: دانشجویان قاعده، جست‌وجو، درج، حذف، ارتفاع و زمان اجرا را با انتخاب روی درخت می‌آموزند، در آزمایش آزاد درخت خودشان را می‌سازند، و با آزمون کوتاه جمع‌بندی می‌کنند؛ هر اشتباه در آزمون آن‌ها را به همان صفحهٔ درس برمی‌گرداند.
+          </p>
+        </section>
+
+        <footer class="mt-10 border-t border-ink-100 pt-5 text-sm leading-7 text-ink-500">
+          <p>این سند خلاصه‌ای از محتوای آموزشی و تجربهٔ تعاملی ارائه‌شده به دانشجویان است.</p>
+          <p id="generated-at" class="mt-1"></p>
+        </footer>
+      </article>
+    </main>
+
+    <script>
+      const contents = [
+        "قاعده: تشخیص درخت معتبر، اهمیت کل زیردرخت (نه فقط فرزند مستقیم)، درخت مورب، کلید یکتا و میان‌ترتیب صعودی.",
+        "جست‌وجو: پیدا کردن کلید قدم‌به‌قدم (مثل حرف G) و دیدن جست‌وجوی ناموفق وقتی مسیر به تهی می‌رسد.",
+        "کمینه و بیشینه: کلیک روی چپ‌ترین و راست‌ترین گره، با امکان نمایش متحرک مسیر تا آن‌ها.",
+        "درج: دنبال‌کردن مسیر جست‌وجو تا محل برگ تازه، و انتخاب «تکراری است؛ درج نکن» وقتی کلید از قبل باشد.",
+        "حذف: سه حالت برگ، یک فرزند و دو فرزند؛ در حالت دو فرزند، انتخاب جانشین از کمینهٔ زیردرخت راست.",
+        "ارتفاع و سرعت: ساخت درخت کوتاه یا بلند با همان عددها، و درک اینکه هزینهٔ عمل‌ها به ارتفاع وابسته است.",
+        "میانگین ارتفاع: مشاهدهٔ نمونهٔ درخت‌های تصادفی و اینکه ارتفاع معمولاً نزدیک لگاریتم می‌ماند.",
+        "جمع‌بندی: تمرین اسکلت ثابت، آزمایش آزاد برای ساخت درخت، کاربردها، و آزمون نُه سؤالی با بازگشت به درسِ مربوط به هر غلط.",
+      ];
+
+      const interactions = [
+        "درخت زنده با حالت‌های رنگی: گرهٔ فعلی، مسیر طی‌شده، کلید پیدا‌شده، و گره‌های ناقض خاصیت.",
+        "پنل تصمیم با گزینه‌هایی مثل «برو به چپ»، «برو به راست» یا «همین گره است»؛ دانشجویان گام را خودشان انتخاب می‌کنند.",
+        "انیمیشن قدم‌به‌قدم برای جست‌وجو، درج و سه حالت حذف، همراه با قفل کوتاه بعد از پاسخ درست.",
+        "تمرین‌های تعاملی مثل جایگذاری کلید روی اسکلت ثابت، جدول زمان اجرا، و نمودار ارتفاع درخت‌های تصادفی.",
+        "نقشهٔ درس با فیلتر همه / باز / یاد گرفته، ادامه از آخرین صفحه، و ثبت «یاد گرفته» فقط پس از اتمام بدون خطا.",
+        "بازخورد فوری درست/غلط روی همان صفحه، به‌علاوهٔ آزمون پایانی که هر موضوع غلط را به درس خودش وصل می‌کند.",
+      ];
+
+      const fillList = (id, items, asBullet = false) => {
+        const el = document.getElementById(id);
+        for (const item of items) {
+          const li = document.createElement("li");
+          if (asBullet) {
+            li.className = "flex gap-3";
+            li.innerHTML = `<span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span><span></span>`;
+            li.querySelector("span:last-child").textContent = item;
+          } else {
+            li.textContent = item;
+          }
+          el.appendChild(li);
+        }
+      };
+
+      fillList("contents", contents);
+      fillList("interactions", interactions, true);
+
+      const toPersianDigits = (value) =>
+        String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+      const stamp = new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }).format(new Date());
+      document.getElementById("generated-at").textContent =
+        `تاریخ تهیهٔ سند: ${toPersianDigits(stamp)}`;
+
+      document.getElementById("print-btn").addEventListener("click", () => {
+        window.print();
+      });
+    </script>
+  </body>
+</html>
