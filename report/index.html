@@ -52,10 +52,6 @@
         font-display: swap;
       }
 
-      :root {
-        color-scheme: light;
-      }
-
       body {
         background:
           radial-gradient(ellipse 80% 50% at 100% 0%, rgba(15, 118, 110, 0.08), transparent 55%),
@@ -109,8 +105,8 @@
         }
 
         .section-rule {
-          margin-top: 1.1rem !important;
-          margin-bottom: 1.1rem !important;
+          margin-top: 1rem !important;
+          margin-bottom: 1rem !important;
         }
 
         h1 {
@@ -168,7 +164,7 @@
           </h2>
           <dl class="mx-auto mt-6 grid max-w-xl gap-2 text-sm text-ink-500 sm:text-base">
             <div><dt class="inline font-semibold text-ink-700">درس:</dt> <dd class="inline">داده‌ساختارها و الگوریتم</dd></div>
-            <div><dt class="inline font-semibold text-ink-700">موضوع:</dt> <dd class="inline">درخت جست‌وجوی دودویی (Binary Search Tree)</dd></div>
+            <div><dt class="inline font-semibold text-ink-700">موضوع:</dt> <dd class="inline">درخت جست‌وجوی دودویی</dd></div>
             <div><dt class="inline font-semibold text-ink-700">استاد:</dt> <dd class="inline">سرکار خانم دکتر عامری</dd></div>
             <div><dt class="inline font-semibold text-ink-700">دانشکده:</dt> <dd class="inline">مهندسی کامپیوتر</dd></div>
           </dl>
@@ -193,19 +189,22 @@
         <div class="section-rule my-8"></div>
 
         <section>
-          <h3 class="text-xl font-bold text-ink-900">۲. نحوهٔ اجرای کار</h3>
+          <h3 class="text-xl font-bold text-ink-900">۲. آنچه برای دانشجو آماده شد</h3>
           <div class="mt-4 space-y-4 text-base leading-8 text-ink-700">
             <p>
-              این پروژه به‌صورت یک درس تعاملی وب برای جلسهٔ درخت جست‌وجوی دودویی پیاده‌سازی شده است.
-              محتوای آموزشی بر پایهٔ اسلایدهای جلسه استخراج و به قالب مارک‌داون تبدیل شد؛ سپس هر مفهوم در صفحه‌ای جداگانه با درخت قابل‌مشاهده، انتخاب گام بعدی، و بازخورد فوری ارائه گردید.
+              وب‌سایتی آماده شد با مسیر یادگیری تعاملی برای جلسهٔ درخت جست‌وجوی دودویی؛ دانشجو روی شکل درخت
+              تصمیم می‌گیرد، مسیر را قدم‌به‌قدم می‌بیند و با بازخورد فوری جلو می‌رود. محتوا در چهار فصل
+              <strong class="font-semibold text-ink-900">قاعده</strong>،
+              <strong class="font-semibold text-ink-900">عمل‌ها</strong>،
+              <strong class="font-semibold text-ink-900">سرعت</strong> و
+              <strong class="font-semibold text-ink-900">جمع‌بندی</strong>
+              چیده شده و پیشرفت در طول درس ذخیره می‌شود تا بتوان از همان نقطه ادامه داد.
             </p>
             <p>
-              از نظر فنی، سایت با React و Vite ساخته شده و برای انتشار ایستا روی GitHub Pages آماده‌سازی شده است.
-              ظاهر رابط کاربری با الگوی Liquid Glass و قلم ساحل طراحی شده و برای نمایش فرمول‌ها از KaTeX و برای بلوک‌های کد پایتون از highlight.js استفاده شده است.
-            </p>
-            <p>
-              مسیر یادگیری در چهار فصل (قاعده، عمل‌ها، سرعت، و جمع‌بندی) چیده شده است.
-              پیشرفت کاربر در مرورگر ذخیره می‌شود و در پایان، آزمون کوتاهی برای مرور مفاهیم در نظر گرفته شده است.
+              در هر صفحه، درخت زنده در مرکز توجه است: گره‌های مسیر روشن می‌شوند، شاخه‌ای که کنار گذاشته شده
+              کم‌رنگ می‌شود، و گزینه‌های بعدی به‌صورت انتخاب روی درخت یا پنل تصمیم ارائه می‌گردند. انیمیشن‌ها
+              برای نشان‌دادن حرکت روی مسیر جست‌وجو، محل درج برگ تازه، و سه حالت حذف (برگ، یک فرزند، دو فرزند)
+              طراحی شده‌اند تا مفهوم از روی شکل فهمیده شود، نه فقط از روی متن.
             </p>
           </div>
         </section>
@@ -213,64 +212,82 @@
         <div class="section-rule my-8"></div>
 
         <section>
-          <h3 class="text-xl font-bold text-ink-900">۳. خلاصهٔ فعالیت‌های انجام‌شده</h3>
-          <ol id="activities" class="mt-4 list-decimal space-y-3 pr-5 text-base leading-8 text-ink-700 marker:font-semibold marker:text-accent"></ol>
+          <h3 class="text-xl font-bold text-ink-900">۳. محتوای ارائه‌شده به کاربران</h3>
+          <ol id="contents" class="mt-4 list-decimal space-y-3 pr-5 text-base leading-8 text-ink-700 marker:font-semibold marker:text-accent"></ol>
         </section>
 
         <div class="section-rule my-8"></div>
 
         <section>
-          <h3 class="text-xl font-bold text-ink-900">۴. نتیجه</h3>
+          <h3 class="text-xl font-bold text-ink-900">۴. انیمیشن‌ها و تعامل‌ها</h3>
+          <ul id="interactions" class="mt-4 space-y-3 text-base leading-8 text-ink-700"></ul>
+        </section>
+
+        <div class="section-rule my-8"></div>
+
+        <section>
+          <h3 class="text-xl font-bold text-ink-900">۵. نتیجه</h3>
           <p class="mt-4 text-base leading-8 text-ink-700">
-            خروجی نهایی یک درس تعاملی کامل برای موضوع درخت جست‌وجوی دودویی است که مفاهیم قاعده، جست‌وجو، درج، حذف، ارتفاع و زمان اجرا را با تمرین تصویری و مسیر هدایت‌شده پوشش می‌دهد.
-          </p>
-          <p class="mt-3 text-base leading-8 text-ink-700">
-            آدرس انتشار:
-            <a
-              class="font-semibold text-accent underline decoration-accent/30 underline-offset-4"
-              href="https://mahmoodian-saboutech.github.io/bst-web/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >https://mahmoodian-saboutech.github.io/bst-web/</a
-            >
+            خروجی کار، یک درس تصویری و تصمیم‌محور است که دانشجو در آن قاعدهٔ درخت، جست‌وجو، درج، حذف، ارتفاع و
+            زمان اجرا را با دیدن و انتخاب‌کردن می‌آموزد؛ سپس در آزمایش آزاد درخت خودش را می‌سازد و با آزمون کوتاه
+            جمع‌بندی می‌کند.
           </p>
         </section>
 
         <footer class="mt-10 border-t border-ink-100 pt-5 text-sm leading-7 text-ink-500">
-          <p>این سند خلاصه‌ای از نحوهٔ اجرا و فعالیت‌های انجام‌شده در پروژه است.</p>
+          <p>این سند خلاصه‌ای از محتوای آموزشی و تجربهٔ تعاملی ارائه‌شده به دانشجویان است.</p>
           <p id="generated-at" class="mt-1"></p>
         </footer>
       </article>
     </main>
 
     <script>
-      const activities = [
-        "تبدیل مطالب جلسهٔ BST از اسلاید به مجموعهٔ فایل‌های مارک‌داون با فرمول و کد.",
-        "طراحی و پیاده‌سازی وب‌سایت تعاملی با React/Vite و مسیریابی صفحه به صفحه.",
-        "پیاده‌سازی نمایش درخت، پنل انتخاب تصمیم، و بازخورد برای تمرین‌های تعاملی.",
-        "طراحی انیمیشن‌ها و ظاهر Liquid Glass برای تجربهٔ بصری یکپارچه در دسکتاپ و موبایل.",
-        "افزودن پشتیبانی از فرمول‌های ریاضی (KaTeX)، بلوک کد پایتون، و اعداد فارسی در رابط کاربری.",
-        "پیاده‌سازی نقشهٔ درس، ذخیرهٔ پیشرفت در localStorage، و صفحهٔ آزمون پایانی.",
-        "بهینه‌سازی تجربهٔ موبایل (جلوگیری از سرریز افقی و زوم ناخواسته) و اصلاح نمایش کارت‌ها در حالت RTL.",
-        "انتشار نسخهٔ ایستا روی GitHub Pages از طریق build در مسیر docs و ورک‌فلو Actions.",
+      const contents = [
+        "قاعده و خاصیت‌ها: تشخیص درخت معتبر، اهمیت کل زیردرخت (نه فقط فرزند مستقیم)، درخت مورب، کلید یکتا و میان‌ترتیب صعودی.",
+        "جست‌وجو: پیدا کردن کلید قدم‌به‌قدم، و دیدن اینکه وقتی مسیر به تهی می‌رسد جست‌وجو ناموفق است.",
+        "کمینه و بیشینه: یافتن چپ‌ترین و راست‌ترین گره روی شکل درخت.",
+        "درج: دنبال‌کردن همان مسیر جست‌وجو تا محل برگ تازه، و رفتار درس در برابر کلید تکراری.",
+        "حذف: سه حالت برگ، یک فرزند و دو فرزند؛ در حالت دو فرزند، جایگزینی با کمینهٔ زیردرخت راست.",
+        "ارتفاع و سرعت: مقایسهٔ درخت کوتاه و بلند با همان عددها، و درک اینکه هزینهٔ عمل‌ها به ارتفاع وابسته است.",
+        "میانگین ارتفاع: مشاهدهٔ اینکه با ورود تصادفی، درخت معمولاً کوتاه می‌ماند.",
+        "تمرین اسکلت، آزمایش آزاد برای ساخت درخت، کاربردها، و آزمون پایانی با بازگشت به صفحهٔ مربوط به هر اشتباه.",
       ];
 
-      const list = document.getElementById("activities");
-      for (const item of activities) {
-        const li = document.createElement("li");
-        li.textContent = item;
-        list.appendChild(li);
-      }
+      const interactions = [
+        "درخت تعاملی با برجسته‌سازی مسیر فعلی و کم‌رنگ‌شدن بخش‌های کنارگذاشته‌شده.",
+        "انتخاب گام بعدی توسط دانشجو (کدام شاخه، کدام گره، کدام حالت حذف) به‌جای فقط تماشای اسلاید.",
+        "بازخورد فوری درست/غلط همراه با توضیح کوتاه روی همان صفحه.",
+        "نمایش قدم‌به‌قدم جست‌وجو، درج و حذف با حرکت دیداری روی یال‌ها و گره‌ها.",
+        "نقشهٔ درس و ادامه از آخرین مرحله، تا مسیر یادگیری برای دانشجو روشن بماند.",
+        "آزمون جمع‌بندی که هر پاسخ نادرست را به همان درس وصل می‌کند.",
+      ];
+
+      const fillList = (id, items, asBullet = false) => {
+        const el = document.getElementById(id);
+        for (const item of items) {
+          const li = document.createElement("li");
+          if (asBullet) {
+            li.className = "flex gap-3";
+            li.innerHTML = `<span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span><span></span>`;
+            li.querySelector("span:last-child").textContent = item;
+          } else {
+            li.textContent = item;
+          }
+          el.appendChild(li);
+        }
+      };
+
+      fillList("contents", contents);
+      fillList("interactions", interactions, true);
 
       const toPersianDigits = (value) =>
         String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
-      const now = new Date();
       const stamp = new Intl.DateTimeFormat("fa-IR", {
         year: "numeric",
         month: "long",
         day: "numeric",
-      }).format(now);
+      }).format(new Date());
       document.getElementById("generated-at").textContent =
         `تاریخ تهیهٔ سند: ${toPersianDigits(stamp)}`;
 
